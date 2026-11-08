@@ -1,0 +1,56 @@
+Cenario,RegraCheckov,Descricao,RecursoTerraform,Arquivo,Resultado,RequisitoPCIDSS,EvidenciaComplementar,SituacaoMapeamento
+s1-baseline,CKV_AWS_356,"Ensure no IAM policies documents allow ""*"" as a statement's resource for restrictable actions",aws_iam_policy_document.state_kms,/bootstrap/main.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV_AWS_111,Ensure IAM policies does not allow write access without constraints,aws_iam_policy_document.state_kms,/bootstrap/main.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV_AWS_109,Ensure IAM policies does not allow permissions management / resource exposure without constraints,aws_iam_policy_document.state_kms,/bootstrap/main.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV_AWS_157,Ensure that RDS instances have Multi-AZ enabled,module.data.aws_db_instance.primary,/modules/data/rds.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV_AWS_353,Ensure that RDS instances have performance insights enabled,module.data.aws_db_instance.primary,/modules/data/rds.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV_AWS_293,Ensure that AWS database instances have deletion protection enabled,module.data.aws_db_instance.primary,/modules/data/rds.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV_AWS_161,Ensure RDS database has IAM authentication enabled,module.data.aws_db_instance.primary,/modules/data/rds.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV_AWS_118,Ensure that enhanced monitoring is enabled for Amazon RDS instances,module.data.aws_db_instance.primary,/modules/data/rds.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV_AWS_129,Ensure that respective logs of Amazon Relational Database Service (Amazon RDS) are enabled,module.data.aws_db_instance.primary,/modules/data/rds.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV_AWS_338,Ensure CloudWatch log groups retains logs for at least 1 year,module.data.aws_cloudwatch_log_group.redis,/modules/data/redis.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV_AWS_150,Ensure that Load Balancer has deletion protection enabled,module.edge.aws_lb.public,/modules/edge/alb.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV_AWS_150,Ensure that Load Balancer has deletion protection enabled,module.edge.aws_lb.internal,/modules/edge/alb.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV_AWS_356,"Ensure no IAM policies documents allow ""*"" as a statement's resource for restrictable actions",module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV_AWS_111,Ensure IAM policies does not allow write access without constraints,module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV_AWS_109,Ensure IAM policies does not allow permissions management / resource exposure without constraints,module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV_AWS_65,Ensure container insights are enabled on ECS cluster,module.workload.aws_ecs_cluster.this,/modules/workload/cluster.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV2_AWS_69,Ensure AWS RDS database instance configured with encryption in transit,module.data.aws_db_instance.primary,/modules/data/rds.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV2_AWS_69,Ensure AWS RDS database instance configured with encryption in transit,module.data.aws_db_instance.replica,/modules/data/rds.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV_AWS_145,Ensure that S3 buckets are encrypted with KMS by default,module.security_baseline.aws_s3_bucket.audit,/modules/security-baseline/audit_bucket.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV2_AWS_3,Ensure GuardDuty is enabled to specific org/region,module.security_baseline.aws_guardduty_detector.this,/modules/security-baseline/detection.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV2_AWS_74,Ensure AWS Load Balancers use strong ciphers,module.edge.aws_lb_listener.public_https,/modules/edge/alb.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV2_AWS_74,Ensure AWS Load Balancers use strong ciphers,module.edge.aws_lb_listener.internal_https,/modules/edge/alb.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV2_AWS_50,Ensure AWS ElastiCache Redis cluster with Multi-AZ Automatic Failover feature set to enabled,module.data.aws_elasticache_replication_group.this,/modules/data/redis.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV_AWS_103,Ensure that load balancer is using at least TLS 1.2,module.edge.aws_lb_listener.public_https,/modules/edge/alb.tf,FAIL,,,Pendente de revisao documental
+s1-baseline,CKV_AWS_103,Ensure that load balancer is using at least TLS 1.2,module.edge.aws_lb_listener.internal_https,/modules/edge/alb.tf,FAIL,,,Pendente de revisao documental
+s2-intermediate,CKV_AWS_356,"Ensure no IAM policies documents allow ""*"" as a statement's resource for restrictable actions",aws_iam_policy_document.state_kms,/bootstrap/main.tf,FAIL,,,Pendente de revisao documental
+s2-intermediate,CKV_AWS_111,Ensure IAM policies does not allow write access without constraints,aws_iam_policy_document.state_kms,/bootstrap/main.tf,FAIL,,,Pendente de revisao documental
+s2-intermediate,CKV_AWS_109,Ensure IAM policies does not allow permissions management / resource exposure without constraints,aws_iam_policy_document.state_kms,/bootstrap/main.tf,FAIL,,,Pendente de revisao documental
+s2-intermediate,CKV_AWS_157,Ensure that RDS instances have Multi-AZ enabled,module.data.aws_db_instance.primary,/modules/data/rds.tf,FAIL,,,Pendente de revisao documental
+s2-intermediate,CKV_AWS_353,Ensure that RDS instances have performance insights enabled,module.data.aws_db_instance.primary,/modules/data/rds.tf,FAIL,,,Pendente de revisao documental
+s2-intermediate,CKV_AWS_161,Ensure RDS database has IAM authentication enabled,module.data.aws_db_instance.primary,/modules/data/rds.tf,FAIL,,,Pendente de revisao documental
+s2-intermediate,CKV_AWS_118,Ensure that enhanced monitoring is enabled for Amazon RDS instances,module.data.aws_db_instance.primary,/modules/data/rds.tf,FAIL,,,Pendente de revisao documental
+s2-intermediate,CKV_AWS_129,Ensure that respective logs of Amazon Relational Database Service (Amazon RDS) are enabled,module.data.aws_db_instance.primary,/modules/data/rds.tf,FAIL,,,Pendente de revisao documental
+s2-intermediate,CKV_AWS_338,Ensure CloudWatch log groups retains logs for at least 1 year,module.data.aws_cloudwatch_log_group.redis,/modules/data/redis.tf,FAIL,,,Pendente de revisao documental
+s2-intermediate,CKV_AWS_338,Ensure CloudWatch log groups retains logs for at least 1 year,module.edge.aws_cloudwatch_log_group.waf[0],/modules/edge/waf.tf,FAIL,,,Pendente de revisao documental
+s2-intermediate,CKV_AWS_338,Ensure CloudWatch log groups retains logs for at least 1 year,module.network.aws_cloudwatch_log_group.flow_logs[0],/modules/network/main.tf,FAIL,,,Pendente de revisao documental
+s2-intermediate,CKV_AWS_338,Ensure CloudWatch log groups retains logs for at least 1 year,module.security_baseline.aws_cloudwatch_log_group.trail[0],/modules/security-baseline/cloudtrail.tf,FAIL,,,Pendente de revisao documental
+s2-intermediate,CKV_AWS_356,"Ensure no IAM policies documents allow ""*"" as a statement's resource for restrictable actions",module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,FAIL,,,Pendente de revisao documental
+s2-intermediate,CKV_AWS_111,Ensure IAM policies does not allow write access without constraints,module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,FAIL,,,Pendente de revisao documental
+s2-intermediate,CKV_AWS_109,Ensure IAM policies does not allow permissions management / resource exposure without constraints,module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,FAIL,,,Pendente de revisao documental
+s2-intermediate,CKV_AWS_65,Ensure container insights are enabled on ECS cluster,module.workload.aws_ecs_cluster.this,/modules/workload/cluster.tf,FAIL,,,Pendente de revisao documental
+s2-intermediate,CKV2_AWS_69,Ensure AWS RDS database instance configured with encryption in transit,module.data.aws_db_instance.primary,/modules/data/rds.tf,FAIL,,,Pendente de revisao documental
+s2-intermediate,CKV2_AWS_69,Ensure AWS RDS database instance configured with encryption in transit,module.data.aws_db_instance.replica,/modules/data/rds.tf,FAIL,,,Pendente de revisao documental
+s2-intermediate,CKV2_AWS_3,Ensure GuardDuty is enabled to specific org/region,module.security_baseline.aws_guardduty_detector.this[0],/modules/security-baseline/detection.tf,FAIL,,,Pendente de revisao documental
+s2-intermediate,CKV2_AWS_50,Ensure AWS ElastiCache Redis cluster with Multi-AZ Automatic Failover feature set to enabled,module.data.aws_elasticache_replication_group.this,/modules/data/redis.tf,FAIL,,,Pendente de revisao documental
+s3-hardened,CKV_AWS_356,"Ensure no IAM policies documents allow ""*"" as a statement's resource for restrictable actions",aws_iam_policy_document.state_kms,/bootstrap/main.tf,FAIL,,,Pendente de revisao documental
+s3-hardened,CKV_AWS_111,Ensure IAM policies does not allow write access without constraints,aws_iam_policy_document.state_kms,/bootstrap/main.tf,FAIL,,,Pendente de revisao documental
+s3-hardened,CKV_AWS_109,Ensure IAM policies does not allow permissions management / resource exposure without constraints,aws_iam_policy_document.state_kms,/bootstrap/main.tf,FAIL,,,Pendente de revisao documental
+s3-hardened,CKV_AWS_356,"Ensure no IAM policies documents allow ""*"" as a statement's resource for restrictable actions",module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,FAIL,,,Pendente de revisao documental
+s3-hardened,CKV_AWS_111,Ensure IAM policies does not allow write access without constraints,module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,FAIL,,,Pendente de revisao documental
+s3-hardened,CKV_AWS_109,Ensure IAM policies does not allow permissions management / resource exposure without constraints,module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,FAIL,,,Pendente de revisao documental
+s3-hardened,CKV_AWS_65,Ensure container insights are enabled on ECS cluster,module.workload.aws_ecs_cluster.this,/modules/workload/cluster.tf,FAIL,,,Pendente de revisao documental
+s3-hardened,CKV2_AWS_69,Ensure AWS RDS database instance configured with encryption in transit,module.data.aws_db_instance.primary,/modules/data/rds.tf,FAIL,,,Pendente de revisao documental
+s3-hardened,CKV2_AWS_69,Ensure AWS RDS database instance configured with encryption in transit,module.data.aws_db_instance.replica[0],/modules/data/rds.tf,FAIL,,,Pendente de revisao documental
+s3-hardened,CKV2_AWS_3,Ensure GuardDuty is enabled to specific org/region,module.security_baseline.aws_guardduty_detector.this[0],/modules/security-baseline/detection.tf,FAIL,,,Pendente de revisao documental

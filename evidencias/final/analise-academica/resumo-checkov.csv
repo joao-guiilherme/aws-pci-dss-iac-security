@@ -1,0 +1,4 @@
+Cenario,Recursos,PASS,FAIL,SKIP,ErrosParsing
+s1-baseline,159,355,25,21,0
+s2-intermediate,167,483,20,21,0
+s3-hardened,170,546,10,21,0
