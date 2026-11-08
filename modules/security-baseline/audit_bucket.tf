@@ -71,8 +71,8 @@ resource "aws_s3_bucket_object_lock_configuration" "audit" {
 
   rule {
     default_retention {
-      mode = "GOVERNANCE"
-      days = 30
+      mode = "COMPLIANCE"
+      days = var.audit_log_retention_days
     }
   }
 

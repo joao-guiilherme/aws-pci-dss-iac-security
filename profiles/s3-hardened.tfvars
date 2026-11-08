@@ -53,3 +53,6 @@ enable_alerting          = true
 # Acesso privado a serviços AWS deve ocorrer via VPC Endpoints.
 # Destinos externos exigem autorização explícita.
 egress_allowed_cidrs = []
+
+# Protecao WORM dos logs de auditoria
+audit_bucket_object_lock = true

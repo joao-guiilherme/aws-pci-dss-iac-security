@@ -158,6 +158,7 @@ resource "aws_db_instance" "replica" {
   identifier          = "${var.name}-pg-replica"
   replicate_source_db = aws_db_instance.primary.identifier
   instance_class      = var.rds_replica_instance_class
+  multi_az            = var.rds_multi_az
 
   storage_encrypted      = true
   kms_key_id             = var.kms_data_key_arn

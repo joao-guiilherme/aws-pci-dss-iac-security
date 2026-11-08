@@ -1,0 +1,4 @@
+Cenario,PASS,FAIL,SKIP
+s1-baseline,355,25,21
+s2-intermediate,483,20,21
+s3-hardened,546,10,21

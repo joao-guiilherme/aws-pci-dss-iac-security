@@ -1,0 +1,11 @@
+Regra,Recurso,Arquivo,Controle,Classificacao preliminar,Justificativa
+CKV_AWS_356,aws_iam_policy_document.state_kms,/bootstrap/main.tf,Politica KMS,Revisao de privilegios,Wildcard em documento de politica exige analise contextual.
+CKV_AWS_111,aws_iam_policy_document.state_kms,/bootstrap/main.tf,Politica KMS,Revisao de privilegios,Permissoes administrativas devem ser justificadas e limitadas.
+CKV_AWS_109,aws_iam_policy_document.state_kms,/bootstrap/main.tf,Politica KMS,Revisao de privilegios,Delegacao administrativa KMS requer analise de IAM efetivo.
+CKV_AWS_356,module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,Politica KMS,Revisao de privilegios,Wildcard em documento de politica exige analise contextual.
+CKV_AWS_111,module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,Politica KMS,Revisao de privilegios,Permissoes administrativas devem ser justificadas e limitadas.
+CKV_AWS_109,module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,Politica KMS,Revisao de privilegios,Delegacao administrativa KMS requer analise de IAM efetivo.
+CKV_AWS_65,module.workload.aws_ecs_cluster.this,/modules/workload/cluster.tf,ECS Container Insights,Divergencia de analise estatica a investigar,Comparar resultado Checkov com expressao Terraform e teste mock.
+CKV2_AWS_69,module.data.aws_db_instance.primary,/modules/data/rds.tf,RDS TLS,Divergencia de analise estatica a investigar,Verificar associacao do Parameter Group e rds.force_ssl=1.
+CKV2_AWS_69,module.data.aws_db_instance.replica[0],/modules/data/rds.tf,RDS TLS,Divergencia de analise estatica a investigar,Verificar associacao do Parameter Group e rds.force_ssl=1.
+CKV2_AWS_3,module.security_baseline.aws_guardduty_detector.this[0],/modules/security-baseline/detection.tf,GuardDuty,Dependencia de contexto organizacional,Detector habilitado nao comprova cobertura organizacional.

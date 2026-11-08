@@ -35,6 +35,22 @@ run "hardened_controls_are_planned" {
 
 
 
+  # --- Protecao dos logs de auditoria (PCI DSS 10.5) ---
+  assert {
+    condition     = module.security_baseline.audit_object_lock.enabled == true
+    error_message = "S3 Hardened deve habilitar Object Lock no bucket de auditoria."
+  }
+
+  assert {
+    condition     = module.security_baseline.audit_object_lock.mode == "COMPLIANCE"
+    error_message = "Object Lock deve utilizar o modo COMPLIANCE."
+  }
+
+  assert {
+    condition     = module.security_baseline.audit_object_lock.retention_days == 400
+    error_message = "Object Lock deve proteger os registros por pelo menos 365 dias."
+  }
+
   # --- Dados (PCI DSS 3.5.1 / 4.2.1 / 8.3 / 12.10) ---
   assert {
     condition     = output.security_posture.data.rds_storage_encrypted == true
@@ -63,6 +79,22 @@ run "hardened_controls_are_planned" {
   assert {
     condition     = output.security_posture.baseline.cmk == true && output.security_posture.data.rds_force_tls == true
     error_message = "CMK e TLS obrigatorio devem estar habilitados."
+  }
+
+  # --- Verificacoes adicionais do RDS Hardened ---
+  assert {
+    condition     = output.security_posture.data.rds_replica == true
+    error_message = "S3 Hardened deve possuir replica de leitura."
+  }
+
+  assert {
+    condition     = output.security_posture.data.rds_replica_multi_az == true
+    error_message = "Replica RDS deve utilizar Multi-AZ no S3."
+  }
+
+  assert {
+    condition     = output.security_posture.data.rds_replica_public == false
+    error_message = "Replica RDS nao pode ser publicamente acessivel."
   }
 
   # --- Borda (PCI DSS 4.2.1 / 6.4.2 / 10.2) ---

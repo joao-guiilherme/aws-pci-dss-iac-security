@@ -43,10 +43,14 @@ output "posture" {
       for parameter in aws_db_parameter_group.this.parameter :
       parameter.name == "rds.force_ssl" && parameter.value == "1"
     ])
-    rds_audit_logging  = var.rds_audit_logging
-    rds_replica        = length(aws_db_instance.replica) > 0
-    rds_cmk            = var.kms_data_key_arn != null
-    redis_auth_enabled = true
-    redis_failover     = var.redis_replicas_per_shard > 0
+    rds_primary_parameter_group = aws_db_instance.primary.parameter_group_name
+    rds_replica_parameter_group = try(aws_db_instance.replica[0].parameter_group_name, null)
+    rds_replica_multi_az        = try(aws_db_instance.replica[0].multi_az, null)
+    rds_replica_public          = try(aws_db_instance.replica[0].publicly_accessible, null)
+    rds_audit_logging           = var.rds_audit_logging
+    rds_replica                 = length(aws_db_instance.replica) > 0
+    rds_cmk                     = var.kms_data_key_arn != null
+    redis_auth_enabled          = true
+    redis_failover              = var.redis_replicas_per_shard > 0
   }
 }

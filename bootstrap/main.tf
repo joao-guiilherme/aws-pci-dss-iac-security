@@ -211,8 +211,20 @@ data "aws_iam_policy_document" "gha_state" {
   statement {
     sid       = "StateObjects"
     effect    = "Allow"
-    actions   = ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"]
+    actions   = ["s3:GetObject"]
     resources = ["${aws_s3_bucket.state.arn}/*"]
+  }
+
+  # Terraform S3 native locking: no write access to the state object.
+  statement {
+    sid    = "StateLock"
+    effect = "Allow"
+    actions = [
+      "s3:GetObject",
+      "s3:PutObject",
+      "s3:DeleteObject"
+    ]
+    resources = ["${aws_s3_bucket.state.arn}/*.tflock"]
   }
 
   statement {

@@ -30,3 +30,17 @@ output "audit_bucket_count" {
   description = "Quantidade de instancias planejadas do bucket de auditoria."
   value       = length(aws_s3_bucket.audit)
 }
+
+# Evidencias declarativas do Object Lock
+output "audit_object_lock" {
+  description = "Configuracao declarada do Object Lock do bucket de auditoria."
+  value = {
+    enabled = length(aws_s3_bucket_object_lock_configuration.audit) > 0
+    mode = length(aws_s3_bucket_object_lock_configuration.audit) > 0 ? (
+      aws_s3_bucket_object_lock_configuration.audit[0].rule[0].default_retention[0].mode
+    ) : null
+    retention_days = length(aws_s3_bucket_object_lock_configuration.audit) > 0 ? (
+      aws_s3_bucket_object_lock_configuration.audit[0].rule[0].default_retention[0].days
+    ) : null
+  }
+}

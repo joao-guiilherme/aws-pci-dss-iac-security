@@ -1,0 +1,51 @@
+Data: 2026-11-08T16:15:01-03:00
+Branch: main
+Commit base: 021492599789ec9bf1dd5188e40a22edee462b88
+Terraform: Terraform v1.17.1
+Checkov: 3.4.3
+
+Observacao: testes mock e analise estatica.
+Nenhum terraform apply executado neste fechamento.
+AWS CLI indisponivel; contexto organizacional nao verificado.
+
+ M bootstrap/main.tf
+A  evidencias/final/cli-final/bootstrap-init.log
+A  evidencias/final/cli-final/checkov-version.txt
+A  evidencias/final/cli-final/comparativo.csv
+A  evidencias/final/cli-final/falhas-detalhadas.csv
+A  evidencias/final/cli-final/fmt-final.log
+A  evidencias/final/cli-final/format.log
+A  evidencias/final/cli-final/git-diff-check.log
+A  evidencias/final/cli-final/gitleaks.json
+A  evidencias/final/cli-final/metadata-final.txt
+A  evidencias/final/cli-final/s1-baseline.json
+A  evidencias/final/cli-final/s1-baseline.stderr
+A  evidencias/final/cli-final/s2-intermediate.json
+A  evidencias/final/cli-final/s2-intermediate.stderr
+A  evidencias/final/cli-final/s3-hardened.json
+A  evidencias/final/cli-final/s3-hardened.stderr
+A  evidencias/final/cli-final/terraform-tests.log
+A  evidencias/final/cli-final/tflint-init.log
+A  evidencias/final/cli-final/tflint-version.txt
+A  evidencias/final/cli-final/tflint.log
+A  evidencias/final/cli-final/trivy/s1-baseline.json
+A  evidencias/final/cli-final/trivy/s2-intermediate.json
+A  evidencias/final/cli-final/trivy/s3-hardened.json
+A  evidencias/final/cli-final/validate-bootstrap.log
+A  evidencias/final/cli-final/validate-final.log
+A  evidencias/final/cli-final/validate-stack.log
+ M modules/data/outputs.tf
+ M modules/data/rds.tf
+ M modules/security-baseline/audit_bucket.tf
+ M modules/security-baseline/outputs.tf
+ M profiles/s3-hardened.tfvars
+ M stack/tests/s3_hardened.tftest.hcl
+?? evidencias/comparativo/
+?? evidencias/final/atual/
+?? evidencias/final/diagnostico/
+?? evidencias/final/fechamento/
+?? evidencias/final/terraform-tests.log
+?? evidencias/final/validacao-definitiva/
+?? evidencias/s1/
+?? evidencias/s2/
+?? evidencias/s3/

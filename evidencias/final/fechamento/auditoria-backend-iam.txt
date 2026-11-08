@@ -1,0 +1,119 @@
+BACKEND:
+terraform {
+  required_version = ">= 1.10.0"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = ">= 5.90, < 6.0"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.6"
+    }
+  }
+
+  # Backend parcial: bucket/região/chave são passados no `terraform init`
+  # (-backend-config). Lock nativo em S3 (use_lockfile) exige Terraform >= 1.10.
+  backend "s3" {
+    encrypt      = true
+    use_lockfile = true
+  }
+}
+
+POLITICAS E ROLES:
+
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:aud"
+      values   = ["sts.amazonaws.com"]
+    }
+
+    condition {
+      test     = "StringLike"
+      variable = "token.actions.githubusercontent.com:sub"
+      values = [
+        "repo:${var.github_repository}:pull_request",
+        "repo:${var.github_repository}:ref:refs/heads/main",
+      ]
+    }
+  }
+}
+
+data "aws_iam_policy_document" "gha_state" {
+  count = var.github_repository != "" ? 1 : 0
+
+  statement {
+    sid       = "StateObjects"
+    effect    = "Allow"
+    actions   = ["s3:GetObject"]
+    resources = ["${aws_s3_bucket.state.arn}/*"]
+  }
+
+  # Terraform S3 native locking: no write access to the state object.
+  statement {
+    sid    = "StateLock"
+    effect = "Allow"
+    actions = [
+      "s3:GetObject",
+      "s3:PutObject",
+      "s3:DeleteObject"
+    ]
+    resources = ["${aws_s3_bucket.state.arn}/*.tflock"]
+  }
+
+  statement {
+    sid       = "StateList"
+    effect    = "Allow"
+    actions   = ["s3:ListBucket"]
+    resources = [aws_s3_bucket.state.arn]
+  }
+
+  statement {
+    sid       = "StateKms"
+    effect    = "Allow"
+    actions   = ["kms:Decrypt", "kms:GenerateDataKey", "kms:DescribeKey"]
+    resources = [aws_kms_key.state.arn]
+  }
+}
+
+resource "aws_iam_role" "gha_plan" {
+  count = var.github_repository != "" ? 1 : 0
+
+  name                 = "${var.project}-gha-plan"
+  assume_role_policy   = data.aws_iam_policy_document.gha_assume[0].json
+  max_session_duration = 3600
+}
+
+resource "aws_iam_role_policy_attachment" "gha_readonly" {
+  count = var.github_repository != "" ? 1 : 0
+
+  role       = aws_iam_role.gha_plan[0].name
+  policy_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess"
+}
+
+resource "aws_iam_role_policy" "gha_state" {
+  count = var.github_repository != "" ? 1 : 0
+
+  name   = "terraform-state-access"
+  role   = aws_iam_role.gha_plan[0].id
+  policy = data.aws_iam_policy_document.gha_state[0].json
+}
+
+output "state_bucket" {
+  value = aws_s3_bucket.state.id
+}
+
+output "state_kms_key_arn" {
+  value = aws_kms_key.state.arn
+}
+
+
+REFERENCIAS AO BACKEND:
+bootstrap/main.tf:245:resource "aws_iam_role" "gha_plan" {
+bootstrap/main.tf:256:  role       = aws_iam_role.gha_plan[0].name
+bootstrap/main.tf:264:  role   = aws_iam_role.gha_plan[0].id
+bootstrap/main.tf:276:output "gha_plan_role_arn" {
+bootstrap/main.tf:277:  value = try(aws_iam_role.gha_plan[0].arn, null)
+stack/versions.tf:16:  # (-backend-config). Lock nativo em S3 (use_lockfile) exige Terraform >= 1.10.
+stack/versions.tf:19:    use_lockfile = true
