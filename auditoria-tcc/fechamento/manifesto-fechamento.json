@@ -1,0 +1,13 @@
+{
+  "data_utc": "2026-11-08T21:25:11.501567+00:00",
+  "total_itens": 28,
+  "classificacoes_preliminares": {
+    "EVIDENCIA_PARCIAL": 17,
+    "NAO_DEMONSTRADO": 8,
+    "EVIDENCIA_DECLARATIVA_IDENTIFICADA": 3
+  },
+  "arquivos_evidencia": 98,
+  "validacao_normativa": "NAO_CONCLUIDA",
+  "conformidade_pci_dss": "NAO_DEMONSTRADA",
+  "implantacao_aws": false
+}
