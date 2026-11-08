@@ -37,9 +37,9 @@ O código base é compartilhado; cada cenário utiliza um arquivo `profiles/<cen
 | Trivy | **0.76.2** | Análise de configurações incorretas (`trivy config`) |
 | Conftest | **0.56.0** | Testes de políticas Rego sobre entradas controladas |
 | OPA | **0.69.0** (ambiente local) | Motor de avaliação de políticas Rego |
-| TFLint | **[PREENCHER: `tflint --version`]** | Lint de Terraform |
-| Gitleaks | **[PREENCHER: `gitleaks version`]** | Identificação de segredos em repositório/histórico |
-| Python | **[PREENCHER: `python3 --version`]** | Consolidação dos resultados |
+| TFLint | **0.65.0** | Lint de Terraform |
+| Gitleaks | **8.21.2** | Identificação de segredos em repositório/histórico |
+| Python | **3.14.4** | Consolidação dos resultados |
 | GitHub Actions | Serviço de CI; workflow versionado | Execução automatizada, matriz S1/S2/S3 e publicação de artefatos |
 
 **Reprodutibilidade:** o workflow fixa Terraform, Checkov e Trivy, mas a versão exata de ferramentas instaladas por actions e a imagem `ubuntu-latest` podem variar; registre versões, commit e data de execução. As versões de providers listadas acima referem-se ao ambiente local e devem ser verificadas no lockfile antes da publicação final.
@@ -95,6 +95,40 @@ Artefatos examinados: `evidence-s1-baseline.zip`, `evidence-s2-intermediate.zip`
 
 **Testes locais:** seis casos `terraform test` aprovados (dois S1, um S2, um S3, dois de validação), e dois testes unitários Conftest/Rego aprovados. Terraform fmt e validate aprovados. O workflow remoto mostrou cinco jobs bem-sucedidos: `static`, três instâncias de `scan` e `secrets`, com quatro artefatos publicados. O SARIF Gitleaks enviado apresentou zero resultados de vazamento.
 
+### Resultados dos planejamentos simulados
+
+Foram executados testes automatizados do Terraform utilizando
+providers simulados (*mock providers*) e operações de planejamento,
+sem autenticação ou provisionamento na AWS.
+
+| Indicador | S1 — Baseline | S2 — Intermediate | S3 — Hardened |
+|---|---:|---:|---:|
+| Recursos previstos para criação | 128 | 186 | 290 |
+| Tipos distintos de recursos | 37 | 59 | 79 |
+| Testes de planejamento aprovados | 2 | 1 | 1 |
+
+Entre os cenários S1 e S3, observou-se aumento de 162 recursos
+previstos para criação, equivalente a aproximadamente 126,6%.
+
+No cenário S3, destacaram-se 36 regras AWS Config,
+22 regras de NACL, sete alarmes CloudWatch e sete filtros
+de métricas associados a logs.
+
+A ampliação dos recursos representa maior diversidade de
+componentes e mecanismos de segurança declarados, mas não
+comprova conformidade operacional com o PCI DSS v4.0.1.
+
+Os testes foram realizados com providers simulados e não
+demonstram aceitação das configurações pelas APIs da AWS,
+implantação efetiva ou eficácia operacional dos controles.
+
+**Evidências locais:**
+`evidence/mock-plans/resource-summary.csv`,
+`evidence/mock-plans/resource-details.csv` e
+`evidence/mock-plans/s1-baseline.txt`,
+`evidence/mock-plans/s2-intermediate.txt`,
+`evidence/mock-plans/s3-hardened.txt`.
+
 ## 6. Interpretação técnica e limitações
 
 1. **Checkov:** detecta regras em arquivos IaC; a ausência de um alerta não comprova proteção efetiva. Um aviso de interpretação de string JDBC PostgreSQL apareceu em `checkov.stderr` e deve ser relatado, apesar do resumo indicar zero erros de parsing. Contagens de checks podem mudar conforme o conjunto de recursos avaliados.
@@ -105,7 +139,7 @@ Artefatos examinados: `evidence-s1-baseline.zip`, `evidence-s2-intermediate.zip`
 6. **Terraform mock providers:** os testes verificam propriedades das configurações com recursos simulados, não a aceitação das APIs AWS nem o comportamento de recursos implantados.
 7. **Comparação por recurso:** `scripts/compare_scenarios.py` distingue `PASS`, `FAIL`, `SKIPPED` e `NOT_EVALUATED`, e normaliza de modo controlado dois aliases observados (`GuardDuty this/[0]` e `RDS replica/[0]`). Confirmar a equivalência semântica desses aliases no código; não interpretar `NOT_EVALUATED` como aprovação.
 8. **Risco e conformidade:** checks automatizados não substituem evidências de processos, escopo do ambiente de dados de cartões (CDE), gestão de acesso humano, gestão de incidentes, testes operacionais, monitoramento real, revisão de políticas ou auditoria formal.
-9. **PCI DSS:** o documento acadêmico enviado cita PCI DSS v4.0 (2022). Para referir-se a **v4.0.1**, atualizar a edição normativa e a referência bibliográfica com fonte oficial e verificar se o mapeamento do repositório usa essa edição. Não atribuir uma regra Checkov/Trivy a um requisito PCI DSS sem justificar a correspondência em `docs/PCI-DSS-MAPPING.md`.
+9. **PCI DSS:** este estudo adota o PCI DSS v4.0.1 como referência normativa. A correspondência entre requisitos e controles deve ser conferida no documento `docs/PCI-DSS-MAPPING.md`.
 
 ## 7. Evidências — roteiro de figuras, tabelas e legendas
 
@@ -122,7 +156,7 @@ Artefatos examinados: `evidence-s1-baseline.zip`, `evidence-s2-intermediate.zip`
 | E09 | §4 / limitações | Divergência S1 local/CI | Tabela de 372 vs 355 aprovações, mantendo 25 falhas | *Tabela 2 — Variação observada nas verificações aprovadas pelo Checkov* |
 | E10 | §4 / limitações | Aviso de interpretação Checkov | `cat evidence/s1-baseline/latest/checkov.json.stderr` ou `checkov.stderr` do ZIP | *Figura 7 — Aviso de interpretação de expressão pelo Checkov* |
 
-**Fonte sugerida sob figuras e tabelas:** “Fonte: Elaborado pelos autores (2026), com base nos relatórios do projeto aws-pci-dss-iac-security.” Para screenshots do GitHub, citar o repositório e o commit da execução. Registrar o hash de commit com `git rev-parse HEAD` e URL da execução do Actions **[PREENCHER]**.
+**Fonte sugerida sob figuras e tabelas:** “Fonte: Elaborado pelos autores (2026), com base nos relatórios do projeto aws-pci-dss-iac-security.” Para screenshots do GitHub, citar o repositório e o commit da execução. Registrar o hash de commit com `git rev-parse HEAD` e URL da execução do Actions: https://github.com/joao-guiilherme/aws-pci-dss-iac-security/actions/runs/42456315384.
 
 **Comandos de coleta de metadados (sem AWS):**
 
@@ -155,5 +189,8 @@ A comparação das configurações modeladas mostrou diminuição dos achados re
 - Mapeamento: `docs/PCI-DSS-MAPPING.md`.
 - Limitações: `docs/LIMITATIONS.md`.
 - Fontes primárias dos números: quatro arquivos ZIP do GitHub Actions enviados em 08/11/2026.
-- Execução GitHub Actions: **[PREENCHER URL DA EXECUÇÃO E COMMIT]**.
-- Referência normativa PCI DSS: **[CONFERIR EDIÇÃO E INSERIR REFERÊNCIA OFICIAL EXATA]**.
+- Execução GitHub Actions: [Execução #42456315384](https://github.com/joao-guiilherme/aws-pci-dss-iac-security/actions/runs/42456315384) — commit `c9fe505f4eaa5bd19c08f68b32a2b13afadc1862`.
+- Referência normativa PCI DSS: PCI Security Standards Council (PCI SSC). *Payment Card Industry Data Security Standard (PCI DSS), v4.0.1*. https://www.pcisecuritystandards.org/document_library/.
+
+
+**Commit de referência:** `c9fe505f4eaa5bd19c08f68b32a2b13afadc1862` (branch `main`, antes desta atualização documental).
