@@ -28,6 +28,13 @@ mock_provider "random" {}
 run "hardened_controls_are_planned" {
   command = plan
 
+  assert {
+    condition     = output.audit_bucket_count == 1
+    error_message = "S3 deve criar bucket de auditoria para CloudTrail e Config."
+  }
+
+
+
   # --- Dados (PCI DSS 3.5.1 / 4.2.1 / 8.3 / 12.10) ---
   assert {
     condition     = output.security_posture.data.rds_storage_encrypted == true

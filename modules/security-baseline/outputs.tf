@@ -25,3 +25,8 @@ output "enabled_controls" {
     alerting        = var.enable_alerting
   }
 }
+
+output "audit_bucket_count" {
+  description = "Quantidade de instancias planejadas do bucket de auditoria."
+  value       = length(aws_s3_bucket.audit)
+}

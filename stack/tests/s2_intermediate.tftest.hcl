@@ -27,6 +27,13 @@ run "intermediate_has_preventive_controls_only" {
   command = plan
 
   assert {
+    condition     = output.audit_bucket_count == 1
+    error_message = "S2 deve criar bucket de auditoria para o CloudTrail."
+  }
+
+
+
+  assert {
     condition     = output.security_posture.edge.waf == true && output.security_posture.data.rds_force_tls == true
     error_message = "S2 deve ter WAF e TLS obrigatorio no banco."
   }

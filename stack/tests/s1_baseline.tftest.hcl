@@ -35,6 +35,13 @@ run "baseline_has_no_optional_controls" {
   command = plan
 
   assert {
+    condition     = output.audit_bucket_count == 0
+    error_message = "S1 nao deve criar bucket de auditoria quando CloudTrail e Config estao desabilitados."
+  }
+
+
+
+  assert {
     condition     = output.security_posture.data.rds_multi_az == false && output.security_posture.data.rds_replica == false
     error_message = "Baseline nao deve ter Multi-AZ nem replica."
   }

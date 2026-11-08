@@ -31,3 +31,13 @@ output "security_posture" {
     log_retention_days = var.log_retention_days
   }
 }
+
+output "audit_bucket_id" {
+  description = "ID do bucket de auditoria, ou null quando desabilitado."
+  value       = module.security_baseline.audit_bucket
+}
+
+output "audit_bucket_count" {
+  description = "Quantidade de buckets de auditoria planejados no cenario."
+  value       = module.security_baseline.audit_bucket_count
+}
