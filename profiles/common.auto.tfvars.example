@@ -1,0 +1,5 @@
+# Copie para stack/terraform.tfvars (NAO versionar) e ajuste.
+allowed_account_ids = ["123456789012"]       # sua conta de laboratório
+domain_name         = "pci-lab.seudominio.com.br"
+alert_email         = "voce@exemplo.com"
+admin_cidrs         = []                      # ex.: ["10.200.0.0/24"] (rede da VPN)

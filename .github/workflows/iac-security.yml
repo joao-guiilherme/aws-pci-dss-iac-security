@@ -1,0 +1,116 @@
+name: iac-security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  TF_VERSION: "1.10.5"
+  CONFTEST_VERSION: "0.56.0"
+
+jobs:
+  static:
+    name: fmt / validate / tflint / testes (sem credenciais)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+      - uses: terraform-linters/setup-tflint@v4
+      - run: terraform fmt -recursive -check
+      - run: terraform -chdir=stack init -backend=false -input=false
+      - run: terraform -chdir=stack validate
+      - run: terraform -chdir=bootstrap init -backend=false -input=false && terraform -chdir=bootstrap validate
+      - run: tflint --init && tflint --recursive
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: terraform test (providers mock) nos 3 cenários
+        run: |
+          for s in s1-baseline s2-intermediate s3-hardened; do
+            terraform -chdir=stack test -filter="tests/${s//-/_}.tftest.hcl" -var-file="../profiles/${s}.tfvars"
+          done
+          terraform -chdir=stack test -filter=tests/validation.tftest.hcl -var-file=../profiles/s3-hardened.tfvars
+
+  scan:
+    name: SAST de IaC (${{ matrix.scenario }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [s1-baseline, s2-intermediate, s3-hardened]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkov
+        run: |
+          pip install "checkov==3.2.*"
+          mkdir -p out
+          checkov -d . --framework terraform --var-file profiles/${{ matrix.scenario }}.tfvars \
+            --output json --output-file-path out --quiet || true
+          mv out/results_json.json out/checkov-${{ matrix.scenario }}.json
+          # Gate: somente o cenário hardened precisa passar sem falhas
+          if [ "${{ matrix.scenario }}" = "s3-hardened" ]; then
+            checkov -d . --framework terraform --var-file profiles/s3-hardened.tfvars --quiet --compact
+          fi
+      - name: Trivy (config)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: config
+          scan-ref: stack
+          trivy-config: ""
+          format: json
+          output: out/trivy-${{ matrix.scenario }}.json
+          exit-code: "0"
+        env:
+          TRIVY_TF_VARS: profiles/${{ matrix.scenario }}.tfvars
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidence-${{ matrix.scenario }}
+          path: out/
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  plan-policy:
+    name: plan + conftest (OIDC, opcional)
+    if: ${{ vars.AWS_ROLE_ARN != '' }}
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: init + plan do cenário hardened
+        run: |
+          terraform -chdir=stack init -input=false \
+            -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}" \
+            -backend-config="region=${{ vars.AWS_REGION }}" \
+            -backend-config="key=scenarios/s3-hardened/terraform.tfstate"
+          terraform -chdir=stack plan -input=false -var-file=../profiles/s3-hardened.tfvars -out=tfplan
+          terraform -chdir=stack show -json tfplan > plan.json
+      - name: conftest
+        run: |
+          curl -sSL "https://github.com/open-policy-agent/conftest/releases/download/v${CONFTEST_VERSION}/conftest_${CONFTEST_VERSION}_Linux_x86_64.tar.gz" | tar xz conftest
+          ./conftest test plan.json -p policy
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan-evidence
+          path: plan.json

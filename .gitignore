@@ -1,0 +1,31 @@
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfplan.json
+crash.log
+crash.*.log
+
+# Arquivos sensíveis
+*.tfvars.local
+*.auto.tfvars
+*.auto.tfvars.json
+*.pem
+*.key
+.env
+.env.*
+
+# Backups
+*.bak
+*.bak-*
+*.tf.bak*
+*.hcl.bak*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Evidências geradas
+evidence/

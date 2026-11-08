@@ -1,0 +1,9 @@
+# Configuração do Checkov (varredura estática de IaC)
+framework:
+  - terraform
+  - terraform_plan
+quiet: true
+compact: true
+download-external-modules: false
+evaluate-variables: true
+# Exceções ficam inline (#checkov:skip=ID:justificativa) e catalogadas em docs/LIMITATIONS.md
