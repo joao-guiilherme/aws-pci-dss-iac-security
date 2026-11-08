@@ -25,7 +25,45 @@ run() {
   echo ">> ${name}"
   "$@" > "${OUT}/${artifact}" 2> "${OUT}/${artifact}.stderr"
   local rc=$?
-  local status="PASS"; [[ ${rc} -ne 0 ]] && status="FAIL"
+  local status="PASS"
+
+  if [[ ${rc} -ne 0 ]]; then
+    status="FAIL"
+
+    # Checkov: codigo 1 indica verificacoes de seguranca reprovadas.
+    # Outros codigos permanecem como falha de execucao.
+    if [[ "${name}" == "checkov" && ${rc} -eq 1 ]]; then
+      if python3 - "${OUT}/${artifact}" <<'CHECKOV_JSON'
+import json
+import sys
+
+try:
+    with open(sys.argv[1], encoding="utf-8") as f:
+        data = json.load(f)
+
+    reports = data if isinstance(data, list) else [data]
+
+    valid = (
+        len(reports) > 0
+        and all(
+            isinstance(report, dict)
+            and isinstance(report.get("results"), dict)
+            and isinstance(report.get("results", {}).get("failed_checks"), list)
+            for report in reports
+        )
+        and any(report["results"]["failed_checks"] for report in reports)
+    )
+
+    sys.exit(0 if valid else 1)
+except (OSError, ValueError, TypeError):
+    sys.exit(1)
+CHECKOV_JSON
+      then
+        status="FINDINGS"
+      fi
+    fi
+  fi
+
   echo "${name},${status},${rc},${artifact}" >> "${SUMMARY}"
 }
 
@@ -52,7 +90,11 @@ if have terraform; then
         -filter="tests/${SCENARIO//-/_}.tftest.hcl" -var-file="../${PROFILE}"
 else skip terraform; fi
 
-have tflint && run "tflint" tflint.txt bash -c 'tflint --init >/dev/null 2>&1; tflint --recursive --format json' || skip tflint
+if have tflint; then
+  run "tflint" tflint.txt bash -c 'tflint --init >/dev/null 2>&1 && tflint --recursive --format json'
+else
+  skip tflint
+fi
 
 # ------------------------------------------------------------- 2) SAST de IaC
 if have checkov; then

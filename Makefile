@@ -30,10 +30,9 @@ test: init ## terraform test (providers mock, sem credenciais) no cenario escolh
 	$(TF) test -filter=tests/$(subst -,_,$(SCENARIO)).tftest.hcl -var-file=../$(PROFILE)
 	$(TF) test -filter=tests/validation.tftest.hcl -var-file=../$(PROFILE)
 
-plan: ## plan real (exige credenciais e backend configurado) + conftest
-	$(TF) plan -var-file=../$(PROFILE) -out=tfplan
-	$(TF) show -json tfplan > $(STACK)/plan.json
-	conftest test $(STACK)/plan.json -p policy
+plan: ## Desabilitado: pesquisa sem plano real na AWS
+	@echo "Plano real desabilitado pela metodologia do TCC."
+	@exit 1
 
 evidence: ## Executa a bateria completa e grava evidencias em evidence/<cenario>/<timestamp>
 	./scripts/run-checks.sh $(SCENARIO)

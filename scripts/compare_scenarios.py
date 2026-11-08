@@ -76,8 +76,25 @@ def trivy_stats(data):
     return counts
 
 
+
+def normalize_resource(check_id, resource):
+    """Normaliza apenas equivalencias conhecidas entre os cenarios."""
+    aliases = {
+        (
+            "CKV2_AWS_3",
+            "module.security_baseline.aws_guardduty_detector.this[0]",
+        ): "module.security_baseline.aws_guardduty_detector.this",
+        (
+            "CKV2_AWS_69",
+            "module.data.aws_db_instance.replica[0]",
+        ): "module.data.aws_db_instance.replica",
+    }
+    return aliases.get((check_id, resource), resource)
+
+
 def main() -> int:
     rows, failed_sets, names = [], {}, {}
+    evaluations = {}
     for sc in SCENARIOS:
         base = EVID / sc / "latest"
         ck = checkov_stats(load_json(base / "checkov.json"))
@@ -94,6 +111,34 @@ def main() -> int:
             )
             failed_sets[sc] = ids
             names.update(nm)
+
+            reports = load_json(base / "checkov.json")
+            reports = reports if isinstance(reports, list) else [reports]
+            scenario_evaluations = {}
+
+            for report in reports:
+                for status, field in (
+                    ("PASS", "passed_checks"),
+                    ("SKIPPED", "skipped_checks"),
+                    ("FAIL", "failed_checks"),
+                ):
+                    for check in report.get("results", {}).get(field, []):
+                        check_id = check.get("check_id")
+                        if not check_id:
+                            continue
+
+                        key = (
+                            check_id,
+                            check.get("file_path") or "",
+                            normalize_resource(
+                                check_id, check.get("resource") or ""
+                            ),
+                        )
+
+                        scenario_evaluations[key] = status
+                        names[check_id] = check.get("check_name", "")
+
+            evaluations[sc] = scenario_evaluations
         else:
             row.update(checkov_passed="n/a", checkov_failed="n/a", checkov_skipped="n/a", checkov_pass_rate_pct="n/a")
         if tv:
@@ -118,13 +163,31 @@ def main() -> int:
         for r in rows:
             fh.write("| " + " | ".join(str(r[k]) for k in fields) + " |\n")
 
-    # Quais checks falham em cada cenario (mostra o que a IaC "fechou" de S1 para S3)
-    all_ids = sorted(set().union(*failed_sets.values())) if failed_sets else []
+    # Comparacao por check e recurso Terraform.
+    all_keys = sorted(
+        set().union(*(set(items) for items in evaluations.values()))
+    ) if evaluations else []
+
     with open(EVID / "failed_checks_diff.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
-        w.writerow(["check_id", "check_name"] + SCENARIOS)
-        for cid in all_ids:
-            w.writerow([cid, names.get(cid, "")] + ["FAIL" if cid in failed_sets.get(sc, set()) else "ok" for sc in SCENARIOS])
+        writer = csv.writer(fh)
+        writer.writerow(
+            ["check_id", "check_name", "file_path", "resource"] + SCENARIOS
+        )
+
+        for check_id, file_path, resource in all_keys:
+            statuses = [
+                evaluations.get(sc, {}).get(
+                    (check_id, file_path, resource),
+                    "NOT_EVALUATED"
+                )
+                for sc in SCENARIOS
+            ]
+
+            if "FAIL" in statuses:
+                writer.writerow(
+                    [check_id, names.get(check_id, ""), file_path, resource]
+                    + statuses
+                )
 
     print((EVID / "comparison.md").read_text(encoding="utf-8"))
     print(f"\nArquivos: {EVID/'comparison.csv'}, {EVID/'comparison.md'}, {EVID/'failed_checks_diff.csv'}")

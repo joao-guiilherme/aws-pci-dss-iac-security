@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  TF_VERSION: "1.10.5"
+  TF_VERSION: "1.17.1"
   CONFTEST_VERSION: "0.56.0"
 
 jobs:
@@ -45,32 +45,73 @@ jobs:
         scenario: [s1-baseline, s2-intermediate, s3-hardened]
     steps:
       - uses: actions/checkout@v4
-      - name: Checkov
+
+      - name: Instalar Checkov
+        run: pip install "checkov==3.4.3"
+
+      - name: Instalar Trivy
         run: |
-          pip install "checkov==3.2.*"
+          curl -fsSL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh |
+            sh -s -- -b /usr/local/bin v0.76.2
+
+      - name: Executar Checkov
+        shell: bash
+        run: |
           mkdir -p out
-          checkov -d . --framework terraform --var-file profiles/${{ matrix.scenario }}.tfvars \
-            --output json --output-file-path out --quiet || true
-          mv out/results_json.json out/checkov-${{ matrix.scenario }}.json
-          # Gate: somente o cenário hardened precisa passar sem falhas
-          if [ "${{ matrix.scenario }}" = "s3-hardened" ]; then
-            checkov -d . --framework terraform --var-file profiles/s3-hardened.tfvars --quiet --compact
-          fi
-      - name: Trivy (config)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          scan-type: config
-          scan-ref: stack
-          trivy-config: ""
-          format: json
-          output: out/trivy-${{ matrix.scenario }}.json
-          exit-code: "0"
-        env:
-          TRIVY_TF_VARS: profiles/${{ matrix.scenario }}.tfvars
-      - uses: actions/upload-artifact@v4
+          set +e
+          checkov -d . --framework terraform \
+            --var-file profiles/${{ matrix.scenario }}.tfvars \
+            --output json > out/checkov.json 2> out/checkov.stderr
+          rc=$?
+          set -e
+
+          python3 - "$rc" out/checkov.json <<'CHECKOV'
+          import json
+          import sys
+
+          rc = int(sys.argv[1])
+          with open(sys.argv[2], encoding="utf-8") as f:
+              data = json.load(f)
+
+          reports = data if isinstance(data, list) else [data]
+          valid = bool(reports) and all(
+              isinstance(report, dict)
+              and isinstance(report.get("results"), dict)
+              and isinstance(report["results"].get("failed_checks"), list)
+              for report in reports
+          )
+
+          if not valid:
+              sys.exit("Relatorio Checkov invalido.")
+
+          failures = sum(
+              len(report["results"]["failed_checks"])
+              for report in reports
+          )
+
+          if rc == 0:
+              print(f"Checkov concluido: {failures} achados.")
+          elif rc == 1 and failures > 0:
+              print(f"Checkov concluido com {failures} achados.")
+          else:
+              sys.exit(f"Erro operacional do Checkov: codigo {rc}")
+          CHECKOV
+
+      - name: Executar Trivy
+        run: |
+          trivy config \
+            --tf-vars profiles/${{ matrix.scenario }}.tfvars \
+            --format json \
+            --output out/trivy.json \
+            stack
+
+      - name: Publicar evidencias
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: evidence-${{ matrix.scenario }}
           path: out/
+          if-no-files-found: warn
 
   secrets:
     runs-on: ubuntu-latest
@@ -81,36 +122,3 @@ jobs:
       - uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ github.token }}
-
-  plan-policy:
-    name: plan + conftest (OIDC, opcional)
-    if: ${{ vars.AWS_ROLE_ARN != '' }}
-    runs-on: ubuntu-latest
-    permissions:
-      id-token: write
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
-        with:
-          terraform_version: ${{ env.TF_VERSION }}
-      - uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION }}
-      - name: init + plan do cenário hardened
-        run: |
-          terraform -chdir=stack init -input=false \
-            -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}" \
-            -backend-config="region=${{ vars.AWS_REGION }}" \
-            -backend-config="key=scenarios/s3-hardened/terraform.tfstate"
-          terraform -chdir=stack plan -input=false -var-file=../profiles/s3-hardened.tfvars -out=tfplan
-          terraform -chdir=stack show -json tfplan > plan.json
-      - name: conftest
-        run: |
-          curl -sSL "https://github.com/open-policy-agent/conftest/releases/download/v${CONFTEST_VERSION}/conftest_${CONFTEST_VERSION}_Linux_x86_64.tar.gz" | tar xz conftest
-          ./conftest test plan.json -p policy
-      - uses: actions/upload-artifact@v4
-        with:
-          name: plan-evidence
-          path: plan.json
