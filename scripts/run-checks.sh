@@ -67,6 +67,13 @@ else skip trivy; fi
 # ------------------------------------------------------------- 3) Segredos
 have gitleaks && run "gitleaks" gitleaks.json gitleaks detect --no-banner --report-format json --report-path /dev/stdout || skip gitleaks
 
+# ------------------------------------------------------------- 4) Testes unitarios das politicas Rego
+if have conftest; then
+  run "conftest-unit" conftest-unit.txt conftest verify -p policy
+else
+  skip conftest-unit
+fi
+
 # ------------------------------------------------------------- 4) Policy-as-code sobre o plan (exige credenciais)
 if [[ -n "${TF_PLAN_JSON:-}" && -f "${TF_PLAN_JSON}" ]] && have conftest; then
   run "conftest" conftest.json conftest test "${TF_PLAN_JSON}" -p policy --output json
