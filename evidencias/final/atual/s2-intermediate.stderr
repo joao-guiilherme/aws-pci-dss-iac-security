@@ -1,0 +1,1 @@
+2026-11-08 05:39:27,005 [MainThread  ] [WARNI]  Error in evaluate_try of argument jdbc:postgresql://aws_db_instance.replica[0].endpoint/appdb?sslmode:require - Safe evaluation error: [('SyntaxError', 'jdbc:postgresql://aws_db_instance.replica[0].endpoint/appdb?sslmode:require\nSyntaxError: invalid syntax (<unknown>, line 1)')]

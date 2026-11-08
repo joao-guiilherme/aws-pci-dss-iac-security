@@ -1,0 +1,160 @@
+=== COMMIT BASE ===
+a3e4a80fb1dd6a254178f0304aea39f9fd24a049
+
+=== ALTERAÇÕES LOCAIS ===
+ M bootstrap/main.tf
+ M modules/data/outputs.tf
+ M modules/data/rds.tf
+ M modules/security-baseline/audit_bucket.tf
+ M modules/security-baseline/outputs.tf
+ M profiles/s3-hardened.tfvars
+ M stack/tests/s3_hardened.tftest.hcl
+?? evidencias/
+
+=== DIFERENÇAS ===
+ bootstrap/main.tf                         |  2 +-
+ modules/data/outputs.tf                   |  4 ++++
+ modules/data/rds.tf                       |  1 +
+ modules/security-baseline/audit_bucket.tf |  4 ++--
+ modules/security-baseline/outputs.tf      | 14 ++++++++++++++
+ profiles/s3-hardened.tfvars               |  3 +++
+ stack/tests/s3_hardened.tftest.hcl        | 32 +++++++++++++++++++++++++++++++
+ 7 files changed, 57 insertions(+), 3 deletions(-)
+diff --git a/bootstrap/main.tf b/bootstrap/main.tf
+index 663cd66..af51b55 100644
+--- a/bootstrap/main.tf
++++ b/bootstrap/main.tf
+@@ -211,7 +211,7 @@ data "aws_iam_policy_document" "gha_state" {
+   statement {
+     sid       = "StateObjects"
+     effect    = "Allow"
+-    actions   = ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"]
++    actions   = ["s3:GetObject"]
+     resources = ["${aws_s3_bucket.state.arn}/*"]
+   }
+
+diff --git a/modules/data/outputs.tf b/modules/data/outputs.tf
+index 3508da7..9320d33 100644
+--- a/modules/data/outputs.tf
++++ b/modules/data/outputs.tf
+@@ -43,6 +43,10 @@ output "posture" {
+       for parameter in aws_db_parameter_group.this.parameter :
+       parameter.name == "rds.force_ssl" && parameter.value == "1"
+     ])
++    rds_primary_parameter_group = aws_db_instance.primary.parameter_group_name
++    rds_replica_parameter_group = try(aws_db_instance.replica[0].parameter_group_name, null)
++    rds_replica_multi_az        = try(aws_db_instance.replica[0].multi_az, null)
++    rds_replica_public          = try(aws_db_instance.replica[0].publicly_accessible, null)
+     rds_audit_logging  = var.rds_audit_logging
+     rds_replica        = length(aws_db_instance.replica) > 0
+     rds_cmk            = var.kms_data_key_arn != null
+diff --git a/modules/data/rds.tf b/modules/data/rds.tf
+index bab281e..9519c2f 100644
+--- a/modules/data/rds.tf
++++ b/modules/data/rds.tf
+@@ -158,6 +158,7 @@ resource "aws_db_instance" "replica" {
+   identifier          = "${var.name}-pg-replica"
+   replicate_source_db = aws_db_instance.primary.identifier
+   instance_class      = var.rds_replica_instance_class
++  multi_az            = var.rds_multi_az
+
+   storage_encrypted      = true
+   kms_key_id             = var.kms_data_key_arn
+diff --git a/modules/security-baseline/audit_bucket.tf b/modules/security-baseline/audit_bucket.tf
+index e1aa40f..27d196a 100644
+--- a/modules/security-baseline/audit_bucket.tf
++++ b/modules/security-baseline/audit_bucket.tf
+@@ -71,8 +71,8 @@ resource "aws_s3_bucket_object_lock_configuration" "audit" {
+
+   rule {
+     default_retention {
+-      mode = "GOVERNANCE"
+-      days = 30
++      mode = "COMPLIANCE"
++      days = var.audit_log_retention_days
+     }
+   }
+
+diff --git a/modules/security-baseline/outputs.tf b/modules/security-baseline/outputs.tf
+index 3838c65..27d62dc 100644
+--- a/modules/security-baseline/outputs.tf
++++ b/modules/security-baseline/outputs.tf
+@@ -30,3 +30,17 @@ output "audit_bucket_count" {
+   description = "Quantidade de instancias planejadas do bucket de auditoria."
+   value       = length(aws_s3_bucket.audit)
+ }
++
++# Evidencias declarativas do Object Lock
++output "audit_object_lock" {
++  description = "Configuracao declarada do Object Lock do bucket de auditoria."
++  value = {
++    enabled = length(aws_s3_bucket_object_lock_configuration.audit) > 0
++    mode = length(aws_s3_bucket_object_lock_configuration.audit) > 0 ? (
++      aws_s3_bucket_object_lock_configuration.audit[0].rule[0].default_retention[0].mode
++    ) : null
++    retention_days = length(aws_s3_bucket_object_lock_configuration.audit) > 0 ? (
++      aws_s3_bucket_object_lock_configuration.audit[0].rule[0].default_retention[0].days
++    ) : null
++  }
++}
+diff --git a/profiles/s3-hardened.tfvars b/profiles/s3-hardened.tfvars
+index 9fbb620..c7b6e45 100644
+--- a/profiles/s3-hardened.tfvars
++++ b/profiles/s3-hardened.tfvars
+@@ -53,3 +53,6 @@ enable_alerting          = true
+ # Acesso privado a serviços AWS deve ocorrer via VPC Endpoints.
+ # Destinos externos exigem autorização explícita.
+ egress_allowed_cidrs = []
++
++# Protecao WORM dos logs de auditoria
++audit_bucket_object_lock = true
+diff --git a/stack/tests/s3_hardened.tftest.hcl b/stack/tests/s3_hardened.tftest.hcl
+index 273400a..9883d94 100644
+--- a/stack/tests/s3_hardened.tftest.hcl
++++ b/stack/tests/s3_hardened.tftest.hcl
+@@ -35,6 +35,22 @@ run "hardened_controls_are_planned" {
+
+
+
++  # --- Protecao dos logs de auditoria (PCI DSS 10.5) ---
++  assert {
++    condition     = module.security_baseline.audit_object_lock.enabled == true
++    error_message = "S3 Hardened deve habilitar Object Lock no bucket de auditoria."
++  }
++
++  assert {
++    condition     = module.security_baseline.audit_object_lock.mode == "COMPLIANCE"
++    error_message = "Object Lock deve utilizar o modo COMPLIANCE."
++  }
++
++  assert {
++    condition     = module.security_baseline.audit_object_lock.retention_days == 400
++    error_message = "Object Lock deve proteger os registros por pelo menos 365 dias."
++  }
++
+   # --- Dados (PCI DSS 3.5.1 / 4.2.1 / 8.3 / 12.10) ---
+   assert {
+     condition     = output.security_posture.data.rds_storage_encrypted == true
+@@ -65,6 +81,22 @@ run "hardened_controls_are_planned" {
+     error_message = "CMK e TLS obrigatorio devem estar habilitados."
+   }
+
++  # --- Verificacoes adicionais do RDS Hardened ---
++  assert {
++    condition     = output.security_posture.data.rds_replica == true
++    error_message = "S3 Hardened deve possuir replica de leitura."
++  }
++
++  assert {
++    condition     = output.security_posture.data.rds_replica_multi_az == true
++    error_message = "Replica RDS deve utilizar Multi-AZ no S3."
++  }
++
++  assert {
++    condition     = output.security_posture.data.rds_replica_public == false
++    error_message = "Replica RDS nao pode ser publicamente acessivel."
++  }
++
+   # --- Borda (PCI DSS 4.2.1 / 6.4.2 / 10.2) ---
+   assert {
+     condition     = output.security_posture.edge.waf == true

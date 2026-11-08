@@ -1,0 +1,13 @@
+2026-11-08T05:29:08-03:00
+a3e4a80fb1dd6a254178f0304aea39f9fd24a049
+ M bootstrap/main.tf
+ M modules/data/outputs.tf
+ M modules/data/rds.tf
+ M modules/security-baseline/audit_bucket.tf
+ M modules/security-baseline/outputs.tf
+ M profiles/s3-hardened.tfvars
+ M stack/tests/s3_hardened.tftest.hcl
+?? evidencias/
+Terraform v1.17.1
+on linux_amd64
+3.4.3

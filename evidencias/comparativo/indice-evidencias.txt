@@ -1,0 +1,11 @@
+evidencias/comparativo/indice-evidencias.txt
+evidencias/comparativo/inventario-controles.txt
+evidencias/comparativo/metadata-final.txt
+evidencias/comparativo/resumo.csv
+evidencias/s1/checkov.json/results_json.json
+evidencias/s1/resultado.json
+evidencias/s2/checkov.json/results_json.json
+evidencias/s2/resultado.json
+evidencias/s3/checkov.json/results_json.json
+evidencias/s3/resultado.json
+evidencias/s3/terraform-test.txt

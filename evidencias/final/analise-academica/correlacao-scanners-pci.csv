@@ -1,0 +1,29 @@
+Item,Requisito PCI DSS,Arquivos candidatos,Ocorrencias Checkov associadas,Ocorrencias Trivy associadas,Interpretacao
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf; modules/edge/alb.tf,7,10,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+02,1.3.2,modules/network/main.tf; modules/workload/services.tf,1,9,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+03,1.4.1,modules/network/main.tf,1,1,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+04,1.2.7,docs/EXPERIMENT-PROTOCOL.md,0,0,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+05,2.2.1 / 2.2.5,modules/workload/services.tf; modules/security-baseline/account.tf,0,8,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+06,2.2.7,modules/edge/alb.tf; modules/workload/services.tf,6,17,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+07,3.3,modules/edge/waf.tf; modules/data/rds.tf,18,5,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+08,3.5.1,modules/data/rds.tf; modules/data/redis.tf,21,5,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+09,3.6 / 3.7,modules/security-baseline/kms.tf; modules/data/secrets.tf,9,0,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+10,4.2.1,modules/edge/alb.tf; modules/data/rds.tf; modules/data/redis.tf,27,14,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+11,5.x,modules/security-baseline/detection.tf,3,0,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+12,6.3.1 / 6.3.2,modules/workload/ecr.tf; modules/security-baseline/detection.tf,3,4,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+13,6.4.2,modules/edge/waf.tf,1,0,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+14,6.5.1,docs/EXPERIMENT-PROTOCOL.md,0,0,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+15,7.2.x,modules/workload/iam.tf,0,0,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+16,8.3.6 / 8.3.9,modules/security-baseline/account.tf,0,0,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+17,8.4.x,modules/security-baseline/account.tf; modules/security-baseline/alerting.tf,0,0,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+18,8.6.2,modules/data/secrets.tf; modules/data/rds.tf,17,5,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+19,10.2.1,modules/security-baseline/cloudtrail.tf; modules/network/main.tf,2,1,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf; modules/security-baseline/cloudtrail.tf,2,4,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+21,10.4.1.1,modules/security-baseline/alerting.tf,0,0,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+22,10.5.1,modules/security-baseline/audit_bucket.tf; modules/security-baseline/alerting.tf,1,4,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+23,10.7.2,modules/security-baseline/config.tf; modules/security-baseline/alerting.tf,0,0,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+24,11.3.1,modules/security-baseline/detection.tf,3,0,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+25,11.5.1,modules/security-baseline/detection.tf,3,0,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+26,11.5.2,modules/security-baseline/config.tf,0,0,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+27,12.x,docs/LIMITATIONS.md,0,0,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO
+28,A1,docs/LIMITATIONS.md,0,0,CORRELACAO_POR_CAMINHO_NAO_VALIDA_REQUISITO

@@ -1,0 +1,7 @@
+tests/validation.tftest.hcl... in progress
+  run "rejects_unknown_scenario"... pass
+  run "rejects_invalid_log_retention"... pass
+tests/validation.tftest.hcl... tearing down
+tests/validation.tftest.hcl... pass
+
+Success! 2 passed, 0 failed.

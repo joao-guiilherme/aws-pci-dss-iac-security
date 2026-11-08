@@ -1,0 +1,50 @@
+===== PERFIL S3 =====
+13:use_cmk            = true
+23:rds_enforce_tls           = true
+37:enable_container_insights = true
+45:enable_guardduty         = true
+
+===== ECS CONTAINER INSIGHTS =====
+6-  name = "${var.name}-cluster"
+7-
+8-  setting {
+9:    name  = "containerInsights"
+10-    value = var.enable_container_insights ? "enabled" : "disabled"
+11-  }
+12-
+13-  tags = var.tags
+14-}
+15-
+
+===== RDS TLS =====
+40-
+41-  dynamic "parameter" {
+42-    for_each = var.rds_enforce_tls ? [1] : []
+43-
+44-    content {
+45:      name         = "rds.force_ssl"
+46-      value        = "1"
+47-      apply_method = "immediate"
+48-    }
+49-  }
+50-
+51-  dynamic "parameter" {
+52-    for_each = var.rds_enforce_tls ? [1] : []
+53-
+54-    content {
+55-      name         = "password_encryption"
+56-      value        = "scram-sha-256"
+57-      apply_method = "immediate"
+128:  parameter_group_name   = aws_db_parameter_group.this.name
+166:  parameter_group_name   = aws_db_parameter_group.this.name
+
+===== GUARDDUTY =====
+5:resource "aws_guardduty_detector" "this" {
+6-  count = var.enable_guardduty ? 1 : 0
+7-
+8-  enable                       = true
+9-  finding_publishing_frequency = "FIFTEEN_MINUTES"
+10-
+11-  tags = var.tags
+12-}
+13-

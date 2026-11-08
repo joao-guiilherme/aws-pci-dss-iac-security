@@ -1,0 +1,56 @@
+Scenario,Rule,Resource,File,Description
+s1-baseline,CKV_AWS_356,aws_iam_policy_document.state_kms,/bootstrap/main.tf,"Ensure no IAM policies documents allow ""*"" as a statement's resource for restrictable actions"
+s1-baseline,CKV_AWS_111,aws_iam_policy_document.state_kms,/bootstrap/main.tf,Ensure IAM policies does not allow write access without constraints
+s1-baseline,CKV_AWS_109,aws_iam_policy_document.state_kms,/bootstrap/main.tf,Ensure IAM policies does not allow permissions management / resource exposure without constraints
+s1-baseline,CKV_AWS_157,module.data.aws_db_instance.primary,/modules/data/rds.tf,Ensure that RDS instances have Multi-AZ enabled
+s1-baseline,CKV_AWS_353,module.data.aws_db_instance.primary,/modules/data/rds.tf,Ensure that RDS instances have performance insights enabled
+s1-baseline,CKV_AWS_293,module.data.aws_db_instance.primary,/modules/data/rds.tf,Ensure that AWS database instances have deletion protection enabled
+s1-baseline,CKV_AWS_161,module.data.aws_db_instance.primary,/modules/data/rds.tf,Ensure RDS database has IAM authentication enabled
+s1-baseline,CKV_AWS_118,module.data.aws_db_instance.primary,/modules/data/rds.tf,Ensure that enhanced monitoring is enabled for Amazon RDS instances
+s1-baseline,CKV_AWS_129,module.data.aws_db_instance.primary,/modules/data/rds.tf,Ensure that respective logs of Amazon Relational Database Service (Amazon RDS) are enabled
+s1-baseline,CKV_AWS_338,module.data.aws_cloudwatch_log_group.redis,/modules/data/redis.tf,Ensure CloudWatch log groups retains logs for at least 1 year
+s1-baseline,CKV_AWS_150,module.edge.aws_lb.public,/modules/edge/alb.tf,Ensure that Load Balancer has deletion protection enabled
+s1-baseline,CKV_AWS_150,module.edge.aws_lb.internal,/modules/edge/alb.tf,Ensure that Load Balancer has deletion protection enabled
+s1-baseline,CKV_AWS_356,module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,"Ensure no IAM policies documents allow ""*"" as a statement's resource for restrictable actions"
+s1-baseline,CKV_AWS_111,module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,Ensure IAM policies does not allow write access without constraints
+s1-baseline,CKV_AWS_109,module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,Ensure IAM policies does not allow permissions management / resource exposure without constraints
+s1-baseline,CKV_AWS_65,module.workload.aws_ecs_cluster.this,/modules/workload/cluster.tf,Ensure container insights are enabled on ECS cluster
+s1-baseline,CKV2_AWS_69,module.data.aws_db_instance.primary,/modules/data/rds.tf,Ensure AWS RDS database instance configured with encryption in transit
+s1-baseline,CKV2_AWS_69,module.data.aws_db_instance.replica,/modules/data/rds.tf,Ensure AWS RDS database instance configured with encryption in transit
+s1-baseline,CKV2_AWS_74,module.edge.aws_lb_listener.public_https,/modules/edge/alb.tf,Ensure AWS Load Balancers use strong ciphers
+s1-baseline,CKV2_AWS_74,module.edge.aws_lb_listener.internal_https,/modules/edge/alb.tf,Ensure AWS Load Balancers use strong ciphers
+s1-baseline,CKV_AWS_145,module.security_baseline.aws_s3_bucket.audit,/modules/security-baseline/audit_bucket.tf,Ensure that S3 buckets are encrypted with KMS by default
+s1-baseline,CKV2_AWS_3,module.security_baseline.aws_guardduty_detector.this,/modules/security-baseline/detection.tf,Ensure GuardDuty is enabled to specific org/region
+s1-baseline,CKV2_AWS_50,module.data.aws_elasticache_replication_group.this,/modules/data/redis.tf,Ensure AWS ElastiCache Redis cluster with Multi-AZ Automatic Failover feature set to enabled
+s1-baseline,CKV_AWS_103,module.edge.aws_lb_listener.public_https,/modules/edge/alb.tf,Ensure that load balancer is using at least TLS 1.2
+s1-baseline,CKV_AWS_103,module.edge.aws_lb_listener.internal_https,/modules/edge/alb.tf,Ensure that load balancer is using at least TLS 1.2
+s2-intermediate,CKV_AWS_356,aws_iam_policy_document.state_kms,/bootstrap/main.tf,"Ensure no IAM policies documents allow ""*"" as a statement's resource for restrictable actions"
+s2-intermediate,CKV_AWS_111,aws_iam_policy_document.state_kms,/bootstrap/main.tf,Ensure IAM policies does not allow write access without constraints
+s2-intermediate,CKV_AWS_109,aws_iam_policy_document.state_kms,/bootstrap/main.tf,Ensure IAM policies does not allow permissions management / resource exposure without constraints
+s2-intermediate,CKV_AWS_157,module.data.aws_db_instance.primary,/modules/data/rds.tf,Ensure that RDS instances have Multi-AZ enabled
+s2-intermediate,CKV_AWS_353,module.data.aws_db_instance.primary,/modules/data/rds.tf,Ensure that RDS instances have performance insights enabled
+s2-intermediate,CKV_AWS_161,module.data.aws_db_instance.primary,/modules/data/rds.tf,Ensure RDS database has IAM authentication enabled
+s2-intermediate,CKV_AWS_118,module.data.aws_db_instance.primary,/modules/data/rds.tf,Ensure that enhanced monitoring is enabled for Amazon RDS instances
+s2-intermediate,CKV_AWS_129,module.data.aws_db_instance.primary,/modules/data/rds.tf,Ensure that respective logs of Amazon Relational Database Service (Amazon RDS) are enabled
+s2-intermediate,CKV_AWS_338,module.data.aws_cloudwatch_log_group.redis,/modules/data/redis.tf,Ensure CloudWatch log groups retains logs for at least 1 year
+s2-intermediate,CKV_AWS_338,module.edge.aws_cloudwatch_log_group.waf[0],/modules/edge/waf.tf,Ensure CloudWatch log groups retains logs for at least 1 year
+s2-intermediate,CKV_AWS_338,module.network.aws_cloudwatch_log_group.flow_logs[0],/modules/network/main.tf,Ensure CloudWatch log groups retains logs for at least 1 year
+s2-intermediate,CKV_AWS_338,module.security_baseline.aws_cloudwatch_log_group.trail[0],/modules/security-baseline/cloudtrail.tf,Ensure CloudWatch log groups retains logs for at least 1 year
+s2-intermediate,CKV_AWS_356,module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,"Ensure no IAM policies documents allow ""*"" as a statement's resource for restrictable actions"
+s2-intermediate,CKV_AWS_111,module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,Ensure IAM policies does not allow write access without constraints
+s2-intermediate,CKV_AWS_109,module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,Ensure IAM policies does not allow permissions management / resource exposure without constraints
+s2-intermediate,CKV_AWS_65,module.workload.aws_ecs_cluster.this,/modules/workload/cluster.tf,Ensure container insights are enabled on ECS cluster
+s2-intermediate,CKV2_AWS_69,module.data.aws_db_instance.primary,/modules/data/rds.tf,Ensure AWS RDS database instance configured with encryption in transit
+s2-intermediate,CKV2_AWS_69,module.data.aws_db_instance.replica,/modules/data/rds.tf,Ensure AWS RDS database instance configured with encryption in transit
+s2-intermediate,CKV2_AWS_3,module.security_baseline.aws_guardduty_detector.this[0],/modules/security-baseline/detection.tf,Ensure GuardDuty is enabled to specific org/region
+s2-intermediate,CKV2_AWS_50,module.data.aws_elasticache_replication_group.this,/modules/data/redis.tf,Ensure AWS ElastiCache Redis cluster with Multi-AZ Automatic Failover feature set to enabled
+s3-hardened,CKV_AWS_356,aws_iam_policy_document.state_kms,/bootstrap/main.tf,"Ensure no IAM policies documents allow ""*"" as a statement's resource for restrictable actions"
+s3-hardened,CKV_AWS_111,aws_iam_policy_document.state_kms,/bootstrap/main.tf,Ensure IAM policies does not allow write access without constraints
+s3-hardened,CKV_AWS_109,aws_iam_policy_document.state_kms,/bootstrap/main.tf,Ensure IAM policies does not allow permissions management / resource exposure without constraints
+s3-hardened,CKV_AWS_356,module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,"Ensure no IAM policies documents allow ""*"" as a statement's resource for restrictable actions"
+s3-hardened,CKV_AWS_111,module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,Ensure IAM policies does not allow write access without constraints
+s3-hardened,CKV_AWS_109,module.security_baseline.aws_iam_policy_document.key,/modules/security-baseline/kms.tf,Ensure IAM policies does not allow permissions management / resource exposure without constraints
+s3-hardened,CKV_AWS_65,module.workload.aws_ecs_cluster.this,/modules/workload/cluster.tf,Ensure container insights are enabled on ECS cluster
+s3-hardened,CKV2_AWS_69,module.data.aws_db_instance.primary,/modules/data/rds.tf,Ensure AWS RDS database instance configured with encryption in transit
+s3-hardened,CKV2_AWS_69,module.data.aws_db_instance.replica[0],/modules/data/rds.tf,Ensure AWS RDS database instance configured with encryption in transit
+s3-hardened,CKV2_AWS_3,module.security_baseline.aws_guardduty_detector.this[0],/modules/security-baseline/detection.tf,Ensure GuardDuty is enabled to specific org/region

@@ -1,0 +1,37 @@
+Data: 2026-11-08T05:50:47-03:00
+Commit: 021492599789ec9bf1dd5188e40a22edee462b88
+Branch: main
+Terraform:
+Terraform v1.17.1
+on linux_amd64
+
+
+Checkov:
+3.4.3
+
+Arquivos de evidencias:
+bootstrap-init.log
+checkov-version.txt
+comparativo.csv
+falhas-detalhadas.csv
+fmt-final.log
+format.log
+git-diff-check.log
+gitleaks.json
+metadata-final.txt
+s1-baseline.json
+s1-baseline.stderr
+s2-intermediate.json
+s2-intermediate.stderr
+s3-hardened.json
+s3-hardened.stderr
+terraform-tests.log
+tflint-init.log
+tflint-version.txt
+tflint.log
+trivy/s1-baseline.json
+trivy/s2-intermediate.json
+trivy/s3-hardened.json
+validate-bootstrap.log
+validate-final.log
+validate-stack.log

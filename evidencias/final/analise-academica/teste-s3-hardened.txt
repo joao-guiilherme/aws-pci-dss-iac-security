@@ -1,0 +1,6 @@
+tests/s3_hardened.tftest.hcl... in progress
+  run "hardened_controls_are_planned"... pass
+tests/s3_hardened.tftest.hcl... tearing down
+tests/s3_hardened.tftest.hcl... pass
+
+Success! 1 passed, 0 failed.

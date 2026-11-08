@@ -1,0 +1,434 @@
+Item,Requisito PCI DSS,Arquivo,Tipo de bloco,Recurso ou modulo,Linha
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_vpc this,23
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_default_security_group this,33
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_internet_gateway this,38
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_subnet public,46
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_subnet app,56
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_subnet data,67
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_eip nat,80
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_nat_gateway this,86
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_route_table public,98
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_route public_internet,103
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_route_table_association public,109
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_route_table app,118
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_route app_nat,124
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_route_table_association app,132
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_route_table data,141
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_route_table_association data,146
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_network_acl data,155
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_network_acl_rule data_in_from_app,163
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_network_acl_rule data_out_to_app,176
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_network_acl_rule data_in_intra_tier,216
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_network_acl_rule data_out_intra_tier,229
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_cloudwatch_log_group flow_logs,244
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,data,aws_iam_policy_document flow_logs_assume,253
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,data,aws_iam_policy_document flow_logs,265
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_iam_role flow_logs,279
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_iam_role_policy flow_logs,288
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_flow_log this,296
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_security_group endpoints,311
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_vpc_security_group_ingress_rule endpoints_https,324
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_vpc_endpoint s3,335
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,resource,aws_vpc_endpoint interface,346
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,resource,aws_security_group public_alb,9
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,resource,aws_vpc_security_group_ingress_rule public_alb_https_v4,20
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,resource,aws_vpc_security_group_ingress_rule public_alb_https_v6,29
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,resource,aws_security_group internal_alb,38
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,resource,aws_vpc_security_group_ingress_rule internal_alb_https,50
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,data,aws_elb_service_account this,66
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,resource,aws_s3_bucket alb_logs,67
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,resource,aws_s3_bucket_ownership_controls alb_logs,79
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,resource,aws_s3_bucket_public_access_block alb_logs,89
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,resource,aws_s3_bucket_versioning alb_logs,99
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,resource,aws_s3_bucket_server_side_encryption_configuration alb_logs,109
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,resource,aws_s3_bucket_lifecycle_configuration alb_logs,121
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,data,aws_iam_policy_document alb_logs,153
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,resource,aws_s3_bucket_policy alb_logs,199
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,resource,aws_lb public,210
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,resource,aws_lb internal,235
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,resource,aws_lb_listener public_https,263
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,resource,aws_lb_listener internal_https,280
+02,1.3.2,modules/network/main.tf,resource,aws_vpc this,23
+02,1.3.2,modules/network/main.tf,resource,aws_default_security_group this,33
+02,1.3.2,modules/network/main.tf,resource,aws_internet_gateway this,38
+02,1.3.2,modules/network/main.tf,resource,aws_subnet public,46
+02,1.3.2,modules/network/main.tf,resource,aws_subnet app,56
+02,1.3.2,modules/network/main.tf,resource,aws_subnet data,67
+02,1.3.2,modules/network/main.tf,resource,aws_eip nat,80
+02,1.3.2,modules/network/main.tf,resource,aws_nat_gateway this,86
+02,1.3.2,modules/network/main.tf,resource,aws_route_table public,98
+02,1.3.2,modules/network/main.tf,resource,aws_route public_internet,103
+02,1.3.2,modules/network/main.tf,resource,aws_route_table_association public,109
+02,1.3.2,modules/network/main.tf,resource,aws_route_table app,118
+02,1.3.2,modules/network/main.tf,resource,aws_route app_nat,124
+02,1.3.2,modules/network/main.tf,resource,aws_route_table_association app,132
+02,1.3.2,modules/network/main.tf,resource,aws_route_table data,141
+02,1.3.2,modules/network/main.tf,resource,aws_route_table_association data,146
+02,1.3.2,modules/network/main.tf,resource,aws_network_acl data,155
+02,1.3.2,modules/network/main.tf,resource,aws_network_acl_rule data_in_from_app,163
+02,1.3.2,modules/network/main.tf,resource,aws_network_acl_rule data_out_to_app,176
+02,1.3.2,modules/network/main.tf,resource,aws_network_acl_rule data_in_intra_tier,216
+02,1.3.2,modules/network/main.tf,resource,aws_network_acl_rule data_out_intra_tier,229
+02,1.3.2,modules/network/main.tf,resource,aws_cloudwatch_log_group flow_logs,244
+02,1.3.2,modules/network/main.tf,data,aws_iam_policy_document flow_logs_assume,253
+02,1.3.2,modules/network/main.tf,data,aws_iam_policy_document flow_logs,265
+02,1.3.2,modules/network/main.tf,resource,aws_iam_role flow_logs,279
+02,1.3.2,modules/network/main.tf,resource,aws_iam_role_policy flow_logs,288
+02,1.3.2,modules/network/main.tf,resource,aws_flow_log this,296
+02,1.3.2,modules/network/main.tf,resource,aws_security_group endpoints,311
+02,1.3.2,modules/network/main.tf,resource,aws_vpc_security_group_ingress_rule endpoints_https,324
+02,1.3.2,modules/network/main.tf,resource,aws_vpc_endpoint s3,335
+02,1.3.2,modules/network/main.tf,resource,aws_vpc_endpoint interface,346
+02,1.3.2,modules/workload/services.tf,resource,aws_cloudwatch_log_group svc,4
+02,1.3.2,modules/workload/services.tf,resource,aws_security_group svc,16
+02,1.3.2,modules/workload/services.tf,resource,aws_vpc_security_group_ingress_rule svc_from_alb,29
+02,1.3.2,modules/workload/services.tf,resource,aws_vpc_security_group_egress_rule alb_to_svc,42
+02,1.3.2,modules/workload/services.tf,resource,aws_vpc_security_group_egress_rule svc_to_rds,54
+02,1.3.2,modules/workload/services.tf,resource,aws_vpc_security_group_ingress_rule rds_from_svc,64
+02,1.3.2,modules/workload/services.tf,resource,aws_vpc_security_group_egress_rule svc_to_redis,75
+02,1.3.2,modules/workload/services.tf,resource,aws_vpc_security_group_ingress_rule redis_from_svc,86
+02,1.3.2,modules/workload/services.tf,resource,aws_vpc_security_group_egress_rule svc_https_vpc,100
+02,1.3.2,modules/workload/services.tf,resource,aws_vpc_security_group_egress_rule svc_https_s3,112
+02,1.3.2,modules/workload/services.tf,resource,aws_vpc_security_group_egress_rule svc_https_allowed,122
+02,1.3.2,modules/workload/services.tf,resource,aws_ecs_task_definition svc,138
+02,1.3.2,modules/workload/services.tf,resource,aws_lb_target_group svc,201
+02,1.3.2,modules/workload/services.tf,resource,aws_lb_listener_rule svc,227
+02,1.3.2,modules/workload/services.tf,resource,aws_route53_record svc,245
+02,1.3.2,modules/workload/services.tf,resource,aws_ecs_service svc,261
+02,1.3.2,modules/workload/services.tf,resource,aws_appautoscaling_target svc,305
+02,1.3.2,modules/workload/services.tf,resource,aws_appautoscaling_policy cpu,314
+03,1.4.1,modules/network/main.tf,resource,aws_vpc this,23
+03,1.4.1,modules/network/main.tf,resource,aws_default_security_group this,33
+03,1.4.1,modules/network/main.tf,resource,aws_internet_gateway this,38
+03,1.4.1,modules/network/main.tf,resource,aws_subnet public,46
+03,1.4.1,modules/network/main.tf,resource,aws_subnet app,56
+03,1.4.1,modules/network/main.tf,resource,aws_subnet data,67
+03,1.4.1,modules/network/main.tf,resource,aws_eip nat,80
+03,1.4.1,modules/network/main.tf,resource,aws_nat_gateway this,86
+03,1.4.1,modules/network/main.tf,resource,aws_route_table public,98
+03,1.4.1,modules/network/main.tf,resource,aws_route public_internet,103
+03,1.4.1,modules/network/main.tf,resource,aws_route_table_association public,109
+03,1.4.1,modules/network/main.tf,resource,aws_route_table app,118
+03,1.4.1,modules/network/main.tf,resource,aws_route app_nat,124
+03,1.4.1,modules/network/main.tf,resource,aws_route_table_association app,132
+03,1.4.1,modules/network/main.tf,resource,aws_route_table data,141
+03,1.4.1,modules/network/main.tf,resource,aws_route_table_association data,146
+03,1.4.1,modules/network/main.tf,resource,aws_network_acl data,155
+03,1.4.1,modules/network/main.tf,resource,aws_network_acl_rule data_in_from_app,163
+03,1.4.1,modules/network/main.tf,resource,aws_network_acl_rule data_out_to_app,176
+03,1.4.1,modules/network/main.tf,resource,aws_network_acl_rule data_in_intra_tier,216
+03,1.4.1,modules/network/main.tf,resource,aws_network_acl_rule data_out_intra_tier,229
+03,1.4.1,modules/network/main.tf,resource,aws_cloudwatch_log_group flow_logs,244
+03,1.4.1,modules/network/main.tf,data,aws_iam_policy_document flow_logs_assume,253
+03,1.4.1,modules/network/main.tf,data,aws_iam_policy_document flow_logs,265
+03,1.4.1,modules/network/main.tf,resource,aws_iam_role flow_logs,279
+03,1.4.1,modules/network/main.tf,resource,aws_iam_role_policy flow_logs,288
+03,1.4.1,modules/network/main.tf,resource,aws_flow_log this,296
+03,1.4.1,modules/network/main.tf,resource,aws_security_group endpoints,311
+03,1.4.1,modules/network/main.tf,resource,aws_vpc_security_group_ingress_rule endpoints_https,324
+03,1.4.1,modules/network/main.tf,resource,aws_vpc_endpoint s3,335
+03,1.4.1,modules/network/main.tf,resource,aws_vpc_endpoint interface,346
+04,1.2.7,docs/EXPERIMENT-PROTOCOL.md,NENHUM_BLOCO_IDENTIFICADO,,
+05,2.2.1 / 2.2.5,modules/workload/services.tf,resource,aws_cloudwatch_log_group svc,4
+05,2.2.1 / 2.2.5,modules/workload/services.tf,resource,aws_security_group svc,16
+05,2.2.1 / 2.2.5,modules/workload/services.tf,resource,aws_vpc_security_group_ingress_rule svc_from_alb,29
+05,2.2.1 / 2.2.5,modules/workload/services.tf,resource,aws_vpc_security_group_egress_rule alb_to_svc,42
+05,2.2.1 / 2.2.5,modules/workload/services.tf,resource,aws_vpc_security_group_egress_rule svc_to_rds,54
+05,2.2.1 / 2.2.5,modules/workload/services.tf,resource,aws_vpc_security_group_ingress_rule rds_from_svc,64
+05,2.2.1 / 2.2.5,modules/workload/services.tf,resource,aws_vpc_security_group_egress_rule svc_to_redis,75
+05,2.2.1 / 2.2.5,modules/workload/services.tf,resource,aws_vpc_security_group_ingress_rule redis_from_svc,86
+05,2.2.1 / 2.2.5,modules/workload/services.tf,resource,aws_vpc_security_group_egress_rule svc_https_vpc,100
+05,2.2.1 / 2.2.5,modules/workload/services.tf,resource,aws_vpc_security_group_egress_rule svc_https_s3,112
+05,2.2.1 / 2.2.5,modules/workload/services.tf,resource,aws_vpc_security_group_egress_rule svc_https_allowed,122
+05,2.2.1 / 2.2.5,modules/workload/services.tf,resource,aws_ecs_task_definition svc,138
+05,2.2.1 / 2.2.5,modules/workload/services.tf,resource,aws_lb_target_group svc,201
+05,2.2.1 / 2.2.5,modules/workload/services.tf,resource,aws_lb_listener_rule svc,227
+05,2.2.1 / 2.2.5,modules/workload/services.tf,resource,aws_route53_record svc,245
+05,2.2.1 / 2.2.5,modules/workload/services.tf,resource,aws_ecs_service svc,261
+05,2.2.1 / 2.2.5,modules/workload/services.tf,resource,aws_appautoscaling_target svc,305
+05,2.2.1 / 2.2.5,modules/workload/services.tf,resource,aws_appautoscaling_policy cpu,314
+05,2.2.1 / 2.2.5,modules/security-baseline/account.tf,resource,aws_iam_account_password_policy this,6
+05,2.2.1 / 2.2.5,modules/security-baseline/account.tf,resource,aws_s3_account_public_access_block this,18
+05,2.2.1 / 2.2.5,modules/security-baseline/account.tf,resource,aws_ebs_encryption_by_default this,27
+05,2.2.1 / 2.2.5,modules/security-baseline/account.tf,resource,aws_ebs_default_kms_key this,33
+05,2.2.1 / 2.2.5,modules/security-baseline/account.tf,resource,aws_accessanalyzer_analyzer this,40
+06,2.2.7,modules/edge/alb.tf,resource,aws_security_group public_alb,9
+06,2.2.7,modules/edge/alb.tf,resource,aws_vpc_security_group_ingress_rule public_alb_https_v4,20
+06,2.2.7,modules/edge/alb.tf,resource,aws_vpc_security_group_ingress_rule public_alb_https_v6,29
+06,2.2.7,modules/edge/alb.tf,resource,aws_security_group internal_alb,38
+06,2.2.7,modules/edge/alb.tf,resource,aws_vpc_security_group_ingress_rule internal_alb_https,50
+06,2.2.7,modules/edge/alb.tf,data,aws_elb_service_account this,66
+06,2.2.7,modules/edge/alb.tf,resource,aws_s3_bucket alb_logs,67
+06,2.2.7,modules/edge/alb.tf,resource,aws_s3_bucket_ownership_controls alb_logs,79
+06,2.2.7,modules/edge/alb.tf,resource,aws_s3_bucket_public_access_block alb_logs,89
+06,2.2.7,modules/edge/alb.tf,resource,aws_s3_bucket_versioning alb_logs,99
+06,2.2.7,modules/edge/alb.tf,resource,aws_s3_bucket_server_side_encryption_configuration alb_logs,109
+06,2.2.7,modules/edge/alb.tf,resource,aws_s3_bucket_lifecycle_configuration alb_logs,121
+06,2.2.7,modules/edge/alb.tf,data,aws_iam_policy_document alb_logs,153
+06,2.2.7,modules/edge/alb.tf,resource,aws_s3_bucket_policy alb_logs,199
+06,2.2.7,modules/edge/alb.tf,resource,aws_lb public,210
+06,2.2.7,modules/edge/alb.tf,resource,aws_lb internal,235
+06,2.2.7,modules/edge/alb.tf,resource,aws_lb_listener public_https,263
+06,2.2.7,modules/edge/alb.tf,resource,aws_lb_listener internal_https,280
+06,2.2.7,modules/workload/services.tf,resource,aws_cloudwatch_log_group svc,4
+06,2.2.7,modules/workload/services.tf,resource,aws_security_group svc,16
+06,2.2.7,modules/workload/services.tf,resource,aws_vpc_security_group_ingress_rule svc_from_alb,29
+06,2.2.7,modules/workload/services.tf,resource,aws_vpc_security_group_egress_rule alb_to_svc,42
+06,2.2.7,modules/workload/services.tf,resource,aws_vpc_security_group_egress_rule svc_to_rds,54
+06,2.2.7,modules/workload/services.tf,resource,aws_vpc_security_group_ingress_rule rds_from_svc,64
+06,2.2.7,modules/workload/services.tf,resource,aws_vpc_security_group_egress_rule svc_to_redis,75
+06,2.2.7,modules/workload/services.tf,resource,aws_vpc_security_group_ingress_rule redis_from_svc,86
+06,2.2.7,modules/workload/services.tf,resource,aws_vpc_security_group_egress_rule svc_https_vpc,100
+06,2.2.7,modules/workload/services.tf,resource,aws_vpc_security_group_egress_rule svc_https_s3,112
+06,2.2.7,modules/workload/services.tf,resource,aws_vpc_security_group_egress_rule svc_https_allowed,122
+06,2.2.7,modules/workload/services.tf,resource,aws_ecs_task_definition svc,138
+06,2.2.7,modules/workload/services.tf,resource,aws_lb_target_group svc,201
+06,2.2.7,modules/workload/services.tf,resource,aws_lb_listener_rule svc,227
+06,2.2.7,modules/workload/services.tf,resource,aws_route53_record svc,245
+06,2.2.7,modules/workload/services.tf,resource,aws_ecs_service svc,261
+06,2.2.7,modules/workload/services.tf,resource,aws_appautoscaling_target svc,305
+06,2.2.7,modules/workload/services.tf,resource,aws_appautoscaling_policy cpu,314
+07,3.3,modules/edge/waf.tf,resource,aws_wafv2_web_acl public,4
+07,3.3,modules/edge/waf.tf,resource,aws_wafv2_web_acl_association public,160
+07,3.3,modules/edge/waf.tf,resource,aws_cloudwatch_log_group waf,169
+07,3.3,modules/edge/waf.tf,data,aws_iam_policy_document waf_logs,178
+07,3.3,modules/edge/waf.tf,resource,aws_cloudwatch_log_resource_policy waf,205
+07,3.3,modules/edge/waf.tf,resource,aws_wafv2_web_acl_logging_configuration public,212
+07,3.3,modules/data/rds.tf,resource,aws_security_group rds,16
+07,3.3,modules/data/rds.tf,resource,aws_db_subnet_group this,28
+07,3.3,modules/data/rds.tf,resource,aws_db_parameter_group this,35
+07,3.3,modules/data/rds.tf,data,aws_iam_policy_document rds_monitoring_assume,77
+07,3.3,modules/data/rds.tf,resource,aws_iam_role rds_monitoring,89
+07,3.3,modules/data/rds.tf,resource,aws_iam_role_policy_attachment rds_monitoring,98
+07,3.3,modules/data/rds.tf,resource,aws_db_instance primary,105
+07,3.3,modules/data/rds.tf,resource,aws_db_instance replica,153
+08,3.5.1,modules/data/rds.tf,resource,aws_security_group rds,16
+08,3.5.1,modules/data/rds.tf,resource,aws_db_subnet_group this,28
+08,3.5.1,modules/data/rds.tf,resource,aws_db_parameter_group this,35
+08,3.5.1,modules/data/rds.tf,data,aws_iam_policy_document rds_monitoring_assume,77
+08,3.5.1,modules/data/rds.tf,resource,aws_iam_role rds_monitoring,89
+08,3.5.1,modules/data/rds.tf,resource,aws_iam_role_policy_attachment rds_monitoring,98
+08,3.5.1,modules/data/rds.tf,resource,aws_db_instance primary,105
+08,3.5.1,modules/data/rds.tf,resource,aws_db_instance replica,153
+08,3.5.1,modules/data/redis.tf,resource,aws_security_group redis,4
+08,3.5.1,modules/data/redis.tf,resource,aws_elasticache_subnet_group this,16
+08,3.5.1,modules/data/redis.tf,resource,random_password redis,23
+08,3.5.1,modules/data/redis.tf,resource,aws_cloudwatch_log_group redis,28
+08,3.5.1,modules/data/redis.tf,resource,aws_elasticache_replication_group this,38
+09,3.6 / 3.7,modules/security-baseline/kms.tf,data,aws_iam_policy_document key,19
+09,3.6 / 3.7,modules/security-baseline/kms.tf,resource,aws_kms_key this,110
+09,3.6 / 3.7,modules/security-baseline/kms.tf,resource,aws_kms_alias this,121
+09,3.6 / 3.7,modules/data/secrets.tf,resource,aws_secretsmanager_secret redis_auth,7
+09,3.6 / 3.7,modules/data/secrets.tf,resource,aws_secretsmanager_secret_version redis_auth,17
+09,3.6 / 3.7,modules/data/secrets.tf,resource,aws_secretsmanager_secret app,22
+10,4.2.1,modules/edge/alb.tf,resource,aws_security_group public_alb,9
+10,4.2.1,modules/edge/alb.tf,resource,aws_vpc_security_group_ingress_rule public_alb_https_v4,20
+10,4.2.1,modules/edge/alb.tf,resource,aws_vpc_security_group_ingress_rule public_alb_https_v6,29
+10,4.2.1,modules/edge/alb.tf,resource,aws_security_group internal_alb,38
+10,4.2.1,modules/edge/alb.tf,resource,aws_vpc_security_group_ingress_rule internal_alb_https,50
+10,4.2.1,modules/edge/alb.tf,data,aws_elb_service_account this,66
+10,4.2.1,modules/edge/alb.tf,resource,aws_s3_bucket alb_logs,67
+10,4.2.1,modules/edge/alb.tf,resource,aws_s3_bucket_ownership_controls alb_logs,79
+10,4.2.1,modules/edge/alb.tf,resource,aws_s3_bucket_public_access_block alb_logs,89
+10,4.2.1,modules/edge/alb.tf,resource,aws_s3_bucket_versioning alb_logs,99
+10,4.2.1,modules/edge/alb.tf,resource,aws_s3_bucket_server_side_encryption_configuration alb_logs,109
+10,4.2.1,modules/edge/alb.tf,resource,aws_s3_bucket_lifecycle_configuration alb_logs,121
+10,4.2.1,modules/edge/alb.tf,data,aws_iam_policy_document alb_logs,153
+10,4.2.1,modules/edge/alb.tf,resource,aws_s3_bucket_policy alb_logs,199
+10,4.2.1,modules/edge/alb.tf,resource,aws_lb public,210
+10,4.2.1,modules/edge/alb.tf,resource,aws_lb internal,235
+10,4.2.1,modules/edge/alb.tf,resource,aws_lb_listener public_https,263
+10,4.2.1,modules/edge/alb.tf,resource,aws_lb_listener internal_https,280
+10,4.2.1,modules/data/rds.tf,resource,aws_security_group rds,16
+10,4.2.1,modules/data/rds.tf,resource,aws_db_subnet_group this,28
+10,4.2.1,modules/data/rds.tf,resource,aws_db_parameter_group this,35
+10,4.2.1,modules/data/rds.tf,data,aws_iam_policy_document rds_monitoring_assume,77
+10,4.2.1,modules/data/rds.tf,resource,aws_iam_role rds_monitoring,89
+10,4.2.1,modules/data/rds.tf,resource,aws_iam_role_policy_attachment rds_monitoring,98
+10,4.2.1,modules/data/rds.tf,resource,aws_db_instance primary,105
+10,4.2.1,modules/data/rds.tf,resource,aws_db_instance replica,153
+10,4.2.1,modules/data/redis.tf,resource,aws_security_group redis,4
+10,4.2.1,modules/data/redis.tf,resource,aws_elasticache_subnet_group this,16
+10,4.2.1,modules/data/redis.tf,resource,random_password redis,23
+10,4.2.1,modules/data/redis.tf,resource,aws_cloudwatch_log_group redis,28
+10,4.2.1,modules/data/redis.tf,resource,aws_elasticache_replication_group this,38
+11,5.x,modules/security-baseline/detection.tf,resource,aws_guardduty_detector this,4
+11,5.x,modules/security-baseline/detection.tf,resource,aws_guardduty_detector_feature this,13
+11,5.x,modules/security-baseline/detection.tf,resource,aws_guardduty_detector_feature runtime,21
+11,5.x,modules/security-baseline/detection.tf,resource,aws_securityhub_account this,34
+11,5.x,modules/security-baseline/detection.tf,resource,aws_securityhub_standards_subscription pci,43
+11,5.x,modules/security-baseline/detection.tf,resource,aws_securityhub_standards_subscription fsbp,50
+11,5.x,modules/security-baseline/detection.tf,resource,aws_inspector2_enabler this,57
+11,5.x,modules/security-baseline/detection.tf,resource,aws_ecr_registry_scanning_configuration this,66
+12,6.3.1 / 6.3.2,modules/workload/ecr.tf,resource,aws_ecr_repository svc,4
+12,6.3.1 / 6.3.2,modules/workload/ecr.tf,resource,aws_ecr_lifecycle_policy svc,22
+12,6.3.1 / 6.3.2,modules/security-baseline/detection.tf,resource,aws_guardduty_detector this,4
+12,6.3.1 / 6.3.2,modules/security-baseline/detection.tf,resource,aws_guardduty_detector_feature this,13
+12,6.3.1 / 6.3.2,modules/security-baseline/detection.tf,resource,aws_guardduty_detector_feature runtime,21
+12,6.3.1 / 6.3.2,modules/security-baseline/detection.tf,resource,aws_securityhub_account this,34
+12,6.3.1 / 6.3.2,modules/security-baseline/detection.tf,resource,aws_securityhub_standards_subscription pci,43
+12,6.3.1 / 6.3.2,modules/security-baseline/detection.tf,resource,aws_securityhub_standards_subscription fsbp,50
+12,6.3.1 / 6.3.2,modules/security-baseline/detection.tf,resource,aws_inspector2_enabler this,57
+12,6.3.1 / 6.3.2,modules/security-baseline/detection.tf,resource,aws_ecr_registry_scanning_configuration this,66
+13,6.4.2,modules/edge/waf.tf,resource,aws_wafv2_web_acl public,4
+13,6.4.2,modules/edge/waf.tf,resource,aws_wafv2_web_acl_association public,160
+13,6.4.2,modules/edge/waf.tf,resource,aws_cloudwatch_log_group waf,169
+13,6.4.2,modules/edge/waf.tf,data,aws_iam_policy_document waf_logs,178
+13,6.4.2,modules/edge/waf.tf,resource,aws_cloudwatch_log_resource_policy waf,205
+13,6.4.2,modules/edge/waf.tf,resource,aws_wafv2_web_acl_logging_configuration public,212
+14,6.5.1,docs/EXPERIMENT-PROTOCOL.md,NENHUM_BLOCO_IDENTIFICADO,,
+15,7.2.x,modules/workload/iam.tf,data,aws_iam_policy_document ecs_assume,7
+15,7.2.x,modules/workload/iam.tf,data,aws_iam_policy_document execution,25
+15,7.2.x,modules/workload/iam.tf,resource,aws_iam_role execution,78
+15,7.2.x,modules/workload/iam.tf,resource,aws_iam_role_policy execution,87
+15,7.2.x,modules/workload/iam.tf,resource,aws_iam_role task,95
+16,8.3.6 / 8.3.9,modules/security-baseline/account.tf,resource,aws_iam_account_password_policy this,6
+16,8.3.6 / 8.3.9,modules/security-baseline/account.tf,resource,aws_s3_account_public_access_block this,18
+16,8.3.6 / 8.3.9,modules/security-baseline/account.tf,resource,aws_ebs_encryption_by_default this,27
+16,8.3.6 / 8.3.9,modules/security-baseline/account.tf,resource,aws_ebs_default_kms_key this,33
+16,8.3.6 / 8.3.9,modules/security-baseline/account.tf,resource,aws_accessanalyzer_analyzer this,40
+17,8.4.x,modules/security-baseline/account.tf,resource,aws_iam_account_password_policy this,6
+17,8.4.x,modules/security-baseline/account.tf,resource,aws_s3_account_public_access_block this,18
+17,8.4.x,modules/security-baseline/account.tf,resource,aws_ebs_encryption_by_default this,27
+17,8.4.x,modules/security-baseline/account.tf,resource,aws_ebs_default_kms_key this,33
+17,8.4.x,modules/security-baseline/account.tf,resource,aws_accessanalyzer_analyzer this,40
+17,8.4.x,modules/security-baseline/alerting.tf,resource,aws_sns_topic alerts,20
+17,8.4.x,modules/security-baseline/alerting.tf,data,aws_iam_policy_document alerts_topic,29
+17,8.4.x,modules/security-baseline/alerting.tf,resource,aws_sns_topic_policy alerts,54
+17,8.4.x,modules/security-baseline/alerting.tf,resource,aws_sns_topic_subscription email,61
+17,8.4.x,modules/security-baseline/alerting.tf,resource,aws_cloudwatch_event_rule security,96
+17,8.4.x,modules/security-baseline/alerting.tf,resource,aws_cloudwatch_event_target security,106
+17,8.4.x,modules/security-baseline/alerting.tf,resource,aws_cloudwatch_log_metric_filter trail,115
+17,8.4.x,modules/security-baseline/alerting.tf,resource,aws_cloudwatch_metric_alarm trail,128
+18,8.6.2,modules/data/secrets.tf,resource,aws_secretsmanager_secret redis_auth,7
+18,8.6.2,modules/data/secrets.tf,resource,aws_secretsmanager_secret_version redis_auth,17
+18,8.6.2,modules/data/secrets.tf,resource,aws_secretsmanager_secret app,22
+18,8.6.2,modules/data/rds.tf,resource,aws_security_group rds,16
+18,8.6.2,modules/data/rds.tf,resource,aws_db_subnet_group this,28
+18,8.6.2,modules/data/rds.tf,resource,aws_db_parameter_group this,35
+18,8.6.2,modules/data/rds.tf,data,aws_iam_policy_document rds_monitoring_assume,77
+18,8.6.2,modules/data/rds.tf,resource,aws_iam_role rds_monitoring,89
+18,8.6.2,modules/data/rds.tf,resource,aws_iam_role_policy_attachment rds_monitoring,98
+18,8.6.2,modules/data/rds.tf,resource,aws_db_instance primary,105
+18,8.6.2,modules/data/rds.tf,resource,aws_db_instance replica,153
+19,10.2.1,modules/security-baseline/cloudtrail.tf,resource,aws_cloudwatch_log_group trail,4
+19,10.2.1,modules/security-baseline/cloudtrail.tf,data,aws_iam_policy_document trail_assume,14
+19,10.2.1,modules/security-baseline/cloudtrail.tf,data,aws_iam_policy_document trail_logs,26
+19,10.2.1,modules/security-baseline/cloudtrail.tf,resource,aws_iam_role trail,36
+19,10.2.1,modules/security-baseline/cloudtrail.tf,resource,aws_iam_role_policy trail,45
+19,10.2.1,modules/security-baseline/cloudtrail.tf,resource,aws_cloudtrail this,53
+19,10.2.1,modules/network/main.tf,resource,aws_vpc this,23
+19,10.2.1,modules/network/main.tf,resource,aws_default_security_group this,33
+19,10.2.1,modules/network/main.tf,resource,aws_internet_gateway this,38
+19,10.2.1,modules/network/main.tf,resource,aws_subnet public,46
+19,10.2.1,modules/network/main.tf,resource,aws_subnet app,56
+19,10.2.1,modules/network/main.tf,resource,aws_subnet data,67
+19,10.2.1,modules/network/main.tf,resource,aws_eip nat,80
+19,10.2.1,modules/network/main.tf,resource,aws_nat_gateway this,86
+19,10.2.1,modules/network/main.tf,resource,aws_route_table public,98
+19,10.2.1,modules/network/main.tf,resource,aws_route public_internet,103
+19,10.2.1,modules/network/main.tf,resource,aws_route_table_association public,109
+19,10.2.1,modules/network/main.tf,resource,aws_route_table app,118
+19,10.2.1,modules/network/main.tf,resource,aws_route app_nat,124
+19,10.2.1,modules/network/main.tf,resource,aws_route_table_association app,132
+19,10.2.1,modules/network/main.tf,resource,aws_route_table data,141
+19,10.2.1,modules/network/main.tf,resource,aws_route_table_association data,146
+19,10.2.1,modules/network/main.tf,resource,aws_network_acl data,155
+19,10.2.1,modules/network/main.tf,resource,aws_network_acl_rule data_in_from_app,163
+19,10.2.1,modules/network/main.tf,resource,aws_network_acl_rule data_out_to_app,176
+19,10.2.1,modules/network/main.tf,resource,aws_network_acl_rule data_in_intra_tier,216
+19,10.2.1,modules/network/main.tf,resource,aws_network_acl_rule data_out_intra_tier,229
+19,10.2.1,modules/network/main.tf,resource,aws_cloudwatch_log_group flow_logs,244
+19,10.2.1,modules/network/main.tf,data,aws_iam_policy_document flow_logs_assume,253
+19,10.2.1,modules/network/main.tf,data,aws_iam_policy_document flow_logs,265
+19,10.2.1,modules/network/main.tf,resource,aws_iam_role flow_logs,279
+19,10.2.1,modules/network/main.tf,resource,aws_iam_role_policy flow_logs,288
+19,10.2.1,modules/network/main.tf,resource,aws_flow_log this,296
+19,10.2.1,modules/network/main.tf,resource,aws_security_group endpoints,311
+19,10.2.1,modules/network/main.tf,resource,aws_vpc_security_group_ingress_rule endpoints_https,324
+19,10.2.1,modules/network/main.tf,resource,aws_vpc_endpoint s3,335
+19,10.2.1,modules/network/main.tf,resource,aws_vpc_endpoint interface,346
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,resource,aws_s3_bucket audit,9
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,resource,aws_s3_bucket_ownership_controls audit,21
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,resource,aws_s3_bucket_public_access_block audit,31
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,resource,aws_s3_bucket_versioning audit,41
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,resource,aws_s3_bucket_server_side_encryption_configuration audit,51
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,resource,aws_s3_bucket_object_lock_configuration audit,66
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,resource,aws_s3_bucket_lifecycle_configuration audit,81
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,data,aws_iam_policy_document audit_bucket,114
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,resource,aws_s3_bucket_policy audit,236
+20,10.3.2 / 10.3.4,modules/security-baseline/cloudtrail.tf,resource,aws_cloudwatch_log_group trail,4
+20,10.3.2 / 10.3.4,modules/security-baseline/cloudtrail.tf,data,aws_iam_policy_document trail_assume,14
+20,10.3.2 / 10.3.4,modules/security-baseline/cloudtrail.tf,data,aws_iam_policy_document trail_logs,26
+20,10.3.2 / 10.3.4,modules/security-baseline/cloudtrail.tf,resource,aws_iam_role trail,36
+20,10.3.2 / 10.3.4,modules/security-baseline/cloudtrail.tf,resource,aws_iam_role_policy trail,45
+20,10.3.2 / 10.3.4,modules/security-baseline/cloudtrail.tf,resource,aws_cloudtrail this,53
+21,10.4.1.1,modules/security-baseline/alerting.tf,resource,aws_sns_topic alerts,20
+21,10.4.1.1,modules/security-baseline/alerting.tf,data,aws_iam_policy_document alerts_topic,29
+21,10.4.1.1,modules/security-baseline/alerting.tf,resource,aws_sns_topic_policy alerts,54
+21,10.4.1.1,modules/security-baseline/alerting.tf,resource,aws_sns_topic_subscription email,61
+21,10.4.1.1,modules/security-baseline/alerting.tf,resource,aws_cloudwatch_event_rule security,96
+21,10.4.1.1,modules/security-baseline/alerting.tf,resource,aws_cloudwatch_event_target security,106
+21,10.4.1.1,modules/security-baseline/alerting.tf,resource,aws_cloudwatch_log_metric_filter trail,115
+21,10.4.1.1,modules/security-baseline/alerting.tf,resource,aws_cloudwatch_metric_alarm trail,128
+22,10.5.1,modules/security-baseline/audit_bucket.tf,resource,aws_s3_bucket audit,9
+22,10.5.1,modules/security-baseline/audit_bucket.tf,resource,aws_s3_bucket_ownership_controls audit,21
+22,10.5.1,modules/security-baseline/audit_bucket.tf,resource,aws_s3_bucket_public_access_block audit,31
+22,10.5.1,modules/security-baseline/audit_bucket.tf,resource,aws_s3_bucket_versioning audit,41
+22,10.5.1,modules/security-baseline/audit_bucket.tf,resource,aws_s3_bucket_server_side_encryption_configuration audit,51
+22,10.5.1,modules/security-baseline/audit_bucket.tf,resource,aws_s3_bucket_object_lock_configuration audit,66
+22,10.5.1,modules/security-baseline/audit_bucket.tf,resource,aws_s3_bucket_lifecycle_configuration audit,81
+22,10.5.1,modules/security-baseline/audit_bucket.tf,data,aws_iam_policy_document audit_bucket,114
+22,10.5.1,modules/security-baseline/audit_bucket.tf,resource,aws_s3_bucket_policy audit,236
+22,10.5.1,modules/security-baseline/alerting.tf,resource,aws_sns_topic alerts,20
+22,10.5.1,modules/security-baseline/alerting.tf,data,aws_iam_policy_document alerts_topic,29
+22,10.5.1,modules/security-baseline/alerting.tf,resource,aws_sns_topic_policy alerts,54
+22,10.5.1,modules/security-baseline/alerting.tf,resource,aws_sns_topic_subscription email,61
+22,10.5.1,modules/security-baseline/alerting.tf,resource,aws_cloudwatch_event_rule security,96
+22,10.5.1,modules/security-baseline/alerting.tf,resource,aws_cloudwatch_event_target security,106
+22,10.5.1,modules/security-baseline/alerting.tf,resource,aws_cloudwatch_log_metric_filter trail,115
+22,10.5.1,modules/security-baseline/alerting.tf,resource,aws_cloudwatch_metric_alarm trail,128
+23,10.7.2,modules/security-baseline/config.tf,data,aws_iam_policy_document config_assume,71
+23,10.7.2,modules/security-baseline/config.tf,data,aws_iam_policy_document config_delivery,89
+23,10.7.2,modules/security-baseline/config.tf,resource,aws_iam_role config,121
+23,10.7.2,modules/security-baseline/config.tf,resource,aws_iam_role_policy_attachment config_managed,130
+23,10.7.2,modules/security-baseline/config.tf,resource,aws_iam_role_policy config_delivery,137
+23,10.7.2,modules/security-baseline/config.tf,resource,aws_config_configuration_recorder this,145
+23,10.7.2,modules/security-baseline/config.tf,resource,aws_config_delivery_channel this,157
+23,10.7.2,modules/security-baseline/config.tf,resource,aws_config_configuration_recorder_status this,171
+23,10.7.2,modules/security-baseline/config.tf,resource,aws_config_config_rule managed,180
+23,10.7.2,modules/security-baseline/alerting.tf,resource,aws_sns_topic alerts,20
+23,10.7.2,modules/security-baseline/alerting.tf,data,aws_iam_policy_document alerts_topic,29
+23,10.7.2,modules/security-baseline/alerting.tf,resource,aws_sns_topic_policy alerts,54
+23,10.7.2,modules/security-baseline/alerting.tf,resource,aws_sns_topic_subscription email,61
+23,10.7.2,modules/security-baseline/alerting.tf,resource,aws_cloudwatch_event_rule security,96
+23,10.7.2,modules/security-baseline/alerting.tf,resource,aws_cloudwatch_event_target security,106
+23,10.7.2,modules/security-baseline/alerting.tf,resource,aws_cloudwatch_log_metric_filter trail,115
+23,10.7.2,modules/security-baseline/alerting.tf,resource,aws_cloudwatch_metric_alarm trail,128
+24,11.3.1,modules/security-baseline/detection.tf,resource,aws_guardduty_detector this,4
+24,11.3.1,modules/security-baseline/detection.tf,resource,aws_guardduty_detector_feature this,13
+24,11.3.1,modules/security-baseline/detection.tf,resource,aws_guardduty_detector_feature runtime,21
+24,11.3.1,modules/security-baseline/detection.tf,resource,aws_securityhub_account this,34
+24,11.3.1,modules/security-baseline/detection.tf,resource,aws_securityhub_standards_subscription pci,43
+24,11.3.1,modules/security-baseline/detection.tf,resource,aws_securityhub_standards_subscription fsbp,50
+24,11.3.1,modules/security-baseline/detection.tf,resource,aws_inspector2_enabler this,57
+24,11.3.1,modules/security-baseline/detection.tf,resource,aws_ecr_registry_scanning_configuration this,66
+25,11.5.1,modules/security-baseline/detection.tf,resource,aws_guardduty_detector this,4
+25,11.5.1,modules/security-baseline/detection.tf,resource,aws_guardduty_detector_feature this,13
+25,11.5.1,modules/security-baseline/detection.tf,resource,aws_guardduty_detector_feature runtime,21
+25,11.5.1,modules/security-baseline/detection.tf,resource,aws_securityhub_account this,34
+25,11.5.1,modules/security-baseline/detection.tf,resource,aws_securityhub_standards_subscription pci,43
+25,11.5.1,modules/security-baseline/detection.tf,resource,aws_securityhub_standards_subscription fsbp,50
+25,11.5.1,modules/security-baseline/detection.tf,resource,aws_inspector2_enabler this,57
+25,11.5.1,modules/security-baseline/detection.tf,resource,aws_ecr_registry_scanning_configuration this,66
+26,11.5.2,modules/security-baseline/config.tf,data,aws_iam_policy_document config_assume,71
+26,11.5.2,modules/security-baseline/config.tf,data,aws_iam_policy_document config_delivery,89
+26,11.5.2,modules/security-baseline/config.tf,resource,aws_iam_role config,121
+26,11.5.2,modules/security-baseline/config.tf,resource,aws_iam_role_policy_attachment config_managed,130
+26,11.5.2,modules/security-baseline/config.tf,resource,aws_iam_role_policy config_delivery,137
+26,11.5.2,modules/security-baseline/config.tf,resource,aws_config_configuration_recorder this,145
+26,11.5.2,modules/security-baseline/config.tf,resource,aws_config_delivery_channel this,157
+26,11.5.2,modules/security-baseline/config.tf,resource,aws_config_configuration_recorder_status this,171
+26,11.5.2,modules/security-baseline/config.tf,resource,aws_config_config_rule managed,180
+27,12.x,docs/LIMITATIONS.md,NENHUM_BLOCO_IDENTIFICADO,,
+28,A1,docs/LIMITATIONS.md,NENHUM_BLOCO_IDENTIFICADO,,

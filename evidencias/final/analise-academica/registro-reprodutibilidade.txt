@@ -1,0 +1,58 @@
+===== VERSOES =====
+Terraform v1.17.1
+on linux_amd64
+
+===== GIT COMMIT =====
+f6ee3473d82bf492616eed73eab9b7c22b7679e9
+
+===== GIT STATUS =====
+?? evidencias/comparativo/
+?? evidencias/final/analise-academica/correlacao-scanners-pci.csv
+?? evidencias/final/analise-academica/hashes-evidencias-residuais.txt
+?? evidencias/final/analise-academica/inventario-recursos-por-requisito.csv
+?? evidencias/final/analise-academica/matriz-achados-residuais-s3.csv
+?? evidencias/final/analise-academica/matriz-rastreabilidade-tecnica.csv
+?? evidencias/final/analise-academica/persistencia-regras-scanners.csv
+?? evidencias/final/analise-academica/registro-reprodutibilidade.txt
+?? evidencias/final/analise-academica/resumo-testes-terraform.csv
+?? evidencias/final/analise-academica/revisao-critica-pci-dss.csv
+?? evidencias/final/analise-academica/terraform-test-validacao-final.txt
+?? evidencias/final/analise-academica/teste-s1-baseline.txt
+?? evidencias/final/analise-academica/teste-s2-intermediate.txt
+?? evidencias/final/analise-academica/teste-s3-hardened.txt
+?? evidencias/final/analise-academica/teste-validation.txt
+?? evidencias/final/analise-academica/verificacao-configuracoes-s3.txt
+?? evidencias/final/atual/
+?? evidencias/final/cli-final/bootstrap-init.log
+?? evidencias/final/cli-final/checkov-version.txt
+?? evidencias/final/cli-final/comparativo.csv
+?? evidencias/final/cli-final/falhas-detalhadas.csv
+?? evidencias/final/cli-final/fmt-final.log
+?? evidencias/final/cli-final/format.log
+?? evidencias/final/cli-final/git-diff-check.log
+?? evidencias/final/cli-final/gitleaks.json
+?? evidencias/final/cli-final/metadata-final.txt
+?? evidencias/final/cli-final/s1-baseline.json
+?? evidencias/final/cli-final/s1-baseline.stderr
+?? evidencias/final/cli-final/s2-intermediate.json
+?? evidencias/final/cli-final/s2-intermediate.stderr
+?? evidencias/final/cli-final/s3-hardened.json
+?? evidencias/final/cli-final/s3-hardened.stderr
+?? evidencias/final/cli-final/terraform-tests.log
+?? evidencias/final/cli-final/tflint-init.log
+?? evidencias/final/cli-final/tflint-version.txt
+?? evidencias/final/cli-final/tflint.log
+?? evidencias/final/cli-final/validate-bootstrap.log
+?? evidencias/final/cli-final/validate-final.log
+?? evidencias/final/cli-final/validate-stack.log
+?? evidencias/final/diagnostico/
+?? evidencias/final/terraform-tests.log
+?? evidencias/final/validacao-definitiva/
+?? evidencias/s1/
+?? evidencias/s2/
+?? evidencias/s3/
+
+===== EVIDENCIAS GERADAS =====
+-rw-r--r-- 1 jguilhermecaetano jguilhermecaetano  227 Nov  8 17:21 evidencias/final/analise-academica/hashes-evidencias-residuais.txt
+-rw-r--r-- 1 jguilhermecaetano jguilhermecaetano 5.6K Nov  8 17:21 evidencias/final/analise-academica/matriz-achados-residuais-s3.csv
+-rw-r--r-- 1 jguilhermecaetano jguilhermecaetano  400 Nov  8 17:16 evidencias/final/analise-academica/resumo-testes-terraform.csv

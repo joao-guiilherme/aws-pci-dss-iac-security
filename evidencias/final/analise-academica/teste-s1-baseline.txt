@@ -1,0 +1,7 @@
+tests/s1_baseline.tftest.hcl... in progress
+  run "baseline_has_no_optional_controls"... pass
+  run "baseline_still_never_public"... pass
+tests/s1_baseline.tftest.hcl... tearing down
+tests/s1_baseline.tftest.hcl... pass
+
+Success! 2 passed, 0 failed.

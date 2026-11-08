@@ -1,0 +1,1403 @@
+tests/s1_baseline.tftest.hcl... in progress
+  run "baseline_has_no_optional_controls"... fail
+
+Error: No value for required variable
+
+  on variables.tf line 10:
+  10: variable "scenario" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "scenario" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 78:
+  78: variable "nat_per_az" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "nat_per_az" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 82:
+  82: variable "enable_flow_logs" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "enable_flow_logs" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 86:
+  86: variable "enable_vpc_endpoints" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "enable_vpc_endpoints" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 90:
+  90: variable "enable_data_tier_nacl" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "enable_data_tier_nacl" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 97:
+  97: variable "use_cmk" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "use_cmk" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 102:
+ 102: variable "log_retention_days" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "log_retention_days" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 115:
+ 115: variable "rds_instance_class" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "rds_instance_class" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 119:
+ 119: variable "rds_multi_az" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "rds_multi_az" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 123:
+ 123: variable "rds_deletion_protection" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "rds_deletion_protection" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 127:
+ 127: variable "rds_skip_final_snapshot" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "rds_skip_final_snapshot" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 131:
+ 131: variable "rds_backup_retention_days" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "rds_backup_retention_days" with no set value. Use a -var
+or -var-file command line argument or add this variable into a "variables"
+block within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 135:
+ 135: variable "rds_create_replica" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "rds_create_replica" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 139:
+ 139: variable "rds_enforce_tls" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "rds_enforce_tls" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 143:
+ 143: variable "rds_audit_logging" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "rds_audit_logging" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 147:
+ 147: variable "rds_iam_auth" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "rds_iam_auth" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 151:
+ 151: variable "rds_performance_insights" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "rds_performance_insights" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 155:
+ 155: variable "redis_replicas_per_shard" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "redis_replicas_per_shard" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 162:
+ 162: variable "enable_waf" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "enable_waf" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 166:
+ 166: variable "enable_alb_access_logs" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "enable_alb_access_logs" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 170:
+ 170: variable "alb_deletion_protection" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "alb_deletion_protection" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 174:
+ 174: variable "alb_ssl_policy" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "alb_ssl_policy" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 182:
+ 182: variable "harden_containers" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "harden_containers" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 186:
+ 186: variable "enable_container_insights" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "enable_container_insights" with no set value. Use a -var
+or -var-file command line argument or add this variable into a "variables"
+block within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 190:
+ 190: variable "enable_autoscaling" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "enable_autoscaling" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 194:
+ 194: variable "service_desired_count" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "service_desired_count" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 206:
+ 206: variable "enable_account_hardening" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "enable_account_hardening" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 210:
+ 210: variable "enable_cloudtrail" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "enable_cloudtrail" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 214:
+ 214: variable "enable_config" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "enable_config" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 218:
+ 218: variable "enable_guardduty" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "enable_guardduty" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 222:
+ 222: variable "enable_securityhub" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "enable_securityhub" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 226:
+ 226: variable "enable_inspector" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "enable_inspector" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 230:
+ 230: variable "enable_access_analyzer" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "enable_access_analyzer" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 234:
+ 234: variable "enable_alerting" {
+
+The module under test for run block "baseline_has_no_optional_controls" has a
+required variable "enable_alerting" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+  run "baseline_still_never_public"... skip
+tests/s1_baseline.tftest.hcl... tearing down
+tests/s1_baseline.tftest.hcl... fail
+tests/s2_intermediate.tftest.hcl... in progress
+  run "intermediate_has_preventive_controls_only"... fail
+
+Error: No value for required variable
+
+  on variables.tf line 10:
+  10: variable "scenario" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"scenario" with no set value. Use a -var or -var-file command line argument
+or add this variable into a "variables" block within the test file or run
+block.
+
+Error: No value for required variable
+
+  on variables.tf line 78:
+  78: variable "nat_per_az" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"nat_per_az" with no set value. Use a -var or -var-file command line argument
+or add this variable into a "variables" block within the test file or run
+block.
+
+Error: No value for required variable
+
+  on variables.tf line 82:
+  82: variable "enable_flow_logs" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"enable_flow_logs" with no set value. Use a -var or -var-file command line
+argument or add this variable into a "variables" block within the test file
+or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 86:
+  86: variable "enable_vpc_endpoints" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"enable_vpc_endpoints" with no set value. Use a -var or -var-file command
+line argument or add this variable into a "variables" block within the test
+file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 90:
+  90: variable "enable_data_tier_nacl" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"enable_data_tier_nacl" with no set value. Use a -var or -var-file command
+line argument or add this variable into a "variables" block within the test
+file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 97:
+  97: variable "use_cmk" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable "use_cmk"
+with no set value. Use a -var or -var-file command line argument or add this
+variable into a "variables" block within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 102:
+ 102: variable "log_retention_days" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"log_retention_days" with no set value. Use a -var or -var-file command line
+argument or add this variable into a "variables" block within the test file
+or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 115:
+ 115: variable "rds_instance_class" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"rds_instance_class" with no set value. Use a -var or -var-file command line
+argument or add this variable into a "variables" block within the test file
+or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 119:
+ 119: variable "rds_multi_az" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"rds_multi_az" with no set value. Use a -var or -var-file command line
+argument or add this variable into a "variables" block within the test file
+or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 123:
+ 123: variable "rds_deletion_protection" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"rds_deletion_protection" with no set value. Use a -var or -var-file command
+line argument or add this variable into a "variables" block within the test
+file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 127:
+ 127: variable "rds_skip_final_snapshot" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"rds_skip_final_snapshot" with no set value. Use a -var or -var-file command
+line argument or add this variable into a "variables" block within the test
+file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 131:
+ 131: variable "rds_backup_retention_days" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"rds_backup_retention_days" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 135:
+ 135: variable "rds_create_replica" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"rds_create_replica" with no set value. Use a -var or -var-file command line
+argument or add this variable into a "variables" block within the test file
+or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 139:
+ 139: variable "rds_enforce_tls" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"rds_enforce_tls" with no set value. Use a -var or -var-file command line
+argument or add this variable into a "variables" block within the test file
+or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 143:
+ 143: variable "rds_audit_logging" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"rds_audit_logging" with no set value. Use a -var or -var-file command line
+argument or add this variable into a "variables" block within the test file
+or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 147:
+ 147: variable "rds_iam_auth" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"rds_iam_auth" with no set value. Use a -var or -var-file command line
+argument or add this variable into a "variables" block within the test file
+or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 151:
+ 151: variable "rds_performance_insights" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"rds_performance_insights" with no set value. Use a -var or -var-file command
+line argument or add this variable into a "variables" block within the test
+file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 155:
+ 155: variable "redis_replicas_per_shard" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"redis_replicas_per_shard" with no set value. Use a -var or -var-file command
+line argument or add this variable into a "variables" block within the test
+file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 162:
+ 162: variable "enable_waf" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"enable_waf" with no set value. Use a -var or -var-file command line argument
+or add this variable into a "variables" block within the test file or run
+block.
+
+Error: No value for required variable
+
+  on variables.tf line 166:
+ 166: variable "enable_alb_access_logs" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"enable_alb_access_logs" with no set value. Use a -var or -var-file command
+line argument or add this variable into a "variables" block within the test
+file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 170:
+ 170: variable "alb_deletion_protection" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"alb_deletion_protection" with no set value. Use a -var or -var-file command
+line argument or add this variable into a "variables" block within the test
+file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 174:
+ 174: variable "alb_ssl_policy" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"alb_ssl_policy" with no set value. Use a -var or -var-file command line
+argument or add this variable into a "variables" block within the test file
+or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 182:
+ 182: variable "harden_containers" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"harden_containers" with no set value. Use a -var or -var-file command line
+argument or add this variable into a "variables" block within the test file
+or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 186:
+ 186: variable "enable_container_insights" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"enable_container_insights" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 190:
+ 190: variable "enable_autoscaling" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"enable_autoscaling" with no set value. Use a -var or -var-file command line
+argument or add this variable into a "variables" block within the test file
+or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 194:
+ 194: variable "service_desired_count" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"service_desired_count" with no set value. Use a -var or -var-file command
+line argument or add this variable into a "variables" block within the test
+file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 206:
+ 206: variable "enable_account_hardening" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"enable_account_hardening" with no set value. Use a -var or -var-file command
+line argument or add this variable into a "variables" block within the test
+file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 210:
+ 210: variable "enable_cloudtrail" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"enable_cloudtrail" with no set value. Use a -var or -var-file command line
+argument or add this variable into a "variables" block within the test file
+or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 214:
+ 214: variable "enable_config" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"enable_config" with no set value. Use a -var or -var-file command line
+argument or add this variable into a "variables" block within the test file
+or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 218:
+ 218: variable "enable_guardduty" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"enable_guardduty" with no set value. Use a -var or -var-file command line
+argument or add this variable into a "variables" block within the test file
+or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 222:
+ 222: variable "enable_securityhub" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"enable_securityhub" with no set value. Use a -var or -var-file command line
+argument or add this variable into a "variables" block within the test file
+or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 226:
+ 226: variable "enable_inspector" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"enable_inspector" with no set value. Use a -var or -var-file command line
+argument or add this variable into a "variables" block within the test file
+or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 230:
+ 230: variable "enable_access_analyzer" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"enable_access_analyzer" with no set value. Use a -var or -var-file command
+line argument or add this variable into a "variables" block within the test
+file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 234:
+ 234: variable "enable_alerting" {
+
+The module under test for run block
+"intermediate_has_preventive_controls_only" has a required variable
+"enable_alerting" with no set value. Use a -var or -var-file command line
+argument or add this variable into a "variables" block within the test file
+or run block.
+tests/s2_intermediate.tftest.hcl... tearing down
+tests/s2_intermediate.tftest.hcl... fail
+tests/s3_hardened.tftest.hcl... in progress
+  run "hardened_controls_are_planned"... fail
+
+Error: No value for required variable
+
+  on variables.tf line 10:
+  10: variable "scenario" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "scenario" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 78:
+  78: variable "nat_per_az" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "nat_per_az" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 82:
+  82: variable "enable_flow_logs" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "enable_flow_logs" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 86:
+  86: variable "enable_vpc_endpoints" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "enable_vpc_endpoints" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 90:
+  90: variable "enable_data_tier_nacl" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "enable_data_tier_nacl" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 97:
+  97: variable "use_cmk" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "use_cmk" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 102:
+ 102: variable "log_retention_days" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "log_retention_days" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 115:
+ 115: variable "rds_instance_class" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "rds_instance_class" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 119:
+ 119: variable "rds_multi_az" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "rds_multi_az" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 123:
+ 123: variable "rds_deletion_protection" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "rds_deletion_protection" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 127:
+ 127: variable "rds_skip_final_snapshot" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "rds_skip_final_snapshot" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 131:
+ 131: variable "rds_backup_retention_days" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "rds_backup_retention_days" with no set value. Use a -var
+or -var-file command line argument or add this variable into a "variables"
+block within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 135:
+ 135: variable "rds_create_replica" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "rds_create_replica" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 139:
+ 139: variable "rds_enforce_tls" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "rds_enforce_tls" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 143:
+ 143: variable "rds_audit_logging" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "rds_audit_logging" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 147:
+ 147: variable "rds_iam_auth" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "rds_iam_auth" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 151:
+ 151: variable "rds_performance_insights" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "rds_performance_insights" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 155:
+ 155: variable "redis_replicas_per_shard" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "redis_replicas_per_shard" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 162:
+ 162: variable "enable_waf" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "enable_waf" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 166:
+ 166: variable "enable_alb_access_logs" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "enable_alb_access_logs" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 170:
+ 170: variable "alb_deletion_protection" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "alb_deletion_protection" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 174:
+ 174: variable "alb_ssl_policy" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "alb_ssl_policy" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 182:
+ 182: variable "harden_containers" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "harden_containers" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 186:
+ 186: variable "enable_container_insights" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "enable_container_insights" with no set value. Use a -var
+or -var-file command line argument or add this variable into a "variables"
+block within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 190:
+ 190: variable "enable_autoscaling" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "enable_autoscaling" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 194:
+ 194: variable "service_desired_count" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "service_desired_count" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 206:
+ 206: variable "enable_account_hardening" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "enable_account_hardening" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 210:
+ 210: variable "enable_cloudtrail" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "enable_cloudtrail" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 214:
+ 214: variable "enable_config" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "enable_config" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 218:
+ 218: variable "enable_guardduty" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "enable_guardduty" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 222:
+ 222: variable "enable_securityhub" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "enable_securityhub" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 226:
+ 226: variable "enable_inspector" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "enable_inspector" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 230:
+ 230: variable "enable_access_analyzer" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "enable_access_analyzer" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 234:
+ 234: variable "enable_alerting" {
+
+The module under test for run block "hardened_controls_are_planned" has a
+required variable "enable_alerting" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+tests/s3_hardened.tftest.hcl... tearing down
+tests/s3_hardened.tftest.hcl... fail
+tests/validation.tftest.hcl... in progress
+  run "rejects_unknown_scenario"... fail
+
+Error: No value for required variable
+
+  on variables.tf line 78:
+  78: variable "nat_per_az" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "nat_per_az" with no set value. Use a -var or -var-file command line
+argument or add this variable into a "variables" block within the test file
+or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 82:
+  82: variable "enable_flow_logs" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "enable_flow_logs" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 86:
+  86: variable "enable_vpc_endpoints" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "enable_vpc_endpoints" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 90:
+  90: variable "enable_data_tier_nacl" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "enable_data_tier_nacl" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 97:
+  97: variable "use_cmk" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "use_cmk" with no set value. Use a -var or -var-file command line
+argument or add this variable into a "variables" block within the test file
+or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 102:
+ 102: variable "log_retention_days" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "log_retention_days" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 115:
+ 115: variable "rds_instance_class" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "rds_instance_class" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 119:
+ 119: variable "rds_multi_az" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "rds_multi_az" with no set value. Use a -var or -var-file command
+line argument or add this variable into a "variables" block within the test
+file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 123:
+ 123: variable "rds_deletion_protection" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "rds_deletion_protection" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 127:
+ 127: variable "rds_skip_final_snapshot" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "rds_skip_final_snapshot" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 131:
+ 131: variable "rds_backup_retention_days" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "rds_backup_retention_days" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 135:
+ 135: variable "rds_create_replica" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "rds_create_replica" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 139:
+ 139: variable "rds_enforce_tls" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "rds_enforce_tls" with no set value. Use a -var or -var-file command
+line argument or add this variable into a "variables" block within the test
+file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 143:
+ 143: variable "rds_audit_logging" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "rds_audit_logging" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 147:
+ 147: variable "rds_iam_auth" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "rds_iam_auth" with no set value. Use a -var or -var-file command
+line argument or add this variable into a "variables" block within the test
+file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 151:
+ 151: variable "rds_performance_insights" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "rds_performance_insights" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 155:
+ 155: variable "redis_replicas_per_shard" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "redis_replicas_per_shard" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 162:
+ 162: variable "enable_waf" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "enable_waf" with no set value. Use a -var or -var-file command line
+argument or add this variable into a "variables" block within the test file
+or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 166:
+ 166: variable "enable_alb_access_logs" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "enable_alb_access_logs" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 170:
+ 170: variable "alb_deletion_protection" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "alb_deletion_protection" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 174:
+ 174: variable "alb_ssl_policy" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "alb_ssl_policy" with no set value. Use a -var or -var-file command
+line argument or add this variable into a "variables" block within the test
+file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 182:
+ 182: variable "harden_containers" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "harden_containers" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 186:
+ 186: variable "enable_container_insights" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "enable_container_insights" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 190:
+ 190: variable "enable_autoscaling" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "enable_autoscaling" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 194:
+ 194: variable "service_desired_count" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "service_desired_count" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 206:
+ 206: variable "enable_account_hardening" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "enable_account_hardening" with no set value. Use a -var or
+-var-file command line argument or add this variable into a "variables" block
+within the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 210:
+ 210: variable "enable_cloudtrail" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "enable_cloudtrail" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 214:
+ 214: variable "enable_config" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "enable_config" with no set value. Use a -var or -var-file command
+line argument or add this variable into a "variables" block within the test
+file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 218:
+ 218: variable "enable_guardduty" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "enable_guardduty" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 222:
+ 222: variable "enable_securityhub" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "enable_securityhub" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 226:
+ 226: variable "enable_inspector" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "enable_inspector" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 230:
+ 230: variable "enable_access_analyzer" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "enable_access_analyzer" with no set value. Use a -var or -var-file
+command line argument or add this variable into a "variables" block within
+the test file or run block.
+
+Error: No value for required variable
+
+  on variables.tf line 234:
+ 234: variable "enable_alerting" {
+
+The module under test for run block "rejects_unknown_scenario" has a required
+variable "enable_alerting" with no set value. Use a -var or -var-file command
+line argument or add this variable into a "variables" block within the test
+file or run block.
+  run "rejects_invalid_log_retention"... skip
+tests/validation.tftest.hcl... tearing down
+tests/validation.tftest.hcl... fail
+
+Failure! 0 passed, 4 failed, 2 skipped.

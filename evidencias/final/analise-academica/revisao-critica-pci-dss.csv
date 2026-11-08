@@ -1,0 +1,6 @@
+Item,Requisito PCI DSS,Classificacao proposta,Justificativa,Evidencia complementar necessaria
+04,1.2.7,NAO_DEMONSTRADO,Git e terraform plan nao comprovam revisao semestral.,Documentar revisoes periodicas efetivamente realizadas.
+07,3.3,NAO_DEMONSTRADO,Redacao de cabecalhos no WAF nao comprova ausencia de SAD armazenado.,Verificar armazenamento e fluxos de dados em escopo.
+17,8.4.x,COBERTURA_PARCIAL,Alarme de ausencia de MFA nao demonstra aplicacao efetiva de MFA.,Avaliar mecanismos de imposicao e evidencias de autenticacao.
+21,10.4.1.1,COBERTURA_PARCIAL,Metric filters e alarmes nao comprovam revisao de todos os eventos exigidos.,Documentar cobertura dos eventos e processo de revisao.
+24,11.3.1,COBERTURA_PARCIAL,Inspector declarado nao comprova varreduras internas completas.,"Verificar abrangencia, periodicidade e resultados das varreduras."

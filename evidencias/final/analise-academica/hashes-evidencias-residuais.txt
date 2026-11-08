@@ -1,0 +1,2 @@
+c1ba960130b77883dd234c8c43f032be8a72d3f68915eb35754d4b447bbe7166  evidencias/final/fechamento/s3-hardened.json
+bf613ec8e5c947e37f125fe6a55f0b0ba9334fb79979cdc8d746e72d66138584  evidencias/final/cli-final/trivy/s3-hardened.json

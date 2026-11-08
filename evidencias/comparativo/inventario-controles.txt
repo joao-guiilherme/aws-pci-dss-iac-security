@@ -1,0 +1,521 @@
+=== RECURSOS AWS ===
+modules/workload/services.tf:5:resource "aws_cloudwatch_log_group" "svc" {
+modules/workload/services.tf:16:resource "aws_security_group" "svc" {
+modules/workload/services.tf:30:resource "aws_vpc_security_group_ingress_rule" "svc_from_alb" {
+modules/workload/services.tf:42:resource "aws_vpc_security_group_egress_rule" "alb_to_svc" {
+modules/workload/services.tf:54:resource "aws_vpc_security_group_egress_rule" "svc_to_rds" {
+modules/workload/services.tf:65:resource "aws_vpc_security_group_ingress_rule" "rds_from_svc" {
+modules/workload/services.tf:76:resource "aws_vpc_security_group_egress_rule" "svc_to_redis" {
+modules/workload/services.tf:87:resource "aws_vpc_security_group_ingress_rule" "redis_from_svc" {
+modules/workload/services.tf:100:resource "aws_vpc_security_group_egress_rule" "svc_https_vpc" {
+modules/workload/services.tf:112:resource "aws_vpc_security_group_egress_rule" "svc_https_s3" {
+modules/workload/services.tf:123:resource "aws_vpc_security_group_egress_rule" "svc_https_allowed" {
+modules/workload/services.tf:138:resource "aws_ecs_task_definition" "svc" {
+modules/workload/services.tf:201:resource "aws_lb_target_group" "svc" {
+modules/workload/services.tf:228:resource "aws_lb_listener_rule" "svc" {
+modules/workload/services.tf:246:resource "aws_route53_record" "svc" {
+modules/workload/services.tf:261:resource "aws_ecs_service" "svc" {
+modules/workload/services.tf:305:resource "aws_appautoscaling_target" "svc" {
+modules/workload/services.tf:315:resource "aws_appautoscaling_policy" "cpu" {
+modules/workload/iam.tf:79:resource "aws_iam_role" "execution" {
+modules/workload/iam.tf:88:resource "aws_iam_role_policy" "execution" {
+modules/workload/iam.tf:96:resource "aws_iam_role" "task" {
+modules/workload/ecr.tf:5:resource "aws_ecr_repository" "svc" {
+modules/workload/ecr.tf:23:resource "aws_ecr_lifecycle_policy" "svc" {
+modules/workload/cluster.tf:5:resource "aws_ecs_cluster" "this" {
+modules/workload/cluster.tf:16:resource "aws_ecs_cluster_capacity_providers" "this" {
+modules/data/rds.tf:17:resource "aws_security_group" "rds" {
+modules/data/rds.tf:29:resource "aws_db_subnet_group" "this" {
+modules/data/rds.tf:36:resource "aws_db_parameter_group" "this" {
+modules/data/rds.tf:90:resource "aws_iam_role" "rds_monitoring" {
+modules/data/rds.tf:99:resource "aws_iam_role_policy_attachment" "rds_monitoring" {
+modules/data/rds.tf:106:resource "aws_db_instance" "primary" {
+modules/data/rds.tf:154:resource "aws_db_instance" "replica" {
+modules/data/secrets.tf:8:resource "aws_secretsmanager_secret" "redis_auth" {
+modules/data/secrets.tf:18:resource "aws_secretsmanager_secret_version" "redis_auth" {
+modules/data/secrets.tf:23:resource "aws_secretsmanager_secret" "app" {
+modules/data/redis.tf:5:resource "aws_security_group" "redis" {
+modules/data/redis.tf:17:resource "aws_elasticache_subnet_group" "this" {
+modules/data/redis.tf:29:resource "aws_cloudwatch_log_group" "redis" {
+modules/data/redis.tf:39:resource "aws_elasticache_replication_group" "this" {
+modules/edge/waf.tf:5:resource "aws_wafv2_web_acl" "public" {
+modules/edge/waf.tf:161:resource "aws_wafv2_web_acl_association" "public" {
+modules/edge/waf.tf:169:resource "aws_cloudwatch_log_group" "waf" {
+modules/edge/waf.tf:206:resource "aws_cloudwatch_log_resource_policy" "waf" {
+modules/edge/waf.tf:213:resource "aws_wafv2_web_acl_logging_configuration" "public" {
+modules/edge/alb.tf:9:resource "aws_security_group" "public_alb" {
+modules/edge/alb.tf:21:resource "aws_vpc_security_group_ingress_rule" "public_alb_https_v4" {
+modules/edge/alb.tf:30:resource "aws_vpc_security_group_ingress_rule" "public_alb_https_v6" {
+modules/edge/alb.tf:39:resource "aws_security_group" "internal_alb" {
+modules/edge/alb.tf:51:resource "aws_vpc_security_group_ingress_rule" "internal_alb_https" {
+modules/edge/alb.tf:68:resource "aws_s3_bucket" "alb_logs" {
+modules/edge/alb.tf:80:resource "aws_s3_bucket_ownership_controls" "alb_logs" {
+modules/edge/alb.tf:90:resource "aws_s3_bucket_public_access_block" "alb_logs" {
+modules/edge/alb.tf:100:resource "aws_s3_bucket_versioning" "alb_logs" {
+modules/edge/alb.tf:110:resource "aws_s3_bucket_server_side_encryption_configuration" "alb_logs" {
+modules/edge/alb.tf:122:resource "aws_s3_bucket_lifecycle_configuration" "alb_logs" {
+modules/edge/alb.tf:200:resource "aws_s3_bucket_policy" "alb_logs" {
+modules/edge/alb.tf:210:resource "aws_lb" "public" {
+modules/edge/alb.tf:236:resource "aws_lb" "internal" {
+modules/edge/alb.tf:263:resource "aws_lb_listener" "public_https" {
+modules/edge/alb.tf:281:resource "aws_lb_listener" "internal_https" {
+modules/edge/dns_tls.tf:5:resource "aws_route53_zone" "this" {
+modules/edge/dns_tls.tf:13:resource "aws_acm_certificate" "this" {
+modules/edge/dns_tls.tf:26:resource "aws_route53_record" "cert_validation" {
+modules/edge/dns_tls.tf:37:resource "aws_acm_certificate_validation" "this" {
+modules/security-baseline/detection.tf:5:resource "aws_guardduty_detector" "this" {
+modules/security-baseline/detection.tf:14:resource "aws_guardduty_detector_feature" "this" {
+modules/security-baseline/detection.tf:22:resource "aws_guardduty_detector_feature" "runtime" {
+modules/security-baseline/detection.tf:35:resource "aws_securityhub_account" "this" {
+modules/security-baseline/detection.tf:44:resource "aws_securityhub_standards_subscription" "pci" {
+modules/security-baseline/detection.tf:51:resource "aws_securityhub_standards_subscription" "fsbp" {
+modules/security-baseline/detection.tf:58:resource "aws_inspector2_enabler" "this" {
+modules/security-baseline/detection.tf:66:resource "aws_ecr_registry_scanning_configuration" "this" {
+modules/security-baseline/config.tf:122:resource "aws_iam_role" "config" {
+modules/security-baseline/config.tf:131:resource "aws_iam_role_policy_attachment" "config_managed" {
+modules/security-baseline/config.tf:138:resource "aws_iam_role_policy" "config_delivery" {
+modules/security-baseline/config.tf:146:resource "aws_config_configuration_recorder" "this" {
+modules/security-baseline/config.tf:158:resource "aws_config_delivery_channel" "this" {
+modules/security-baseline/config.tf:172:resource "aws_config_configuration_recorder_status" "this" {
+modules/security-baseline/config.tf:181:resource "aws_config_config_rule" "managed" {
+modules/security-baseline/audit_bucket.tf:10:resource "aws_s3_bucket" "audit" {
+modules/security-baseline/audit_bucket.tf:22:resource "aws_s3_bucket_ownership_controls" "audit" {
+modules/security-baseline/audit_bucket.tf:32:resource "aws_s3_bucket_public_access_block" "audit" {
+modules/security-baseline/audit_bucket.tf:42:resource "aws_s3_bucket_versioning" "audit" {
+modules/security-baseline/audit_bucket.tf:52:resource "aws_s3_bucket_server_side_encryption_configuration" "audit" {
+modules/security-baseline/audit_bucket.tf:67:resource "aws_s3_bucket_object_lock_configuration" "audit" {
+modules/security-baseline/audit_bucket.tf:82:resource "aws_s3_bucket_lifecycle_configuration" "audit" {
+modules/security-baseline/audit_bucket.tf:237:resource "aws_s3_bucket_policy" "audit" {
+modules/security-baseline/account.tf:6:resource "aws_iam_account_password_policy" "this" {
+modules/security-baseline/account.tf:19:resource "aws_s3_account_public_access_block" "this" {
+modules/security-baseline/account.tf:28:resource "aws_ebs_encryption_by_default" "this" {
+modules/security-baseline/account.tf:34:resource "aws_ebs_default_kms_key" "this" {
+modules/security-baseline/account.tf:41:resource "aws_accessanalyzer_analyzer" "this" {
+modules/security-baseline/cloudtrail.tf:5:resource "aws_cloudwatch_log_group" "trail" {
+modules/security-baseline/cloudtrail.tf:37:resource "aws_iam_role" "trail" {
+modules/security-baseline/cloudtrail.tf:46:resource "aws_iam_role_policy" "trail" {
+modules/security-baseline/cloudtrail.tf:54:resource "aws_cloudtrail" "this" {
+modules/security-baseline/kms.tf:111:resource "aws_kms_key" "this" {
+modules/security-baseline/kms.tf:122:resource "aws_kms_alias" "this" {
+modules/security-baseline/alerting.tf:21:resource "aws_sns_topic" "alerts" {
+modules/security-baseline/alerting.tf:55:resource "aws_sns_topic_policy" "alerts" {
+modules/security-baseline/alerting.tf:62:resource "aws_sns_topic_subscription" "email" {
+modules/security-baseline/alerting.tf:97:resource "aws_cloudwatch_event_rule" "security" {
+modules/security-baseline/alerting.tf:107:resource "aws_cloudwatch_event_target" "security" {
+modules/security-baseline/alerting.tf:115:resource "aws_cloudwatch_log_metric_filter" "trail" {
+modules/security-baseline/alerting.tf:129:resource "aws_cloudwatch_metric_alarm" "trail" {
+modules/network/main.tf:24:resource "aws_vpc" "this" {
+modules/network/main.tf:33:resource "aws_default_security_group" "this" {
+modules/network/main.tf:39:resource "aws_internet_gateway" "this" {
+modules/network/main.tf:46:resource "aws_subnet" "public" {
+modules/network/main.tf:57:resource "aws_subnet" "app" {
+modules/network/main.tf:68:resource "aws_subnet" "data" {
+modules/network/main.tf:80:resource "aws_eip" "nat" {
+modules/network/main.tf:87:resource "aws_nat_gateway" "this" {
+modules/network/main.tf:98:resource "aws_route_table" "public" {
+modules/network/main.tf:104:resource "aws_route" "public_internet" {
+modules/network/main.tf:110:resource "aws_route_table_association" "public" {
+modules/network/main.tf:118:resource "aws_route_table" "app" {
+modules/network/main.tf:125:resource "aws_route" "app_nat" {
+modules/network/main.tf:133:resource "aws_route_table_association" "app" {
+modules/network/main.tf:141:resource "aws_route_table" "data" {
+modules/network/main.tf:147:resource "aws_route_table_association" "data" {
+modules/network/main.tf:155:resource "aws_network_acl" "data" {
+modules/network/main.tf:164:resource "aws_network_acl_rule" "data_in_from_app" {
+modules/network/main.tf:177:resource "aws_network_acl_rule" "data_out_to_app" {
+modules/network/main.tf:217:resource "aws_network_acl_rule" "data_in_intra_tier" {
+modules/network/main.tf:230:resource "aws_network_acl_rule" "data_out_intra_tier" {
+modules/network/main.tf:244:resource "aws_cloudwatch_log_group" "flow_logs" {
+modules/network/main.tf:280:resource "aws_iam_role" "flow_logs" {
+modules/network/main.tf:289:resource "aws_iam_role_policy" "flow_logs" {
+modules/network/main.tf:297:resource "aws_flow_log" "this" {
+modules/network/main.tf:311:resource "aws_security_group" "endpoints" {
+modules/network/main.tf:325:resource "aws_vpc_security_group_ingress_rule" "endpoints_https" {
+modules/network/main.tf:336:resource "aws_vpc_endpoint" "s3" {
+modules/network/main.tf:347:resource "aws_vpc_endpoint" "interface" {
+bootstrap/main.tf:66:resource "aws_kms_key" "state" {
+bootstrap/main.tf:73:resource "aws_kms_alias" "state" {
+bootstrap/main.tf:78:resource "aws_s3_bucket" "state" {
+bootstrap/main.tf:85:resource "aws_s3_bucket_ownership_controls" "state" {
+bootstrap/main.tf:93:resource "aws_s3_bucket_public_access_block" "state" {
+bootstrap/main.tf:101:resource "aws_s3_bucket_versioning" "state" {
+bootstrap/main.tf:109:resource "aws_s3_bucket_server_side_encryption_configuration" "state" {
+bootstrap/main.tf:122:resource "aws_s3_bucket_lifecycle_configuration" "state" {
+bootstrap/main.tf:163:resource "aws_s3_bucket_policy" "state" {
+bootstrap/main.tf:171:resource "aws_iam_openid_connect_provider" "github" {
+bootstrap/main.tf:233:resource "aws_iam_role" "gha_plan" {
+bootstrap/main.tf:241:resource "aws_iam_role_policy_attachment" "gha_readonly" {
+bootstrap/main.tf:248:resource "aws_iam_role_policy" "gha_state" {
+
+=== CONTROLES E CONFIGURAÇÕES ===
+modules/workload/services.tf:10:  kms_key_id        = var.kms_logs_key_arn
+modules/workload/services.tf:186:      logConfiguration = {
+modules/workload/services.tf:202:  #checkov:skip=CKV_AWS_378:ALB->tarefa em HTTP dentro da VPC (subnets privadas). TLS fim-a-fim exige certificado na aplicacao; residual documentado em docs/LIMITATIONS.md.
+modules/workload/services.tf:287:  network_configuration {
+modules/workload/services.tf:324:  target_tracking_scaling_policy_configuration {
+modules/workload/iam.tf:4:#                   ler SOMENTE os segredos do serviço (+ kms:Decrypt)
+modules/workload/iam.tf:68:    for_each = length(local.service_secrets[each.key]) > 0 && var.kms_secrets_key_arn != null ? [1] : []
+modules/workload/iam.tf:73:      actions   = ["kms:Decrypt"]
+modules/workload/iam.tf:74:      resources = [var.kms_secrets_key_arn]
+modules/workload/locals.tf:17:      s.redis ? { REDIS_ENDPOINT = var.redis_endpoint, REDIS_TLS = "true" } : {},
+modules/workload/variables.tf:83:variable "kms_logs_key_arn" {
+modules/workload/variables.tf:88:variable "kms_data_key_arn" {
+modules/workload/variables.tf:94:variable "kms_secrets_key_arn" {
+modules/workload/variables.tf:95:  description = "CMK dos segredos (concede kms:Decrypt às roles de execução)."
+modules/workload/variables.tf:156:variable "enable_container_insights" {
+modules/workload/outputs.tf:22:    ecr_scan_on_push   = alltrue([for r in aws_ecr_repository.svc : r.image_scanning_configuration[0].scan_on_push])
+modules/workload/outputs.tf:24:    container_insights = anytrue([
+modules/workload/outputs.tf:30:    public_ip_assigned = anytrue([for s in aws_ecs_service.svc : s.network_configuration[0].assign_public_ip])
+modules/workload/ecr.tf:11:  image_scanning_configuration {
+modules/workload/ecr.tf:15:  encryption_configuration {
+modules/workload/ecr.tf:16:    encryption_type = var.kms_data_key_arn == null ? "AES256" : "KMS"
+modules/workload/ecr.tf:17:    kms_key         = var.kms_data_key_arn
+modules/workload/cluster.tf:10:    value = var.enable_container_insights ? "enabled" : "disabled"
+modules/data/rds.tf:42:    for_each = var.rds_enforce_tls ? [1] : []
+modules/data/rds.tf:45:      name         = "rds.force_ssl"
+modules/data/rds.tf:52:    for_each = var.rds_enforce_tls ? [1] : []
+modules/data/rds.tf:55:      name         = "password_encryption"
+modules/data/rds.tf:62:    for_each = var.rds_audit_logging ? local.db_audit_parameters : []
+modules/data/rds.tf:91:  count = var.rds_audit_logging ? 1 : 0
+modules/data/rds.tf:100:  count = var.rds_audit_logging ? 1 : 0
+modules/data/rds.tf:117:  master_user_secret_kms_key_id = var.kms_secrets_key_arn
+modules/data/rds.tf:122:  storage_encrypted     = true
+modules/data/rds.tf:123:  kms_key_id            = var.kms_data_key_arn
+modules/data/rds.tf:131:  iam_database_authentication_enabled = var.rds_iam_auth
+modules/data/rds.tf:135:  backup_retention_period   = var.rds_backup_retention_days
+modules/data/rds.tf:136:  backup_window             = "05:00-06:00"
+modules/data/rds.tf:138:  deletion_protection       = var.rds_deletion_protection
+modules/data/rds.tf:142:  enabled_cloudwatch_logs_exports = var.rds_audit_logging ? ["postgresql", "upgrade"] : []
+modules/data/rds.tf:143:  monitoring_interval             = var.rds_audit_logging ? 60 : 0
+modules/data/rds.tf:144:  monitoring_role_arn             = var.rds_audit_logging ? aws_iam_role.rds_monitoring[0].arn : null
+modules/data/rds.tf:147:  performance_insights_kms_key_id = var.rds_performance_insights ? var.kms_data_key_arn : null
+modules/data/rds.tf:155:  #checkov:skip=CKV_AWS_133:Backups sao realizados a partir da instancia primaria; replica serve apenas leitura (query-api).
+modules/data/rds.tf:163:  storage_encrypted      = true
+modules/data/rds.tf:164:  kms_key_id             = var.kms_data_key_arn
+modules/data/rds.tf:169:  iam_database_authentication_enabled = var.rds_iam_auth
+modules/data/rds.tf:172:  deletion_protection                 = var.rds_deletion_protection
+modules/data/rds.tf:175:  enabled_cloudwatch_logs_exports = var.rds_audit_logging ? ["postgresql", "upgrade"] : []
+modules/data/rds.tf:176:  monitoring_interval             = var.rds_audit_logging ? 60 : 0
+modules/data/rds.tf:177:  monitoring_role_arn             = var.rds_audit_logging ? aws_iam_role.rds_monitoring[0].arn : null
+modules/data/rds.tf:180:  performance_insights_kms_key_id = var.rds_performance_insights ? var.kms_data_key_arn : null
+modules/data/secrets.tf:12:  kms_key_id              = var.kms_secrets_key_arn
+modules/data/secrets.tf:29:  kms_key_id              = var.kms_secrets_key_arn
+modules/data/variables.tf:13:# ---- Chaves KMS (null = chave gerenciada pela AWS) ----
+modules/data/variables.tf:14:variable "kms_data_key_arn" {
+modules/data/variables.tf:19:variable "kms_secrets_key_arn" {
+modules/data/variables.tf:24:variable "kms_logs_key_arn" {
+modules/data/variables.tf:67:variable "rds_deletion_protection" {
+modules/data/variables.tf:77:variable "rds_backup_retention_days" {
+modules/data/variables.tf:87:variable "rds_enforce_tls" {
+modules/data/variables.tf:88:  description = "Força TLS (rds.force_ssl) e SCRAM-SHA-256 (PCI DSS 4.2.1 / 8.3.2)."
+modules/data/variables.tf:93:variable "rds_audit_logging" {
+modules/data/outputs.tf:10:  description = "URL JDBC do primário (TLS obrigatório)."
+modules/data/outputs.tf:11:  value       = "jdbc:postgresql://${aws_db_instance.primary.endpoint}/${local.db_name}?sslmode=require"
+modules/data/outputs.tf:16:  value       = try("jdbc:postgresql://${aws_db_instance.replica[0].endpoint}/${local.db_name}?sslmode=require", null)
+modules/data/outputs.tf:20:  value = "${aws_elasticache_replication_group.this.configuration_endpoint_address}:6379"
+modules/data/outputs.tf:35:    rds_storage_encrypted     = aws_db_instance.primary.storage_encrypted
+modules/data/outputs.tf:38:    rds_deletion_protection   = aws_db_instance.primary.deletion_protection
+modules/data/outputs.tf:39:    rds_backup_retention_days = aws_db_instance.primary.backup_retention_period
+modules/data/outputs.tf:40:    rds_iam_auth              = aws_db_instance.primary.iam_database_authentication_enabled
+modules/data/outputs.tf:42:    rds_force_tls = anytrue([
+modules/data/outputs.tf:44:      parameter.name == "rds.force_ssl" && parameter.value == "1"
+modules/data/outputs.tf:50:    rds_audit_logging  = var.rds_audit_logging
+modules/data/outputs.tf:52:    rds_cmk            = var.kms_data_key_arn != null
+modules/data/redis.tf:30:  for_each = var.rds_audit_logging ? toset(["slow-log", "engine-log"]) : toset([])
+modules/data/redis.tf:34:  kms_key_id        = var.kms_logs_key_arn
+modules/data/redis.tf:57:  at_rest_encryption_enabled = true
+modules/data/redis.tf:58:  kms_key_id                 = var.kms_data_key_arn
+modules/data/redis.tf:59:  transit_encryption_enabled = true
+modules/data/redis.tf:67:  dynamic "log_delivery_configuration" {
+modules/data/redis.tf:68:    for_each = var.rds_audit_logging ? { "slow-log" = "slow-log", "engine-log" = "engine-log" } : {}
+modules/data/redis.tf:71:      destination      = aws_cloudwatch_log_group.redis[log_delivery_configuration.key].name
+modules/data/redis.tf:74:      log_type         = log_delivery_configuration.value
+modules/edge/waf.tf:2:# WAFv2 no ALB público (PCI DSS 6.4.2 - solução técnica automatizada para apps web públicas)
+modules/edge/waf.tf:5:resource "aws_wafv2_web_acl" "public" {
+modules/edge/waf.tf:6:  count = var.enable_waf ? 1 : 0
+modules/edge/waf.tf:9:  description = "WAF do ALB publico (${var.name})"
+modules/edge/waf.tf:32:    visibility_config {
+modules/edge/waf.tf:55:    visibility_config {
+modules/edge/waf.tf:78:    visibility_config {
+modules/edge/waf.tf:101:    visibility_config {
+modules/edge/waf.tf:124:    visibility_config {
+modules/edge/waf.tf:140:        limit              = var.waf_rate_limit
+modules/edge/waf.tf:145:    visibility_config {
+modules/edge/waf.tf:152:  visibility_config {
+modules/edge/waf.tf:161:resource "aws_wafv2_web_acl_association" "public" {
+modules/edge/waf.tf:162:  count = var.enable_waf ? 1 : 0
+modules/edge/waf.tf:165:  web_acl_arn  = aws_wafv2_web_acl.public[0].arn
+modules/edge/waf.tf:168:# O nome do log group PRECISA começar com "aws-waf-logs-"
+modules/edge/waf.tf:169:resource "aws_cloudwatch_log_group" "waf" {
+modules/edge/waf.tf:170:  count = var.enable_waf ? 1 : 0
+modules/edge/waf.tf:172:  name              = "aws-waf-logs-${var.name}"
+modules/edge/waf.tf:174:  kms_key_id        = var.kms_logs_key_arn
+modules/edge/waf.tf:179:data "aws_iam_policy_document" "waf_logs" {
+modules/edge/waf.tf:180:  count = var.enable_waf ? 1 : 0
+modules/edge/waf.tf:185:    resources = ["${aws_cloudwatch_log_group.waf[0].arn}:*"]
+modules/edge/waf.tf:206:resource "aws_cloudwatch_log_resource_policy" "waf" {
+modules/edge/waf.tf:207:  count = var.enable_waf ? 1 : 0
+modules/edge/waf.tf:209:  policy_name     = "${var.name}-waf-log-delivery"
+modules/edge/waf.tf:210:  policy_document = data.aws_iam_policy_document.waf_logs[0].json
+modules/edge/waf.tf:213:resource "aws_wafv2_web_acl_logging_configuration" "public" {
+modules/edge/waf.tf:214:  count = var.enable_waf ? 1 : 0
+modules/edge/waf.tf:216:  resource_arn            = aws_wafv2_web_acl.public[0].arn
+modules/edge/waf.tf:217:  log_destination_configs = [aws_cloudwatch_log_group.waf[0].arn]
+modules/edge/waf.tf:232:  depends_on = [aws_cloudwatch_log_resource_policy.waf]
+modules/edge/alb.tf:69:  #checkov:skip=CKV_AWS_145:Access logs de ALB so suportam SSE-S3 (AES256); SSE-KMS nao e aceito pelo servico (ver docs/LIMITATIONS.md).
+modules/edge/alb.tf:70:  #checkov:skip=CKV_AWS_18:Bucket de logs; logging de acesso recursivo nao se aplica.
+modules/edge/alb.tf:105:  versioning_configuration {
+modules/edge/alb.tf:110:resource "aws_s3_bucket_server_side_encryption_configuration" "alb_logs" {
+modules/edge/alb.tf:116:    apply_server_side_encryption_by_default {
+modules/edge/alb.tf:122:resource "aws_s3_bucket_lifecycle_configuration" "alb_logs" {
+modules/edge/alb.tf:219:  enable_deletion_protection = var.enable_deletion_protection
+modules/edge/alb.tf:245:  enable_deletion_protection = var.enable_deletion_protection
+modules/edge/alb.tf:267:  ssl_policy        = var.ssl_policy
+modules/edge/alb.tf:285:  ssl_policy        = var.ssl_policy
+modules/edge/dns_tls.tf:2:# DNS + certificado TLS (PCI DSS 4.2.1)
+modules/edge/dns_tls.tf:6:  #checkov:skip=CKV2_AWS_38:DNSSEC exige KMS assimetrica em us-east-1 e cadeia de confianca no registrador; fora do escopo (docs/LIMITATIONS.md).
+modules/edge/dns_tls.tf:7:  #checkov:skip=CKV2_AWS_39:Query logging de zona exige log group em us-east-1; fora do escopo do laboratorio.
+modules/edge/variables.tf:37:variable "ssl_policy" {
+modules/edge/variables.tf:38:  description = "Política TLS dos listeners HTTPS (PCI DSS 4.2.1: TLS 1.2+)."
+modules/edge/variables.tf:40:  default     = "ELBSecurityPolicy-TLS13-1-2-2021-06"
+modules/edge/variables.tf:43:variable "enable_waf" {
+modules/edge/variables.tf:44:  description = "WAFv2 com regras gerenciadas no ALB público (PCI DSS 6.4.2)."
+modules/edge/variables.tf:49:variable "waf_rate_limit" {
+modules/edge/variables.tf:61:variable "enable_deletion_protection" {
+modules/edge/variables.tf:66:variable "kms_logs_key_arn" {
+modules/edge/outputs.tf:33:    tls_policy               = aws_lb_listener.public_https.ssl_policy
+modules/edge/outputs.tf:34:    waf                      = length(aws_wafv2_web_acl_association.public) > 0
+modules/edge/outputs.tf:36:    deletion_protection      = aws_lb.public.enable_deletion_protection
+modules/security-baseline/detection.tf:2:# Detecção: GuardDuty, Security Hub, Inspector (PCI DSS 5.x, 6.3.1, 11.3, 11.5)
+modules/security-baseline/detection.tf:5:resource "aws_guardduty_detector" "this" {
+modules/security-baseline/detection.tf:6:  count = var.enable_guardduty ? 1 : 0
+modules/security-baseline/detection.tf:14:resource "aws_guardduty_detector_feature" "this" {
+modules/security-baseline/detection.tf:15:  for_each = var.enable_guardduty ? toset(["S3_DATA_EVENTS", "EBS_MALWARE_PROTECTION", "RDS_LOGIN_EVENTS"]) : toset([])
+modules/security-baseline/detection.tf:17:  detector_id = aws_guardduty_detector.this[0].id
+modules/security-baseline/detection.tf:22:resource "aws_guardduty_detector_feature" "runtime" {
+modules/security-baseline/detection.tf:23:  count = var.enable_guardduty ? 1 : 0
+modules/security-baseline/detection.tf:25:  detector_id = aws_guardduty_detector.this[0].id
+modules/security-baseline/detection.tf:29:  additional_configuration {
+modules/security-baseline/detection.tf:35:resource "aws_securityhub_account" "this" {
+modules/security-baseline/detection.tf:36:  count = var.enable_securityhub ? 1 : 0
+modules/security-baseline/detection.tf:40:  # Os controles do Security Hub dependem do AWS Config gravando recursos
+modules/security-baseline/detection.tf:41:  depends_on = [aws_config_configuration_recorder_status.this]
+modules/security-baseline/detection.tf:44:resource "aws_securityhub_standards_subscription" "pci" {
+modules/security-baseline/detection.tf:45:  count = var.enable_securityhub ? 1 : 0
+modules/security-baseline/detection.tf:47:  standards_arn = "arn:aws:securityhub:${var.region}::standards/pci-dss/v/4.0.1"
+modules/security-baseline/detection.tf:48:  depends_on    = [aws_securityhub_account.this]
+modules/security-baseline/detection.tf:51:resource "aws_securityhub_standards_subscription" "fsbp" {
+modules/security-baseline/detection.tf:52:  count = var.enable_securityhub ? 1 : 0
+modules/security-baseline/detection.tf:54:  standards_arn = "arn:aws:securityhub:${var.region}::standards/aws-foundational-security-best-practices/v/1.0.0"
+modules/security-baseline/detection.tf:55:  depends_on    = [aws_securityhub_account.this]
+modules/security-baseline/detection.tf:58:resource "aws_inspector2_enabler" "this" {
+modules/security-baseline/detection.tf:59:  count = var.enable_inspector ? 1 : 0
+modules/security-baseline/detection.tf:65:# Scan avançado contínuo (Inspector) em todos os repositórios ECR da conta/região
+modules/security-baseline/detection.tf:66:resource "aws_ecr_registry_scanning_configuration" "this" {
+modules/security-baseline/detection.tf:67:  count = var.enable_inspector ? 1 : 0
+modules/security-baseline/detection.tf:80:  depends_on = [aws_inspector2_enabler.this]
+modules/security-baseline/config.tf:2:# AWS Config + regras gerenciadas mapeadas ao PCI DSS v4.0.1
+modules/security-baseline/config.tf:7:  config_rules = {
+modules/security-baseline/config.tf:17:    rds-storage-encrypted    = { id = "RDS_STORAGE_ENCRYPTED", params = "", pci = "3.5.1" }
+modules/security-baseline/config.tf:18:    encrypted-volumes        = { id = "ENCRYPTED_VOLUMES", params = "", pci = "3.5.1" }
+modules/security-baseline/config.tf:19:    s3-sse-enabled           = { id = "S3_BUCKET_SERVER_SIDE_ENCRYPTION_ENABLED", params = "", pci = "3.5.1" }
+modules/security-baseline/config.tf:20:    redis-at-rest            = { id = "ELASTICACHE_REPL_GRP_ENCRYPTED_AT_REST", params = "", pci = "3.5.1" }
+modules/security-baseline/config.tf:21:    cwl-group-encrypted      = { id = "CLOUDWATCH_LOG_GROUP_ENCRYPTED", params = "", pci = "3.5.1" }
+modules/security-baseline/config.tf:22:    kms-key-rotation         = { id = "CMK_BACKING_KEY_ROTATION_ENABLED", params = "", pci = "3.7.4" }
+modules/security-baseline/config.tf:23:    kms-not-pending-deletion = { id = "KMS_CMK_NOT_SCHEDULED_FOR_DELETION", params = "", pci = "3.7.x" }
+modules/security-baseline/config.tf:26:    s3-ssl-only      = { id = "S3_BUCKET_SSL_REQUESTS_ONLY", params = "", pci = "4.2.1" }
+modules/security-baseline/config.tf:27:    redis-in-transit = { id = "ELASTICACHE_REPL_GRP_ENCRYPTED_IN_TRANSIT", params = "", pci = "4.2.1" }
+modules/security-baseline/config.tf:28:    elb-https-only   = { id = "ELB_TLS_HTTPS_LISTENERS_ONLY", params = "", pci = "4.2.1" }
+modules/security-baseline/config.tf:32:    alb-waf-enabled  = { id = "ALB_WAF_ENABLED", params = "", pci = "6.4.2" }
+modules/security-baseline/config.tf:53:    # --- Logging e monitoramento (Req. 10) ---
+modules/security-baseline/config.tf:54:    cloudtrail-enabled    = { id = "CLOUD_TRAIL_ENABLED", params = "", pci = "10.2.1" }
+modules/security-baseline/config.tf:55:    cloudtrail-encrypted  = { id = "CLOUD_TRAIL_ENCRYPTION_ENABLED", params = "", pci = "10.3.2" }
+modules/security-baseline/config.tf:56:    cloudtrail-validation = { id = "CLOUD_TRAIL_LOG_FILE_VALIDATION_ENABLED", params = "", pci = "10.3.4" }
+modules/security-baseline/config.tf:57:    cloudtrail-to-cwl     = { id = "CLOUD_TRAIL_CLOUD_WATCH_LOGS_ENABLED", params = "", pci = "10.4.1" }
+modules/security-baseline/config.tf:59:    rds-logging-enabled   = { id = "RDS_LOGGING_ENABLED", params = "", pci = "10.2.1" }
+modules/security-baseline/config.tf:60:    elb-logging-enabled   = { id = "ELB_LOGGING_ENABLED", params = "", pci = "10.2.1" }
+modules/security-baseline/config.tf:62:    # --- Detecção (Req. 11) e resiliência (Req. 12/WAF Reliability) ---
+modules/security-baseline/config.tf:63:    guardduty-enabled       = { id = "GUARDDUTY_ENABLED_CENTRALIZED", params = "", pci = "11.5.1" }
+modules/security-baseline/config.tf:64:    securityhub-enabled     = { id = "SECURITYHUB_ENABLED", params = "", pci = "11.5.x" }
+modules/security-baseline/config.tf:66:    rds-deletion-protection = { id = "RDS_INSTANCE_DELETION_PROTECTION_ENABLED", params = "", pci = "12.10.x" }
+modules/security-baseline/config.tf:67:    elb-deletion-protection = { id = "ELB_DELETION_PROTECTION_ENABLED", params = "", pci = "12.10.x" }
+modules/security-baseline/config.tf:72:data "aws_iam_policy_document" "config_assume" {
+modules/security-baseline/config.tf:79:      identifiers = ["config.amazonaws.com"]
+modules/security-baseline/config.tf:90:data "aws_iam_policy_document" "config_delivery" {
+modules/security-baseline/config.tf:91:  count = var.enable_config ? 1 : 0
+modules/security-baseline/config.tf:96:    resources = ["${aws_s3_bucket.audit[0].arn}/config/AWSLogs/${var.account_id}/Config/*"]
+modules/security-baseline/config.tf:116:      actions   = ["kms:GenerateDataKey", "kms:Decrypt"]
+modules/security-baseline/config.tf:117:      resources = [aws_kms_key.this["audit"].arn]
+modules/security-baseline/config.tf:122:resource "aws_iam_role" "config" {
+modules/security-baseline/config.tf:123:  count = var.enable_config ? 1 : 0
+modules/security-baseline/config.tf:125:  name               = "${var.name}-config-recorder"
+modules/security-baseline/config.tf:126:  assume_role_policy = data.aws_iam_policy_document.config_assume.json
+modules/security-baseline/config.tf:131:resource "aws_iam_role_policy_attachment" "config_managed" {
+modules/security-baseline/config.tf:132:  count = var.enable_config ? 1 : 0
+modules/security-baseline/config.tf:134:  role       = aws_iam_role.config[0].name
+modules/security-baseline/config.tf:135:  policy_arn = "arn:aws:iam::aws:policy/service-role/AWS_ConfigRole"
+modules/security-baseline/config.tf:138:resource "aws_iam_role_policy" "config_delivery" {
+modules/security-baseline/config.tf:139:  count = var.enable_config ? 1 : 0
+modules/security-baseline/config.tf:142:  role   = aws_iam_role.config[0].id
+modules/security-baseline/config.tf:143:  policy = data.aws_iam_policy_document.config_delivery[0].json
+modules/security-baseline/config.tf:146:resource "aws_config_configuration_recorder" "this" {
+modules/security-baseline/config.tf:147:  count = var.enable_config ? 1 : 0
+modules/security-baseline/config.tf:150:  role_arn = aws_iam_role.config[0].arn
+modules/security-baseline/config.tf:158:resource "aws_config_delivery_channel" "this" {
+modules/security-baseline/config.tf:159:  count = var.enable_config ? 1 : 0
+modules/security-baseline/config.tf:163:  s3_key_prefix  = "config"
+modules/security-baseline/config.tf:169:  depends_on = [aws_config_configuration_recorder.this, aws_s3_bucket_policy.audit]
+modules/security-baseline/config.tf:172:resource "aws_config_configuration_recorder_status" "this" {
+modules/security-baseline/config.tf:173:  count = var.enable_config ? 1 : 0
+modules/security-baseline/config.tf:175:  name       = aws_config_configuration_recorder.this[0].name
+modules/security-baseline/config.tf:178:  depends_on = [aws_config_delivery_channel.this]
+modules/security-baseline/config.tf:181:resource "aws_config_config_rule" "managed" {
+modules/security-baseline/config.tf:182:  for_each = var.enable_config ? local.config_rules : {}
+modules/security-baseline/config.tf:196:  depends_on = [aws_config_configuration_recorder_status.this]
+modules/security-baseline/audit_bucket.tf:2:# Bucket de auditoria (CloudTrail + Config) - PCI DSS 10.3.x / 10.5.1
+modules/security-baseline/audit_bucket.tf:6:  create_audit_bucket = var.enable_cloudtrail || var.enable_config
+modules/security-baseline/audit_bucket.tf:11:  #checkov:skip=CKV_AWS_18:Bucket de logs de auditoria; logging de acesso recursivo nao se aplica (CloudTrail data events cobrem o acesso).
+modules/security-baseline/audit_bucket.tf:47:  versioning_configuration {
+modules/security-baseline/audit_bucket.tf:52:resource "aws_s3_bucket_server_side_encryption_configuration" "audit" {
+modules/security-baseline/audit_bucket.tf:60:    apply_server_side_encryption_by_default {
+modules/security-baseline/audit_bucket.tf:61:      sse_algorithm     = var.create_cmk ? "aws:kms" : "AES256"
+modules/security-baseline/audit_bucket.tf:62:      kms_master_key_id = var.create_cmk ? aws_kms_key.this["audit"].arn : null
+modules/security-baseline/audit_bucket.tf:67:resource "aws_s3_bucket_object_lock_configuration" "audit" {
+modules/security-baseline/audit_bucket.tf:82:resource "aws_s3_bucket_lifecycle_configuration" "audit" {
+modules/security-baseline/audit_bucket.tf:137:    for_each = var.enable_cloudtrail ? [1] : []
+modules/security-baseline/audit_bucket.tf:140:      sid       = "CloudTrailAclCheck"
+modules/security-baseline/audit_bucket.tf:147:        identifiers = ["cloudtrail.amazonaws.com"]
+modules/security-baseline/audit_bucket.tf:153:        values   = ["arn:aws:cloudtrail:${var.region}:${var.account_id}:trail/${var.name}-trail"]
+modules/security-baseline/audit_bucket.tf:159:    for_each = var.enable_cloudtrail ? [1] : []
+modules/security-baseline/audit_bucket.tf:162:      sid       = "CloudTrailWrite"
+modules/security-baseline/audit_bucket.tf:165:      resources = ["${aws_s3_bucket.audit[0].arn}/cloudtrail/AWSLogs/${var.account_id}/*"]
+modules/security-baseline/audit_bucket.tf:169:        identifiers = ["cloudtrail.amazonaws.com"]
+modules/security-baseline/audit_bucket.tf:181:        values   = ["arn:aws:cloudtrail:${var.region}:${var.account_id}:trail/${var.name}-trail"]
+modules/security-baseline/audit_bucket.tf:187:    for_each = var.enable_config ? [1] : []
+modules/security-baseline/audit_bucket.tf:190:      sid       = "ConfigAclAndList"
+modules/security-baseline/audit_bucket.tf:197:        identifiers = ["config.amazonaws.com"]
+modules/security-baseline/audit_bucket.tf:209:    for_each = var.enable_config ? [1] : []
+modules/security-baseline/audit_bucket.tf:212:      sid       = "ConfigWrite"
+modules/security-baseline/audit_bucket.tf:215:      resources = ["${aws_s3_bucket.audit[0].arn}/config/AWSLogs/${var.account_id}/Config/*"]
+modules/security-baseline/audit_bucket.tf:219:        identifiers = ["config.amazonaws.com"]
+modules/security-baseline/variables.tf:20:variable "kms_deletion_window_days" {
+modules/security-baseline/variables.tf:26:  description = "Política de senhas IAM, S3 Block Public Access de conta, EBS encryption by default."
+modules/security-baseline/variables.tf:31:variable "enable_cloudtrail" {
+modules/security-baseline/variables.tf:37:variable "enable_config" {
+modules/security-baseline/variables.tf:38:  description = "AWS Config + regras gerenciadas mapeadas ao PCI DSS (PCI DSS 1.2.7, 2.2, 11.5.2)."
+modules/security-baseline/variables.tf:43:variable "enable_guardduty" {
+modules/security-baseline/variables.tf:44:  description = "GuardDuty com S3, EBS malware, RDS login e Runtime Monitoring ECS (PCI DSS 5.x / 11.5.1)."
+modules/security-baseline/variables.tf:49:variable "enable_securityhub" {
+modules/security-baseline/variables.tf:55:variable "enable_inspector" {
+modules/security-baseline/variables.tf:56:  description = "Amazon Inspector (scan contínuo de imagens ECR) (PCI DSS 6.3.1 / 11.3.1)."
+modules/security-baseline/variables.tf:68:  description = "SNS + EventBridge + alarmes de métricas do CloudTrail (PCI DSS 10.4.1.1 / 10.7)."
+modules/security-baseline/account.tf:28:resource "aws_ebs_encryption_by_default" "this" {
+modules/security-baseline/account.tf:34:resource "aws_ebs_default_kms_key" "this" {
+modules/security-baseline/account.tf:37:  key_arn    = aws_kms_key.this["data"].arn
+modules/security-baseline/account.tf:38:  depends_on = [aws_ebs_encryption_by_default.this]
+modules/security-baseline/cloudtrail.tf:2:# CloudTrail (PCI DSS 10.2.1, 10.2.2, 10.3.4 - integridade dos logs)
+modules/security-baseline/cloudtrail.tf:6:  count = var.enable_cloudtrail ? 1 : 0
+modules/security-baseline/cloudtrail.tf:8:  name              = "/aws/cloudtrail/${var.name}"
+modules/security-baseline/cloudtrail.tf:10:  kms_key_id        = var.create_cmk ? aws_kms_key.this["logs"].arn : null
+modules/security-baseline/cloudtrail.tf:22:      identifiers = ["cloudtrail.amazonaws.com"]
+modules/security-baseline/cloudtrail.tf:28:  count = var.enable_cloudtrail ? 1 : 0
+modules/security-baseline/cloudtrail.tf:38:  count = var.enable_cloudtrail ? 1 : 0
+modules/security-baseline/cloudtrail.tf:40:  name               = "${var.name}-cloudtrail-to-cwl"
+modules/security-baseline/cloudtrail.tf:47:  count = var.enable_cloudtrail ? 1 : 0
+modules/security-baseline/cloudtrail.tf:49:  name   = "write-cloudtrail-logs"
+modules/security-baseline/cloudtrail.tf:54:resource "aws_cloudtrail" "this" {
+modules/security-baseline/cloudtrail.tf:56:  count = var.enable_cloudtrail ? 1 : 0
+modules/security-baseline/cloudtrail.tf:60:  s3_key_prefix                 = "cloudtrail"
+modules/security-baseline/cloudtrail.tf:64:  kms_key_id                    = var.create_cmk ? aws_kms_key.this["audit"].arn : null
+modules/security-baseline/kms.tf:2:# KMS: uma CMK por finalidade (separação de funções e menor raio de impacto)
+modules/security-baseline/kms.tf:6:#   audit   -> S3 de auditoria (CloudTrail/Config)
+modules/security-baseline/kms.tf:15:    audit   = { description = "Bucket de auditoria (CloudTrail/Config)", services = ["cloudtrail.amazonaws.com", "config.amazonaws.com"], mode = "source_account" }
+modules/security-baseline/kms.tf:24:  # é feito por IAM (ex.: role de execução do ECS recebe kms:Decrypt só na chave 'secrets').
+modules/security-baseline/kms.tf:28:    actions   = ["kms:*"]
+modules/security-baseline/kms.tf:44:        "kms:Encrypt*",
+modules/security-baseline/kms.tf:45:        "kms:Decrypt*",
+modules/security-baseline/kms.tf:46:        "kms:ReEncrypt*",
+modules/security-baseline/kms.tf:47:        "kms:GenerateDataKey*",
+modules/security-baseline/kms.tf:48:        "kms:Describe*",
+modules/security-baseline/kms.tf:59:        variable = "kms:EncryptionContext:aws:logs:arn"
+modules/security-baseline/kms.tf:72:        "kms:Decrypt",
+modules/security-baseline/kms.tf:73:        "kms:GenerateDataKey*",
+modules/security-baseline/kms.tf:74:        "kms:DescribeKey",
+modules/security-baseline/kms.tf:98:        "kms:Decrypt",
+modules/security-baseline/kms.tf:99:        "kms:GenerateDataKey*",
+modules/security-baseline/kms.tf:111:resource "aws_kms_key" "this" {
+modules/security-baseline/kms.tf:116:  deletion_window_in_days = var.kms_deletion_window_days
+modules/security-baseline/kms.tf:122:resource "aws_kms_alias" "this" {
+modules/security-baseline/kms.tf:126:  target_key_id = aws_kms_key.this[each.key].key_id
+modules/security-baseline/alerting.tf:7:  trail_alarms     = var.enable_alerting && var.enable_cloudtrail
+modules/security-baseline/alerting.tf:9:  # Padrões de métricas sobre o CloudTrail (equivalentes aos controles CIS 4.x)
+modules/security-baseline/alerting.tf:16:    cloudtrail-config  = "{ ($.eventName = CreateTrail) || ($.eventName = UpdateTrail) || ($.eventName = DeleteTrail) || ($.eventName = StartLogging) || ($.eventName = StopLogging) }"
+modules/security-baseline/alerting.tf:17:    kms-key-disable    = "{ ($.eventSource = kms.amazonaws.com) && (($.eventName = DisableKey) || ($.eventName = ScheduleKeyDeletion)) }"
+modules/security-baseline/alerting.tf:25:  kms_master_key_id = var.create_cmk ? aws_kms_key.this["alerts"].arn : null
+modules/security-baseline/alerting.tf:73:    guardduty-high = jsonencode({
+modules/security-baseline/alerting.tf:74:      source        = ["aws.guardduty"]
+modules/security-baseline/alerting.tf:75:      "detail-type" = ["GuardDuty Finding"]
+modules/security-baseline/alerting.tf:78:    securityhub-failed-high = jsonencode({
+modules/security-baseline/alerting.tf:79:      source        = ["aws.securityhub"]
+modules/security-baseline/alerting.tf:89:    config-noncompliant = jsonencode({
+modules/security-baseline/alerting.tf:90:      source        = ["aws.config"]
+modules/security-baseline/alerting.tf:91:      "detail-type" = ["Config Rules Compliance Change"]
+modules/security-baseline/alerting.tf:114:# ----------------------- CloudTrail -> metric filters -> alarms --------------
+modules/security-baseline/outputs.tf:1:output "kms_key_arns" {
+modules/security-baseline/outputs.tf:3:  value       = { for k, v in aws_kms_key.this : k => v.arn }
+modules/security-baseline/outputs.tf:19:    cloudtrail      = var.enable_cloudtrail
+modules/security-baseline/outputs.tf:20:    config          = var.enable_config
+modules/security-baseline/outputs.tf:21:    guardduty       = var.enable_guardduty
+modules/security-baseline/outputs.tf:22:    securityhub     = var.enable_securityhub
+modules/security-baseline/outputs.tf:23:    inspector       = var.enable_inspector
+modules/security-baseline/outputs.tf:36:  description = "Configuracao declarada do Object Lock do bucket de auditoria."
+modules/security-baseline/outputs.tf:38:    enabled = length(aws_s3_bucket_object_lock_configuration.audit) > 0
+modules/security-baseline/outputs.tf:39:    mode = length(aws_s3_bucket_object_lock_configuration.audit) > 0 ? (
+modules/security-baseline/outputs.tf:40:      aws_s3_bucket_object_lock_configuration.audit[0].rule[0].default_retention[0].mode
+modules/security-baseline/outputs.tf:42:    retention_days = length(aws_s3_bucket_object_lock_configuration.audit) > 0 ? (
+modules/security-baseline/outputs.tf:43:      aws_s3_bucket_object_lock_configuration.audit[0].rule[0].default_retention[0].days
+modules/network/variables.tf:65:variable "kms_logs_key_arn" {
+modules/network/main.tf:249:  kms_key_id        = var.kms_logs_key_arn
+stack/versions.tf:16:  # (-backend-config). Lock nativo em S3 (use_lockfile) exige Terraform >= 1.10.
+stack/versions.tf:18:    encrypt      = true
+stack/variables.tf:123:variable "rds_deletion_protection" {
+stack/variables.tf:131:variable "rds_backup_retention_days" {
+stack/variables.tf:139:variable "rds_enforce_tls" {
+stack/variables.tf:143:variable "rds_audit_logging" {
+stack/variables.tf:162:variable "enable_waf" {
+stack/variables.tf:170:variable "alb_deletion_protection" {
+stack/variables.tf:174:variable "alb_ssl_policy" {
+stack/variables.tf:175:  description = "Política TLS dos listeners HTTPS."
+stack/variables.tf:186:variable "enable_container_insights" {
+stack/variables.tf:210:variable "enable_cloudtrail" {
+stack/variables.tf:214:variable "enable_config" {
+stack/variables.tf:218:variable "enable_guardduty" {
+stack/variables.tf:222:variable "enable_securityhub" {
+stack/variables.tf:226:variable "enable_inspector" {
+stack/main.tf:23:  kms         = module.security_baseline.kms_key_arns
+stack/main.tf:24:  kms_data    = lookup(local.kms, "data", null)
+stack/main.tf:25:  kms_secrets = lookup(local.kms, "secrets", null)
+stack/main.tf:26:  kms_logs    = lookup(local.kms, "logs", null)
+stack/main.tf:73:# 1) Baseline de segurança (KMS, CloudTrail, Config, GuardDuty, Security Hub...)
+stack/main.tf:84:  enable_cloudtrail        = var.enable_cloudtrail
+stack/main.tf:85:  enable_config            = var.enable_config
+stack/main.tf:86:  enable_guardduty         = var.enable_guardduty
+stack/main.tf:87:  enable_securityhub       = var.enable_securityhub
+stack/main.tf:88:  enable_inspector         = var.enable_inspector
+stack/main.tf:113:  kms_logs_key_arn      = local.kms_logs
+stack/main.tf:127:  kms_data_key_arn    = local.kms_data
+stack/main.tf:128:  kms_secrets_key_arn = local.kms_secrets
+stack/main.tf:129:  kms_logs_key_arn    = local.kms_logs
+stack/main.tf:135:  rds_deletion_protection    = var.rds_deletion_protection
+stack/main.tf:137:  rds_backup_retention_days  = var.rds_backup_retention_days
+stack/main.tf:139:  rds_enforce_tls            = var.rds_enforce_tls
+stack/main.tf:140:  rds_audit_logging          = var.rds_audit_logging
+stack/main.tf:147:# 4) Borda: DNS, TLS, ALBs, WAF
+stack/main.tf:162:  ssl_policy                 = var.alb_ssl_policy
+stack/main.tf:163:  enable_waf                 = var.enable_waf
+stack/main.tf:165:  enable_deletion_protection = var.alb_deletion_protection
+stack/main.tf:166:  kms_logs_key_arn           = local.kms_logs
+stack/main.tf:198:  kms_logs_key_arn    = local.kms_logs
+stack/main.tf:199:  kms_data_key_arn    = local.kms_data
+stack/main.tf:200:  kms_secrets_key_arn = local.kms_secrets
+stack/main.tf:209:  enable_container_insights = var.enable_container_insights

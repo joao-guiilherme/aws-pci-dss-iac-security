@@ -1,0 +1,601 @@
+﻿Item,Requisito PCI DSS,Arquivo,Linha,Trecho,Natureza
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,24,"resource ""aws_vpc"" ""this"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,33,"resource ""aws_default_security_group"" ""this"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,39,"resource ""aws_internet_gateway"" ""this"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,46,"resource ""aws_subnet"" ""public"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,57,"resource ""aws_subnet"" ""app"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,68,"resource ""aws_subnet"" ""data"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,80,"resource ""aws_eip"" ""nat"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,87,"resource ""aws_nat_gateway"" ""this"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,98,"resource ""aws_route_table"" ""public"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,104,"resource ""aws_route"" ""public_internet"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,110,"resource ""aws_route_table_association"" ""public"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,118,"resource ""aws_route_table"" ""app"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,125,"resource ""aws_route"" ""app_nat"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,133,"resource ""aws_route_table_association"" ""app"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,141,"resource ""aws_route_table"" ""data"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,147,"resource ""aws_route_table_association"" ""data"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,155,"resource ""aws_network_acl"" ""data"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,164,"resource ""aws_network_acl_rule"" ""data_in_from_app"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,177,"resource ""aws_network_acl_rule"" ""data_out_to_app"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,217,"resource ""aws_network_acl_rule"" ""data_in_intra_tier"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,230,"resource ""aws_network_acl_rule"" ""data_out_intra_tier"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,244,"resource ""aws_cloudwatch_log_group"" ""flow_logs"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,249,kms_key_id        = var.kms_logs_key_arn,CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,254,"data ""aws_iam_policy_document"" ""flow_logs_assume"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,266,"data ""aws_iam_policy_document"" ""flow_logs"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,280,"resource ""aws_iam_role"" ""flow_logs"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,289,"resource ""aws_iam_role_policy"" ""flow_logs"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,297,"resource ""aws_flow_log"" ""this"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,311,"resource ""aws_security_group"" ""endpoints"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,325,"resource ""aws_vpc_security_group_ingress_rule"" ""endpoints_https"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,336,"resource ""aws_vpc_endpoint"" ""s3"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/network/main.tf,347,"resource ""aws_vpc_endpoint"" ""interface"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,9,"resource ""aws_security_group"" ""public_alb"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,21,"resource ""aws_vpc_security_group_ingress_rule"" ""public_alb_https_v4"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,30,"resource ""aws_vpc_security_group_ingress_rule"" ""public_alb_https_v6"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,39,"resource ""aws_security_group"" ""internal_alb"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,51,"resource ""aws_vpc_security_group_ingress_rule"" ""internal_alb_https"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,66,"data ""aws_elb_service_account"" ""this"" {}",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,68,"resource ""aws_s3_bucket"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,70,#checkov:skip=CKV_AWS_18:Bucket de logs; logging de acesso recursivo nao se aplica.,CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,80,"resource ""aws_s3_bucket_ownership_controls"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,90,"resource ""aws_s3_bucket_public_access_block"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,100,"resource ""aws_s3_bucket_versioning"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,110,"resource ""aws_s3_bucket_server_side_encryption_configuration"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,122,"resource ""aws_s3_bucket_lifecycle_configuration"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,154,"data ""aws_iam_policy_document"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,200,"resource ""aws_s3_bucket_policy"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,210,"resource ""aws_lb"" ""public"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,236,"resource ""aws_lb"" ""internal"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,263,"resource ""aws_lb_listener"" ""public_https"" {",CANDIDATO_NAO_VALIDADO
+01,1.2.5 / 1.3.1 / 1.4.2,modules/edge/alb.tf,281,"resource ""aws_lb_listener"" ""internal_https"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,24,"resource ""aws_vpc"" ""this"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,33,"resource ""aws_default_security_group"" ""this"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,39,"resource ""aws_internet_gateway"" ""this"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,46,"resource ""aws_subnet"" ""public"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,57,"resource ""aws_subnet"" ""app"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,68,"resource ""aws_subnet"" ""data"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,80,"resource ""aws_eip"" ""nat"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,87,"resource ""aws_nat_gateway"" ""this"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,98,"resource ""aws_route_table"" ""public"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,104,"resource ""aws_route"" ""public_internet"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,110,"resource ""aws_route_table_association"" ""public"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,118,"resource ""aws_route_table"" ""app"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,125,"resource ""aws_route"" ""app_nat"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,133,"resource ""aws_route_table_association"" ""app"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,141,"resource ""aws_route_table"" ""data"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,147,"resource ""aws_route_table_association"" ""data"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,155,"resource ""aws_network_acl"" ""data"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,164,"resource ""aws_network_acl_rule"" ""data_in_from_app"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,177,"resource ""aws_network_acl_rule"" ""data_out_to_app"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,217,"resource ""aws_network_acl_rule"" ""data_in_intra_tier"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,230,"resource ""aws_network_acl_rule"" ""data_out_intra_tier"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,244,"resource ""aws_cloudwatch_log_group"" ""flow_logs"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,249,kms_key_id        = var.kms_logs_key_arn,CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,254,"data ""aws_iam_policy_document"" ""flow_logs_assume"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,266,"data ""aws_iam_policy_document"" ""flow_logs"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,280,"resource ""aws_iam_role"" ""flow_logs"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,289,"resource ""aws_iam_role_policy"" ""flow_logs"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,297,"resource ""aws_flow_log"" ""this"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,311,"resource ""aws_security_group"" ""endpoints"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,325,"resource ""aws_vpc_security_group_ingress_rule"" ""endpoints_https"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,336,"resource ""aws_vpc_endpoint"" ""s3"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/network/main.tf,347,"resource ""aws_vpc_endpoint"" ""interface"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/workload/services.tf,5,"resource ""aws_cloudwatch_log_group"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/workload/services.tf,10,kms_key_id        = var.kms_logs_key_arn,CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/workload/services.tf,16,"resource ""aws_security_group"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/workload/services.tf,30,"resource ""aws_vpc_security_group_ingress_rule"" ""svc_from_alb"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/workload/services.tf,42,"resource ""aws_vpc_security_group_egress_rule"" ""alb_to_svc"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/workload/services.tf,54,"resource ""aws_vpc_security_group_egress_rule"" ""svc_to_rds"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/workload/services.tf,65,"resource ""aws_vpc_security_group_ingress_rule"" ""rds_from_svc"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/workload/services.tf,76,"resource ""aws_vpc_security_group_egress_rule"" ""svc_to_redis"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/workload/services.tf,87,"resource ""aws_vpc_security_group_ingress_rule"" ""redis_from_svc"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/workload/services.tf,100,"resource ""aws_vpc_security_group_egress_rule"" ""svc_https_vpc"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/workload/services.tf,112,"resource ""aws_vpc_security_group_egress_rule"" ""svc_https_s3"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/workload/services.tf,123,"resource ""aws_vpc_security_group_egress_rule"" ""svc_https_allowed"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/workload/services.tf,138,"resource ""aws_ecs_task_definition"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/workload/services.tf,201,"resource ""aws_lb_target_group"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/workload/services.tf,202,#checkov:skip=CKV_AWS_378:ALB->tarefa em HTTP dentro da VPC (subnets privadas). TLS fim-a-fim exige certificado na aplicacao; residual documentado em docs/LIMITATIONS.md.,CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/workload/services.tf,228,"resource ""aws_lb_listener_rule"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/workload/services.tf,246,"resource ""aws_route53_record"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/workload/services.tf,261,"resource ""aws_ecs_service"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/workload/services.tf,305,"resource ""aws_appautoscaling_target"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+02,1.3.2,modules/workload/services.tf,315,"resource ""aws_appautoscaling_policy"" ""cpu"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,24,"resource ""aws_vpc"" ""this"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,33,"resource ""aws_default_security_group"" ""this"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,39,"resource ""aws_internet_gateway"" ""this"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,46,"resource ""aws_subnet"" ""public"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,57,"resource ""aws_subnet"" ""app"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,68,"resource ""aws_subnet"" ""data"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,80,"resource ""aws_eip"" ""nat"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,87,"resource ""aws_nat_gateway"" ""this"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,98,"resource ""aws_route_table"" ""public"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,104,"resource ""aws_route"" ""public_internet"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,110,"resource ""aws_route_table_association"" ""public"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,118,"resource ""aws_route_table"" ""app"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,125,"resource ""aws_route"" ""app_nat"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,133,"resource ""aws_route_table_association"" ""app"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,141,"resource ""aws_route_table"" ""data"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,147,"resource ""aws_route_table_association"" ""data"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,155,"resource ""aws_network_acl"" ""data"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,164,"resource ""aws_network_acl_rule"" ""data_in_from_app"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,177,"resource ""aws_network_acl_rule"" ""data_out_to_app"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,217,"resource ""aws_network_acl_rule"" ""data_in_intra_tier"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,230,"resource ""aws_network_acl_rule"" ""data_out_intra_tier"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,244,"resource ""aws_cloudwatch_log_group"" ""flow_logs"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,249,kms_key_id        = var.kms_logs_key_arn,CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,254,"data ""aws_iam_policy_document"" ""flow_logs_assume"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,266,"data ""aws_iam_policy_document"" ""flow_logs"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,280,"resource ""aws_iam_role"" ""flow_logs"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,289,"resource ""aws_iam_role_policy"" ""flow_logs"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,297,"resource ""aws_flow_log"" ""this"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,311,"resource ""aws_security_group"" ""endpoints"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,325,"resource ""aws_vpc_security_group_ingress_rule"" ""endpoints_https"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,336,"resource ""aws_vpc_endpoint"" ""s3"" {",CANDIDATO_NAO_VALIDADO
+03,1.4.1,modules/network/main.tf,347,"resource ""aws_vpc_endpoint"" ""interface"" {",CANDIDATO_NAO_VALIDADO
+04,1.2.7,docs/EXPERIMENT-PROTOCOL.md,17,"| Evidências técnicas | Config rules, achados Security Hub PCI v4.0.1, GuardDuty, saídas `terraform test`/Conftest | `evidence/*/aws-*/`, `test.txt`, `conftest.json` |",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/workload/services.tf,5,"resource ""aws_cloudwatch_log_group"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/workload/services.tf,10,kms_key_id        = var.kms_logs_key_arn,CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/workload/services.tf,16,"resource ""aws_security_group"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/workload/services.tf,30,"resource ""aws_vpc_security_group_ingress_rule"" ""svc_from_alb"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/workload/services.tf,42,"resource ""aws_vpc_security_group_egress_rule"" ""alb_to_svc"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/workload/services.tf,54,"resource ""aws_vpc_security_group_egress_rule"" ""svc_to_rds"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/workload/services.tf,65,"resource ""aws_vpc_security_group_ingress_rule"" ""rds_from_svc"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/workload/services.tf,76,"resource ""aws_vpc_security_group_egress_rule"" ""svc_to_redis"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/workload/services.tf,87,"resource ""aws_vpc_security_group_ingress_rule"" ""redis_from_svc"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/workload/services.tf,100,"resource ""aws_vpc_security_group_egress_rule"" ""svc_https_vpc"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/workload/services.tf,112,"resource ""aws_vpc_security_group_egress_rule"" ""svc_https_s3"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/workload/services.tf,123,"resource ""aws_vpc_security_group_egress_rule"" ""svc_https_allowed"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/workload/services.tf,138,"resource ""aws_ecs_task_definition"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/workload/services.tf,201,"resource ""aws_lb_target_group"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/workload/services.tf,202,#checkov:skip=CKV_AWS_378:ALB->tarefa em HTTP dentro da VPC (subnets privadas). TLS fim-a-fim exige certificado na aplicacao; residual documentado em docs/LIMITATIONS.md.,CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/workload/services.tf,228,"resource ""aws_lb_listener_rule"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/workload/services.tf,246,"resource ""aws_route53_record"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/workload/services.tf,261,"resource ""aws_ecs_service"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/workload/services.tf,305,"resource ""aws_appautoscaling_target"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/workload/services.tf,315,"resource ""aws_appautoscaling_policy"" ""cpu"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/security-baseline/account.tf,6,"resource ""aws_iam_account_password_policy"" ""this"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/security-baseline/account.tf,19,"resource ""aws_s3_account_public_access_block"" ""this"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/security-baseline/account.tf,28,"resource ""aws_ebs_encryption_by_default"" ""this"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/security-baseline/account.tf,34,"resource ""aws_ebs_default_kms_key"" ""this"" {",CANDIDATO_NAO_VALIDADO
+05,2.2.1 / 2.2.5,modules/security-baseline/account.tf,41,"resource ""aws_accessanalyzer_analyzer"" ""this"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/edge/alb.tf,9,"resource ""aws_security_group"" ""public_alb"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/edge/alb.tf,21,"resource ""aws_vpc_security_group_ingress_rule"" ""public_alb_https_v4"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/edge/alb.tf,30,"resource ""aws_vpc_security_group_ingress_rule"" ""public_alb_https_v6"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/edge/alb.tf,39,"resource ""aws_security_group"" ""internal_alb"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/edge/alb.tf,51,"resource ""aws_vpc_security_group_ingress_rule"" ""internal_alb_https"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/edge/alb.tf,66,"data ""aws_elb_service_account"" ""this"" {}",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/edge/alb.tf,68,"resource ""aws_s3_bucket"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/edge/alb.tf,70,#checkov:skip=CKV_AWS_18:Bucket de logs; logging de acesso recursivo nao se aplica.,CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/edge/alb.tf,80,"resource ""aws_s3_bucket_ownership_controls"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/edge/alb.tf,90,"resource ""aws_s3_bucket_public_access_block"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/edge/alb.tf,100,"resource ""aws_s3_bucket_versioning"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/edge/alb.tf,110,"resource ""aws_s3_bucket_server_side_encryption_configuration"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/edge/alb.tf,122,"resource ""aws_s3_bucket_lifecycle_configuration"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/edge/alb.tf,154,"data ""aws_iam_policy_document"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/edge/alb.tf,200,"resource ""aws_s3_bucket_policy"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/edge/alb.tf,210,"resource ""aws_lb"" ""public"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/edge/alb.tf,236,"resource ""aws_lb"" ""internal"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/edge/alb.tf,263,"resource ""aws_lb_listener"" ""public_https"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/edge/alb.tf,281,"resource ""aws_lb_listener"" ""internal_https"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/workload/services.tf,5,"resource ""aws_cloudwatch_log_group"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/workload/services.tf,10,kms_key_id        = var.kms_logs_key_arn,CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/workload/services.tf,16,"resource ""aws_security_group"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/workload/services.tf,30,"resource ""aws_vpc_security_group_ingress_rule"" ""svc_from_alb"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/workload/services.tf,42,"resource ""aws_vpc_security_group_egress_rule"" ""alb_to_svc"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/workload/services.tf,54,"resource ""aws_vpc_security_group_egress_rule"" ""svc_to_rds"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/workload/services.tf,65,"resource ""aws_vpc_security_group_ingress_rule"" ""rds_from_svc"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/workload/services.tf,76,"resource ""aws_vpc_security_group_egress_rule"" ""svc_to_redis"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/workload/services.tf,87,"resource ""aws_vpc_security_group_ingress_rule"" ""redis_from_svc"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/workload/services.tf,100,"resource ""aws_vpc_security_group_egress_rule"" ""svc_https_vpc"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/workload/services.tf,112,"resource ""aws_vpc_security_group_egress_rule"" ""svc_https_s3"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/workload/services.tf,123,"resource ""aws_vpc_security_group_egress_rule"" ""svc_https_allowed"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/workload/services.tf,138,"resource ""aws_ecs_task_definition"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/workload/services.tf,201,"resource ""aws_lb_target_group"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/workload/services.tf,202,#checkov:skip=CKV_AWS_378:ALB->tarefa em HTTP dentro da VPC (subnets privadas). TLS fim-a-fim exige certificado na aplicacao; residual documentado em docs/LIMITATIONS.md.,CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/workload/services.tf,228,"resource ""aws_lb_listener_rule"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/workload/services.tf,246,"resource ""aws_route53_record"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/workload/services.tf,261,"resource ""aws_ecs_service"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/workload/services.tf,305,"resource ""aws_appautoscaling_target"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+06,2.2.7,modules/workload/services.tf,315,"resource ""aws_appautoscaling_policy"" ""cpu"" {",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/edge/waf.tf,5,"resource ""aws_wafv2_web_acl"" ""public"" {",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/edge/waf.tf,9,"description = ""WAF do ALB publico (${var.name})""",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/edge/waf.tf,161,"resource ""aws_wafv2_web_acl_association"" ""public"" {",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/edge/waf.tf,168,"# O nome do log group PRECISA começar com ""aws-waf-logs-""",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/edge/waf.tf,169,"resource ""aws_cloudwatch_log_group"" ""waf"" {",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/edge/waf.tf,172,"name              = ""aws-waf-logs-${var.name}""",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/edge/waf.tf,174,kms_key_id        = var.kms_logs_key_arn,CANDIDATO_NAO_VALIDADO
+07,3.3,modules/edge/waf.tf,179,"data ""aws_iam_policy_document"" ""waf_logs"" {",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/edge/waf.tf,185,"resources = [""${aws_cloudwatch_log_group.waf[0].arn}:*""]",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/edge/waf.tf,206,"resource ""aws_cloudwatch_log_resource_policy"" ""waf"" {",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/edge/waf.tf,209,"policy_name     = ""${var.name}-waf-log-delivery""",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/edge/waf.tf,213,"resource ""aws_wafv2_web_acl_logging_configuration"" ""public"" {",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/edge/waf.tf,217,log_destination_configs = [aws_cloudwatch_log_group.waf[0].arn],CANDIDATO_NAO_VALIDADO
+07,3.3,modules/edge/waf.tf,232,depends_on = [aws_cloudwatch_log_resource_policy.waf],CANDIDATO_NAO_VALIDADO
+07,3.3,modules/data/rds.tf,17,"resource ""aws_security_group"" ""rds"" {",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/data/rds.tf,29,"resource ""aws_db_subnet_group"" ""this"" {",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/data/rds.tf,36,"resource ""aws_db_parameter_group"" ""this"" {",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/data/rds.tf,45,"name         = ""rds.force_ssl""",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/data/rds.tf,78,"data ""aws_iam_policy_document"" ""rds_monitoring_assume"" {",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/data/rds.tf,90,"resource ""aws_iam_role"" ""rds_monitoring"" {",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/data/rds.tf,99,"resource ""aws_iam_role_policy_attachment"" ""rds_monitoring"" {",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/data/rds.tf,106,"resource ""aws_db_instance"" ""primary"" {",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/data/rds.tf,123,kms_key_id            = var.kms_data_key_arn,CANDIDATO_NAO_VALIDADO
+07,3.3,modules/data/rds.tf,127,publicly_accessible    = false,CANDIDATO_NAO_VALIDADO
+07,3.3,modules/data/rds.tf,138,deletion_protection       = var.rds_deletion_protection,CANDIDATO_NAO_VALIDADO
+07,3.3,modules/data/rds.tf,154,"resource ""aws_db_instance"" ""replica"" {",CANDIDATO_NAO_VALIDADO
+07,3.3,modules/data/rds.tf,164,kms_key_id             = var.kms_data_key_arn,CANDIDATO_NAO_VALIDADO
+07,3.3,modules/data/rds.tf,167,publicly_accessible    = false,CANDIDATO_NAO_VALIDADO
+07,3.3,modules/data/rds.tf,172,deletion_protection                 = var.rds_deletion_protection,CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/rds.tf,17,"resource ""aws_security_group"" ""rds"" {",CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/rds.tf,29,"resource ""aws_db_subnet_group"" ""this"" {",CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/rds.tf,36,"resource ""aws_db_parameter_group"" ""this"" {",CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/rds.tf,45,"name         = ""rds.force_ssl""",CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/rds.tf,78,"data ""aws_iam_policy_document"" ""rds_monitoring_assume"" {",CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/rds.tf,90,"resource ""aws_iam_role"" ""rds_monitoring"" {",CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/rds.tf,99,"resource ""aws_iam_role_policy_attachment"" ""rds_monitoring"" {",CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/rds.tf,106,"resource ""aws_db_instance"" ""primary"" {",CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/rds.tf,123,kms_key_id            = var.kms_data_key_arn,CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/rds.tf,127,publicly_accessible    = false,CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/rds.tf,138,deletion_protection       = var.rds_deletion_protection,CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/rds.tf,154,"resource ""aws_db_instance"" ""replica"" {",CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/rds.tf,164,kms_key_id             = var.kms_data_key_arn,CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/rds.tf,167,publicly_accessible    = false,CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/rds.tf,172,deletion_protection                 = var.rds_deletion_protection,CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/redis.tf,5,"resource ""aws_security_group"" ""redis"" {",CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/redis.tf,17,"resource ""aws_elasticache_subnet_group"" ""this"" {",CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/redis.tf,24,"resource ""random_password"" ""redis"" {",CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/redis.tf,29,"resource ""aws_cloudwatch_log_group"" ""redis"" {",CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/redis.tf,34,kms_key_id        = var.kms_logs_key_arn,CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/redis.tf,39,"resource ""aws_elasticache_replication_group"" ""this"" {",CANDIDATO_NAO_VALIDADO
+08,3.5.1,modules/data/redis.tf,58,kms_key_id                 = var.kms_data_key_arn,CANDIDATO_NAO_VALIDADO
+09,3.6 / 3.7,modules/security-baseline/kms.tf,6,#   audit   -> S3 de auditoria (CloudTrail/Config),CANDIDATO_NAO_VALIDADO
+09,3.6 / 3.7,modules/security-baseline/kms.tf,15,"audit   = { description = ""Bucket de auditoria (CloudTrail/Config)"", services = [""cloudtrail.amazonaws.com"", ""config.amazonaws.com""], mode = ""source_account"" }",CANDIDATO_NAO_VALIDADO
+09,3.6 / 3.7,modules/security-baseline/kms.tf,20,"data ""aws_iam_policy_document"" ""key"" {",CANDIDATO_NAO_VALIDADO
+09,3.6 / 3.7,modules/security-baseline/kms.tf,111,"resource ""aws_kms_key"" ""this"" {",CANDIDATO_NAO_VALIDADO
+09,3.6 / 3.7,modules/security-baseline/kms.tf,122,"resource ""aws_kms_alias"" ""this"" {",CANDIDATO_NAO_VALIDADO
+09,3.6 / 3.7,modules/data/secrets.tf,8,"resource ""aws_secretsmanager_secret"" ""redis_auth"" {",CANDIDATO_NAO_VALIDADO
+09,3.6 / 3.7,modules/data/secrets.tf,12,kms_key_id              = var.kms_secrets_key_arn,CANDIDATO_NAO_VALIDADO
+09,3.6 / 3.7,modules/data/secrets.tf,18,"resource ""aws_secretsmanager_secret_version"" ""redis_auth"" {",CANDIDATO_NAO_VALIDADO
+09,3.6 / 3.7,modules/data/secrets.tf,23,"resource ""aws_secretsmanager_secret"" ""app"" {",CANDIDATO_NAO_VALIDADO
+09,3.6 / 3.7,modules/data/secrets.tf,29,kms_key_id              = var.kms_secrets_key_arn,CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/edge/alb.tf,9,"resource ""aws_security_group"" ""public_alb"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/edge/alb.tf,21,"resource ""aws_vpc_security_group_ingress_rule"" ""public_alb_https_v4"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/edge/alb.tf,30,"resource ""aws_vpc_security_group_ingress_rule"" ""public_alb_https_v6"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/edge/alb.tf,39,"resource ""aws_security_group"" ""internal_alb"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/edge/alb.tf,51,"resource ""aws_vpc_security_group_ingress_rule"" ""internal_alb_https"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/edge/alb.tf,66,"data ""aws_elb_service_account"" ""this"" {}",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/edge/alb.tf,68,"resource ""aws_s3_bucket"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/edge/alb.tf,70,#checkov:skip=CKV_AWS_18:Bucket de logs; logging de acesso recursivo nao se aplica.,CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/edge/alb.tf,80,"resource ""aws_s3_bucket_ownership_controls"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/edge/alb.tf,90,"resource ""aws_s3_bucket_public_access_block"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/edge/alb.tf,100,"resource ""aws_s3_bucket_versioning"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/edge/alb.tf,110,"resource ""aws_s3_bucket_server_side_encryption_configuration"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/edge/alb.tf,122,"resource ""aws_s3_bucket_lifecycle_configuration"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/edge/alb.tf,154,"data ""aws_iam_policy_document"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/edge/alb.tf,200,"resource ""aws_s3_bucket_policy"" ""alb_logs"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/edge/alb.tf,210,"resource ""aws_lb"" ""public"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/edge/alb.tf,236,"resource ""aws_lb"" ""internal"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/edge/alb.tf,263,"resource ""aws_lb_listener"" ""public_https"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/edge/alb.tf,281,"resource ""aws_lb_listener"" ""internal_https"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/rds.tf,17,"resource ""aws_security_group"" ""rds"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/rds.tf,29,"resource ""aws_db_subnet_group"" ""this"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/rds.tf,36,"resource ""aws_db_parameter_group"" ""this"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/rds.tf,45,"name         = ""rds.force_ssl""",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/rds.tf,78,"data ""aws_iam_policy_document"" ""rds_monitoring_assume"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/rds.tf,90,"resource ""aws_iam_role"" ""rds_monitoring"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/rds.tf,99,"resource ""aws_iam_role_policy_attachment"" ""rds_monitoring"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/rds.tf,106,"resource ""aws_db_instance"" ""primary"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/rds.tf,123,kms_key_id            = var.kms_data_key_arn,CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/rds.tf,127,publicly_accessible    = false,CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/rds.tf,138,deletion_protection       = var.rds_deletion_protection,CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/rds.tf,154,"resource ""aws_db_instance"" ""replica"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/rds.tf,164,kms_key_id             = var.kms_data_key_arn,CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/rds.tf,167,publicly_accessible    = false,CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/rds.tf,172,deletion_protection                 = var.rds_deletion_protection,CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/redis.tf,5,"resource ""aws_security_group"" ""redis"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/redis.tf,17,"resource ""aws_elasticache_subnet_group"" ""this"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/redis.tf,24,"resource ""random_password"" ""redis"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/redis.tf,29,"resource ""aws_cloudwatch_log_group"" ""redis"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/redis.tf,34,kms_key_id        = var.kms_logs_key_arn,CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/redis.tf,39,"resource ""aws_elasticache_replication_group"" ""this"" {",CANDIDATO_NAO_VALIDADO
+10,4.2.1,modules/data/redis.tf,58,kms_key_id                 = var.kms_data_key_arn,CANDIDATO_NAO_VALIDADO
+11,5.x,modules/security-baseline/detection.tf,2,"# Detecção: GuardDuty, Security Hub, Inspector (PCI DSS 5.x, 6.3.1, 11.3, 11.5)",CANDIDATO_NAO_VALIDADO
+11,5.x,modules/security-baseline/detection.tf,5,"resource ""aws_guardduty_detector"" ""this"" {",CANDIDATO_NAO_VALIDADO
+11,5.x,modules/security-baseline/detection.tf,14,"resource ""aws_guardduty_detector_feature"" ""this"" {",CANDIDATO_NAO_VALIDADO
+11,5.x,modules/security-baseline/detection.tf,22,"resource ""aws_guardduty_detector_feature"" ""runtime"" {",CANDIDATO_NAO_VALIDADO
+11,5.x,modules/security-baseline/detection.tf,35,"resource ""aws_securityhub_account"" ""this"" {",CANDIDATO_NAO_VALIDADO
+11,5.x,modules/security-baseline/detection.tf,44,"resource ""aws_securityhub_standards_subscription"" ""pci"" {",CANDIDATO_NAO_VALIDADO
+11,5.x,modules/security-baseline/detection.tf,51,"resource ""aws_securityhub_standards_subscription"" ""fsbp"" {",CANDIDATO_NAO_VALIDADO
+11,5.x,modules/security-baseline/detection.tf,58,"resource ""aws_inspector2_enabler"" ""this"" {",CANDIDATO_NAO_VALIDADO
+11,5.x,modules/security-baseline/detection.tf,66,"resource ""aws_ecr_registry_scanning_configuration"" ""this"" {",CANDIDATO_NAO_VALIDADO
+12,6.3.1 / 6.3.2,modules/workload/ecr.tf,5,"resource ""aws_ecr_repository"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+12,6.3.1 / 6.3.2,modules/workload/ecr.tf,23,"resource ""aws_ecr_lifecycle_policy"" ""svc"" {",CANDIDATO_NAO_VALIDADO
+12,6.3.1 / 6.3.2,modules/security-baseline/detection.tf,2,"# Detecção: GuardDuty, Security Hub, Inspector (PCI DSS 5.x, 6.3.1, 11.3, 11.5)",CANDIDATO_NAO_VALIDADO
+12,6.3.1 / 6.3.2,modules/security-baseline/detection.tf,5,"resource ""aws_guardduty_detector"" ""this"" {",CANDIDATO_NAO_VALIDADO
+12,6.3.1 / 6.3.2,modules/security-baseline/detection.tf,14,"resource ""aws_guardduty_detector_feature"" ""this"" {",CANDIDATO_NAO_VALIDADO
+12,6.3.1 / 6.3.2,modules/security-baseline/detection.tf,22,"resource ""aws_guardduty_detector_feature"" ""runtime"" {",CANDIDATO_NAO_VALIDADO
+12,6.3.1 / 6.3.2,modules/security-baseline/detection.tf,35,"resource ""aws_securityhub_account"" ""this"" {",CANDIDATO_NAO_VALIDADO
+12,6.3.1 / 6.3.2,modules/security-baseline/detection.tf,44,"resource ""aws_securityhub_standards_subscription"" ""pci"" {",CANDIDATO_NAO_VALIDADO
+12,6.3.1 / 6.3.2,modules/security-baseline/detection.tf,51,"resource ""aws_securityhub_standards_subscription"" ""fsbp"" {",CANDIDATO_NAO_VALIDADO
+12,6.3.1 / 6.3.2,modules/security-baseline/detection.tf,58,"resource ""aws_inspector2_enabler"" ""this"" {",CANDIDATO_NAO_VALIDADO
+12,6.3.1 / 6.3.2,modules/security-baseline/detection.tf,66,"resource ""aws_ecr_registry_scanning_configuration"" ""this"" {",CANDIDATO_NAO_VALIDADO
+13,6.4.2,modules/edge/waf.tf,5,"resource ""aws_wafv2_web_acl"" ""public"" {",CANDIDATO_NAO_VALIDADO
+13,6.4.2,modules/edge/waf.tf,9,"description = ""WAF do ALB publico (${var.name})""",CANDIDATO_NAO_VALIDADO
+13,6.4.2,modules/edge/waf.tf,161,"resource ""aws_wafv2_web_acl_association"" ""public"" {",CANDIDATO_NAO_VALIDADO
+13,6.4.2,modules/edge/waf.tf,168,"# O nome do log group PRECISA começar com ""aws-waf-logs-""",CANDIDATO_NAO_VALIDADO
+13,6.4.2,modules/edge/waf.tf,169,"resource ""aws_cloudwatch_log_group"" ""waf"" {",CANDIDATO_NAO_VALIDADO
+13,6.4.2,modules/edge/waf.tf,172,"name              = ""aws-waf-logs-${var.name}""",CANDIDATO_NAO_VALIDADO
+13,6.4.2,modules/edge/waf.tf,174,kms_key_id        = var.kms_logs_key_arn,CANDIDATO_NAO_VALIDADO
+13,6.4.2,modules/edge/waf.tf,179,"data ""aws_iam_policy_document"" ""waf_logs"" {",CANDIDATO_NAO_VALIDADO
+13,6.4.2,modules/edge/waf.tf,185,"resources = [""${aws_cloudwatch_log_group.waf[0].arn}:*""]",CANDIDATO_NAO_VALIDADO
+13,6.4.2,modules/edge/waf.tf,206,"resource ""aws_cloudwatch_log_resource_policy"" ""waf"" {",CANDIDATO_NAO_VALIDADO
+13,6.4.2,modules/edge/waf.tf,209,"policy_name     = ""${var.name}-waf-log-delivery""",CANDIDATO_NAO_VALIDADO
+13,6.4.2,modules/edge/waf.tf,213,"resource ""aws_wafv2_web_acl_logging_configuration"" ""public"" {",CANDIDATO_NAO_VALIDADO
+13,6.4.2,modules/edge/waf.tf,217,log_destination_configs = [aws_cloudwatch_log_group.waf[0].arn],CANDIDATO_NAO_VALIDADO
+13,6.4.2,modules/edge/waf.tf,232,depends_on = [aws_cloudwatch_log_resource_policy.waf],CANDIDATO_NAO_VALIDADO
+14,6.5.1,docs/EXPERIMENT-PROTOCOL.md,17,"| Evidências técnicas | Config rules, achados Security Hub PCI v4.0.1, GuardDuty, saídas `terraform test`/Conftest | `evidence/*/aws-*/`, `test.txt`, `conftest.json` |",CANDIDATO_NAO_VALIDADO
+15,7.2.x,modules/workload/iam.tf,8,"data ""aws_iam_policy_document"" ""ecs_assume"" {",CANDIDATO_NAO_VALIDADO
+15,7.2.x,modules/workload/iam.tf,26,"data ""aws_iam_policy_document"" ""execution"" {",CANDIDATO_NAO_VALIDADO
+15,7.2.x,modules/workload/iam.tf,79,"resource ""aws_iam_role"" ""execution"" {",CANDIDATO_NAO_VALIDADO
+15,7.2.x,modules/workload/iam.tf,88,"resource ""aws_iam_role_policy"" ""execution"" {",CANDIDATO_NAO_VALIDADO
+15,7.2.x,modules/workload/iam.tf,96,"resource ""aws_iam_role"" ""task"" {",CANDIDATO_NAO_VALIDADO
+16,8.3.6 / 8.3.9,modules/security-baseline/account.tf,6,"resource ""aws_iam_account_password_policy"" ""this"" {",CANDIDATO_NAO_VALIDADO
+16,8.3.6 / 8.3.9,modules/security-baseline/account.tf,19,"resource ""aws_s3_account_public_access_block"" ""this"" {",CANDIDATO_NAO_VALIDADO
+16,8.3.6 / 8.3.9,modules/security-baseline/account.tf,28,"resource ""aws_ebs_encryption_by_default"" ""this"" {",CANDIDATO_NAO_VALIDADO
+16,8.3.6 / 8.3.9,modules/security-baseline/account.tf,34,"resource ""aws_ebs_default_kms_key"" ""this"" {",CANDIDATO_NAO_VALIDADO
+16,8.3.6 / 8.3.9,modules/security-baseline/account.tf,41,"resource ""aws_accessanalyzer_analyzer"" ""this"" {",CANDIDATO_NAO_VALIDADO
+17,8.4.x,modules/security-baseline/account.tf,6,"resource ""aws_iam_account_password_policy"" ""this"" {",CANDIDATO_NAO_VALIDADO
+17,8.4.x,modules/security-baseline/account.tf,19,"resource ""aws_s3_account_public_access_block"" ""this"" {",CANDIDATO_NAO_VALIDADO
+17,8.4.x,modules/security-baseline/account.tf,28,"resource ""aws_ebs_encryption_by_default"" ""this"" {",CANDIDATO_NAO_VALIDADO
+17,8.4.x,modules/security-baseline/account.tf,34,"resource ""aws_ebs_default_kms_key"" ""this"" {",CANDIDATO_NAO_VALIDADO
+17,8.4.x,modules/security-baseline/account.tf,41,"resource ""aws_accessanalyzer_analyzer"" ""this"" {",CANDIDATO_NAO_VALIDADO
+17,8.4.x,modules/security-baseline/alerting.tf,9,# Padrões de métricas sobre o CloudTrail (equivalentes aos controles CIS 4.x),CANDIDATO_NAO_VALIDADO
+17,8.4.x,modules/security-baseline/alerting.tf,13,"console-no-mfa     = ""{ ($.eventName = \""ConsoleLogin\"") && ($.additionalEventData.MFAUsed != \""Yes\"") && ($.userIdentity.type = \""IAMUser\"") && ($.responseElements.ConsoleLogin = \""Success\"") }""",CANDIDATO_NAO_VALIDADO
+17,8.4.x,modules/security-baseline/alerting.tf,16,"cloudtrail-config  = ""{ ($.eventName = CreateTrail) || ($.eventName = UpdateTrail) || ($.eventName = DeleteTrail) || ($.eventName = StartLogging) || ($.eventName = StopLogging) }""",CANDIDATO_NAO_VALIDADO
+17,8.4.x,modules/security-baseline/alerting.tf,21,"resource ""aws_sns_topic"" ""alerts"" {",CANDIDATO_NAO_VALIDADO
+17,8.4.x,modules/security-baseline/alerting.tf,30,"data ""aws_iam_policy_document"" ""alerts_topic"" {",CANDIDATO_NAO_VALIDADO
+17,8.4.x,modules/security-baseline/alerting.tf,55,"resource ""aws_sns_topic_policy"" ""alerts"" {",CANDIDATO_NAO_VALIDADO
+17,8.4.x,modules/security-baseline/alerting.tf,62,"resource ""aws_sns_topic_subscription"" ""email"" {",CANDIDATO_NAO_VALIDADO
+17,8.4.x,modules/security-baseline/alerting.tf,73,guardduty-high = jsonencode({,CANDIDATO_NAO_VALIDADO
+17,8.4.x,modules/security-baseline/alerting.tf,74,"source        = [""aws.guardduty""]",CANDIDATO_NAO_VALIDADO
+17,8.4.x,modules/security-baseline/alerting.tf,75,"""detail-type"" = [""GuardDuty Finding""]",CANDIDATO_NAO_VALIDADO
+17,8.4.x,modules/security-baseline/alerting.tf,97,"resource ""aws_cloudwatch_event_rule"" ""security"" {",CANDIDATO_NAO_VALIDADO
+17,8.4.x,modules/security-baseline/alerting.tf,107,"resource ""aws_cloudwatch_event_target"" ""security"" {",CANDIDATO_NAO_VALIDADO
+17,8.4.x,modules/security-baseline/alerting.tf,114,# ----------------------- CloudTrail -> metric filters -> alarms --------------,CANDIDATO_NAO_VALIDADO
+17,8.4.x,modules/security-baseline/alerting.tf,115,"resource ""aws_cloudwatch_log_metric_filter"" ""trail"" {",CANDIDATO_NAO_VALIDADO
+17,8.4.x,modules/security-baseline/alerting.tf,129,"resource ""aws_cloudwatch_metric_alarm"" ""trail"" {",CANDIDATO_NAO_VALIDADO
+18,8.6.2,modules/data/secrets.tf,8,"resource ""aws_secretsmanager_secret"" ""redis_auth"" {",CANDIDATO_NAO_VALIDADO
+18,8.6.2,modules/data/secrets.tf,12,kms_key_id              = var.kms_secrets_key_arn,CANDIDATO_NAO_VALIDADO
+18,8.6.2,modules/data/secrets.tf,18,"resource ""aws_secretsmanager_secret_version"" ""redis_auth"" {",CANDIDATO_NAO_VALIDADO
+18,8.6.2,modules/data/secrets.tf,23,"resource ""aws_secretsmanager_secret"" ""app"" {",CANDIDATO_NAO_VALIDADO
+18,8.6.2,modules/data/secrets.tf,29,kms_key_id              = var.kms_secrets_key_arn,CANDIDATO_NAO_VALIDADO
+18,8.6.2,modules/data/rds.tf,17,"resource ""aws_security_group"" ""rds"" {",CANDIDATO_NAO_VALIDADO
+18,8.6.2,modules/data/rds.tf,29,"resource ""aws_db_subnet_group"" ""this"" {",CANDIDATO_NAO_VALIDADO
+18,8.6.2,modules/data/rds.tf,36,"resource ""aws_db_parameter_group"" ""this"" {",CANDIDATO_NAO_VALIDADO
+18,8.6.2,modules/data/rds.tf,45,"name         = ""rds.force_ssl""",CANDIDATO_NAO_VALIDADO
+18,8.6.2,modules/data/rds.tf,78,"data ""aws_iam_policy_document"" ""rds_monitoring_assume"" {",CANDIDATO_NAO_VALIDADO
+18,8.6.2,modules/data/rds.tf,90,"resource ""aws_iam_role"" ""rds_monitoring"" {",CANDIDATO_NAO_VALIDADO
+18,8.6.2,modules/data/rds.tf,99,"resource ""aws_iam_role_policy_attachment"" ""rds_monitoring"" {",CANDIDATO_NAO_VALIDADO
+18,8.6.2,modules/data/rds.tf,106,"resource ""aws_db_instance"" ""primary"" {",CANDIDATO_NAO_VALIDADO
+18,8.6.2,modules/data/rds.tf,123,kms_key_id            = var.kms_data_key_arn,CANDIDATO_NAO_VALIDADO
+18,8.6.2,modules/data/rds.tf,127,publicly_accessible    = false,CANDIDATO_NAO_VALIDADO
+18,8.6.2,modules/data/rds.tf,138,deletion_protection       = var.rds_deletion_protection,CANDIDATO_NAO_VALIDADO
+18,8.6.2,modules/data/rds.tf,154,"resource ""aws_db_instance"" ""replica"" {",CANDIDATO_NAO_VALIDADO
+18,8.6.2,modules/data/rds.tf,164,kms_key_id             = var.kms_data_key_arn,CANDIDATO_NAO_VALIDADO
+18,8.6.2,modules/data/rds.tf,167,publicly_accessible    = false,CANDIDATO_NAO_VALIDADO
+18,8.6.2,modules/data/rds.tf,172,deletion_protection                 = var.rds_deletion_protection,CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/security-baseline/cloudtrail.tf,2,"# CloudTrail (PCI DSS 10.2.1, 10.2.2, 10.3.4 - integridade dos logs)",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/security-baseline/cloudtrail.tf,5,"resource ""aws_cloudwatch_log_group"" ""trail"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/security-baseline/cloudtrail.tf,8,"name              = ""/aws/cloudtrail/${var.name}""",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/security-baseline/cloudtrail.tf,10,"kms_key_id        = var.create_cmk ? aws_kms_key.this[""logs""].arn : null",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/security-baseline/cloudtrail.tf,15,"data ""aws_iam_policy_document"" ""trail_assume"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/security-baseline/cloudtrail.tf,22,"identifiers = [""cloudtrail.amazonaws.com""]",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/security-baseline/cloudtrail.tf,27,"data ""aws_iam_policy_document"" ""trail_logs"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/security-baseline/cloudtrail.tf,37,"resource ""aws_iam_role"" ""trail"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/security-baseline/cloudtrail.tf,40,"name               = ""${var.name}-cloudtrail-to-cwl""",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/security-baseline/cloudtrail.tf,46,"resource ""aws_iam_role_policy"" ""trail"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/security-baseline/cloudtrail.tf,49,"name   = ""write-cloudtrail-logs""",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/security-baseline/cloudtrail.tf,54,"resource ""aws_cloudtrail"" ""this"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/security-baseline/cloudtrail.tf,60,"s3_key_prefix                 = ""cloudtrail""",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/security-baseline/cloudtrail.tf,64,"kms_key_id                    = var.create_cmk ? aws_kms_key.this[""audit""].arn : null",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,24,"resource ""aws_vpc"" ""this"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,33,"resource ""aws_default_security_group"" ""this"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,39,"resource ""aws_internet_gateway"" ""this"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,46,"resource ""aws_subnet"" ""public"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,57,"resource ""aws_subnet"" ""app"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,68,"resource ""aws_subnet"" ""data"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,80,"resource ""aws_eip"" ""nat"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,87,"resource ""aws_nat_gateway"" ""this"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,98,"resource ""aws_route_table"" ""public"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,104,"resource ""aws_route"" ""public_internet"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,110,"resource ""aws_route_table_association"" ""public"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,118,"resource ""aws_route_table"" ""app"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,125,"resource ""aws_route"" ""app_nat"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,133,"resource ""aws_route_table_association"" ""app"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,141,"resource ""aws_route_table"" ""data"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,147,"resource ""aws_route_table_association"" ""data"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,155,"resource ""aws_network_acl"" ""data"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,164,"resource ""aws_network_acl_rule"" ""data_in_from_app"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,177,"resource ""aws_network_acl_rule"" ""data_out_to_app"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,217,"resource ""aws_network_acl_rule"" ""data_in_intra_tier"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,230,"resource ""aws_network_acl_rule"" ""data_out_intra_tier"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,244,"resource ""aws_cloudwatch_log_group"" ""flow_logs"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,249,kms_key_id        = var.kms_logs_key_arn,CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,254,"data ""aws_iam_policy_document"" ""flow_logs_assume"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,266,"data ""aws_iam_policy_document"" ""flow_logs"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,280,"resource ""aws_iam_role"" ""flow_logs"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,289,"resource ""aws_iam_role_policy"" ""flow_logs"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,297,"resource ""aws_flow_log"" ""this"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,311,"resource ""aws_security_group"" ""endpoints"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,325,"resource ""aws_vpc_security_group_ingress_rule"" ""endpoints_https"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,336,"resource ""aws_vpc_endpoint"" ""s3"" {",CANDIDATO_NAO_VALIDADO
+19,10.2.1,modules/network/main.tf,347,"resource ""aws_vpc_endpoint"" ""interface"" {",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,2,# Bucket de auditoria (CloudTrail + Config) - PCI DSS 10.3.x / 10.5.1,CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,10,"resource ""aws_s3_bucket"" ""audit"" {",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,11,#checkov:skip=CKV_AWS_18:Bucket de logs de auditoria; logging de acesso recursivo nao se aplica (CloudTrail data events cobrem o acesso).,CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,22,"resource ""aws_s3_bucket_ownership_controls"" ""audit"" {",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,32,"resource ""aws_s3_bucket_public_access_block"" ""audit"" {",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,42,"resource ""aws_s3_bucket_versioning"" ""audit"" {",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,52,"resource ""aws_s3_bucket_server_side_encryption_configuration"" ""audit"" {",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,67,"resource ""aws_s3_bucket_object_lock_configuration"" ""audit"" {",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,82,"resource ""aws_s3_bucket_lifecycle_configuration"" ""audit"" {",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,115,"data ""aws_iam_policy_document"" ""audit_bucket"" {",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,147,"identifiers = [""cloudtrail.amazonaws.com""]",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,153,"values   = [""arn:aws:cloudtrail:${var.region}:${var.account_id}:trail/${var.name}-trail""]",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,165,"resources = [""${aws_s3_bucket.audit[0].arn}/cloudtrail/AWSLogs/${var.account_id}/*""]",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,169,"identifiers = [""cloudtrail.amazonaws.com""]",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,181,"values   = [""arn:aws:cloudtrail:${var.region}:${var.account_id}:trail/${var.name}-trail""]",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/audit_bucket.tf,237,"resource ""aws_s3_bucket_policy"" ""audit"" {",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/cloudtrail.tf,2,"# CloudTrail (PCI DSS 10.2.1, 10.2.2, 10.3.4 - integridade dos logs)",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/cloudtrail.tf,5,"resource ""aws_cloudwatch_log_group"" ""trail"" {",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/cloudtrail.tf,8,"name              = ""/aws/cloudtrail/${var.name}""",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/cloudtrail.tf,10,"kms_key_id        = var.create_cmk ? aws_kms_key.this[""logs""].arn : null",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/cloudtrail.tf,15,"data ""aws_iam_policy_document"" ""trail_assume"" {",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/cloudtrail.tf,22,"identifiers = [""cloudtrail.amazonaws.com""]",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/cloudtrail.tf,27,"data ""aws_iam_policy_document"" ""trail_logs"" {",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/cloudtrail.tf,37,"resource ""aws_iam_role"" ""trail"" {",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/cloudtrail.tf,40,"name               = ""${var.name}-cloudtrail-to-cwl""",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/cloudtrail.tf,46,"resource ""aws_iam_role_policy"" ""trail"" {",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/cloudtrail.tf,49,"name   = ""write-cloudtrail-logs""",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/cloudtrail.tf,54,"resource ""aws_cloudtrail"" ""this"" {",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/cloudtrail.tf,60,"s3_key_prefix                 = ""cloudtrail""",CANDIDATO_NAO_VALIDADO
+20,10.3.2 / 10.3.4,modules/security-baseline/cloudtrail.tf,64,"kms_key_id                    = var.create_cmk ? aws_kms_key.this[""audit""].arn : null",CANDIDATO_NAO_VALIDADO
+21,10.4.1.1,modules/security-baseline/alerting.tf,9,# Padrões de métricas sobre o CloudTrail (equivalentes aos controles CIS 4.x),CANDIDATO_NAO_VALIDADO
+21,10.4.1.1,modules/security-baseline/alerting.tf,13,"console-no-mfa     = ""{ ($.eventName = \""ConsoleLogin\"") && ($.additionalEventData.MFAUsed != \""Yes\"") && ($.userIdentity.type = \""IAMUser\"") && ($.responseElements.ConsoleLogin = \""Success\"") }""",CANDIDATO_NAO_VALIDADO
+21,10.4.1.1,modules/security-baseline/alerting.tf,16,"cloudtrail-config  = ""{ ($.eventName = CreateTrail) || ($.eventName = UpdateTrail) || ($.eventName = DeleteTrail) || ($.eventName = StartLogging) || ($.eventName = StopLogging) }""",CANDIDATO_NAO_VALIDADO
+21,10.4.1.1,modules/security-baseline/alerting.tf,21,"resource ""aws_sns_topic"" ""alerts"" {",CANDIDATO_NAO_VALIDADO
+21,10.4.1.1,modules/security-baseline/alerting.tf,30,"data ""aws_iam_policy_document"" ""alerts_topic"" {",CANDIDATO_NAO_VALIDADO
+21,10.4.1.1,modules/security-baseline/alerting.tf,55,"resource ""aws_sns_topic_policy"" ""alerts"" {",CANDIDATO_NAO_VALIDADO
+21,10.4.1.1,modules/security-baseline/alerting.tf,62,"resource ""aws_sns_topic_subscription"" ""email"" {",CANDIDATO_NAO_VALIDADO
+21,10.4.1.1,modules/security-baseline/alerting.tf,73,guardduty-high = jsonencode({,CANDIDATO_NAO_VALIDADO
+21,10.4.1.1,modules/security-baseline/alerting.tf,74,"source        = [""aws.guardduty""]",CANDIDATO_NAO_VALIDADO
+21,10.4.1.1,modules/security-baseline/alerting.tf,75,"""detail-type"" = [""GuardDuty Finding""]",CANDIDATO_NAO_VALIDADO
+21,10.4.1.1,modules/security-baseline/alerting.tf,97,"resource ""aws_cloudwatch_event_rule"" ""security"" {",CANDIDATO_NAO_VALIDADO
+21,10.4.1.1,modules/security-baseline/alerting.tf,107,"resource ""aws_cloudwatch_event_target"" ""security"" {",CANDIDATO_NAO_VALIDADO
+21,10.4.1.1,modules/security-baseline/alerting.tf,114,# ----------------------- CloudTrail -> metric filters -> alarms --------------,CANDIDATO_NAO_VALIDADO
+21,10.4.1.1,modules/security-baseline/alerting.tf,115,"resource ""aws_cloudwatch_log_metric_filter"" ""trail"" {",CANDIDATO_NAO_VALIDADO
+21,10.4.1.1,modules/security-baseline/alerting.tf,129,"resource ""aws_cloudwatch_metric_alarm"" ""trail"" {",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/audit_bucket.tf,2,# Bucket de auditoria (CloudTrail + Config) - PCI DSS 10.3.x / 10.5.1,CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/audit_bucket.tf,10,"resource ""aws_s3_bucket"" ""audit"" {",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/audit_bucket.tf,11,#checkov:skip=CKV_AWS_18:Bucket de logs de auditoria; logging de acesso recursivo nao se aplica (CloudTrail data events cobrem o acesso).,CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/audit_bucket.tf,22,"resource ""aws_s3_bucket_ownership_controls"" ""audit"" {",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/audit_bucket.tf,32,"resource ""aws_s3_bucket_public_access_block"" ""audit"" {",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/audit_bucket.tf,42,"resource ""aws_s3_bucket_versioning"" ""audit"" {",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/audit_bucket.tf,52,"resource ""aws_s3_bucket_server_side_encryption_configuration"" ""audit"" {",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/audit_bucket.tf,67,"resource ""aws_s3_bucket_object_lock_configuration"" ""audit"" {",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/audit_bucket.tf,82,"resource ""aws_s3_bucket_lifecycle_configuration"" ""audit"" {",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/audit_bucket.tf,115,"data ""aws_iam_policy_document"" ""audit_bucket"" {",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/audit_bucket.tf,147,"identifiers = [""cloudtrail.amazonaws.com""]",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/audit_bucket.tf,153,"values   = [""arn:aws:cloudtrail:${var.region}:${var.account_id}:trail/${var.name}-trail""]",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/audit_bucket.tf,165,"resources = [""${aws_s3_bucket.audit[0].arn}/cloudtrail/AWSLogs/${var.account_id}/*""]",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/audit_bucket.tf,169,"identifiers = [""cloudtrail.amazonaws.com""]",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/audit_bucket.tf,181,"values   = [""arn:aws:cloudtrail:${var.region}:${var.account_id}:trail/${var.name}-trail""]",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/audit_bucket.tf,237,"resource ""aws_s3_bucket_policy"" ""audit"" {",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/alerting.tf,9,# Padrões de métricas sobre o CloudTrail (equivalentes aos controles CIS 4.x),CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/alerting.tf,13,"console-no-mfa     = ""{ ($.eventName = \""ConsoleLogin\"") && ($.additionalEventData.MFAUsed != \""Yes\"") && ($.userIdentity.type = \""IAMUser\"") && ($.responseElements.ConsoleLogin = \""Success\"") }""",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/alerting.tf,16,"cloudtrail-config  = ""{ ($.eventName = CreateTrail) || ($.eventName = UpdateTrail) || ($.eventName = DeleteTrail) || ($.eventName = StartLogging) || ($.eventName = StopLogging) }""",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/alerting.tf,21,"resource ""aws_sns_topic"" ""alerts"" {",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/alerting.tf,30,"data ""aws_iam_policy_document"" ""alerts_topic"" {",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/alerting.tf,55,"resource ""aws_sns_topic_policy"" ""alerts"" {",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/alerting.tf,62,"resource ""aws_sns_topic_subscription"" ""email"" {",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/alerting.tf,73,guardduty-high = jsonencode({,CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/alerting.tf,74,"source        = [""aws.guardduty""]",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/alerting.tf,75,"""detail-type"" = [""GuardDuty Finding""]",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/alerting.tf,97,"resource ""aws_cloudwatch_event_rule"" ""security"" {",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/alerting.tf,107,"resource ""aws_cloudwatch_event_target"" ""security"" {",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/alerting.tf,114,# ----------------------- CloudTrail -> metric filters -> alarms --------------,CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/alerting.tf,115,"resource ""aws_cloudwatch_log_metric_filter"" ""trail"" {",CANDIDATO_NAO_VALIDADO
+22,10.5.1,modules/security-baseline/alerting.tf,129,"resource ""aws_cloudwatch_metric_alarm"" ""trail"" {",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,17,"rds-storage-encrypted    = { id = ""RDS_STORAGE_ENCRYPTED"", params = """", pci = ""3.5.1"" }",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,18,"encrypted-volumes        = { id = ""ENCRYPTED_VOLUMES"", params = """", pci = ""3.5.1"" }",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,21,"cwl-group-encrypted      = { id = ""CLOUDWATCH_LOG_GROUP_ENCRYPTED"", params = """", pci = ""3.5.1"" }",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,26,"s3-ssl-only      = { id = ""S3_BUCKET_SSL_REQUESTS_ONLY"", params = """", pci = ""4.2.1"" }",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,32,"alb-waf-enabled  = { id = ""ALB_WAF_ENABLED"", params = """", pci = ""6.4.2"" }",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,48,"root-mfa             = { id = ""ROOT_ACCOUNT_MFA_ENABLED"", params = """", pci = ""8.4.1"" }",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,50,"iam-user-console-mfa = { id = ""MFA_ENABLED_FOR_IAM_CONSOLE_ACCESS"", params = """", pci = ""8.4.2"" }",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,53,# --- Logging e monitoramento (Req. 10) ---,CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,54,"cloudtrail-enabled    = { id = ""CLOUD_TRAIL_ENABLED"", params = """", pci = ""10.2.1"" }",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,55,"cloudtrail-encrypted  = { id = ""CLOUD_TRAIL_ENCRYPTION_ENABLED"", params = """", pci = ""10.3.2"" }",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,56,"cloudtrail-validation = { id = ""CLOUD_TRAIL_LOG_FILE_VALIDATION_ENABLED"", params = """", pci = ""10.3.4"" }",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,57,"cloudtrail-to-cwl     = { id = ""CLOUD_TRAIL_CLOUD_WATCH_LOGS_ENABLED"", params = """", pci = ""10.4.1"" }",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,59,"rds-logging-enabled   = { id = ""RDS_LOGGING_ENABLED"", params = """", pci = ""10.2.1"" }",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,60,"elb-logging-enabled   = { id = ""ELB_LOGGING_ENABLED"", params = """", pci = ""10.2.1"" }",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,62,# --- Detecção (Req. 11) e resiliência (Req. 12/WAF Reliability) ---,CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,63,"guardduty-enabled       = { id = ""GUARDDUTY_ENABLED_CENTRALIZED"", params = """", pci = ""11.5.1"" }",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,72,"data ""aws_iam_policy_document"" ""config_assume"" {",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,90,"data ""aws_iam_policy_document"" ""config_delivery"" {",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,122,"resource ""aws_iam_role"" ""config"" {",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,131,"resource ""aws_iam_role_policy_attachment"" ""config_managed"" {",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,138,"resource ""aws_iam_role_policy"" ""config_delivery"" {",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,146,"resource ""aws_config_configuration_recorder"" ""this"" {",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,158,"resource ""aws_config_delivery_channel"" ""this"" {",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,172,"resource ""aws_config_configuration_recorder_status"" ""this"" {",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/config.tf,181,"resource ""aws_config_config_rule"" ""managed"" {",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/alerting.tf,9,# Padrões de métricas sobre o CloudTrail (equivalentes aos controles CIS 4.x),CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/alerting.tf,13,"console-no-mfa     = ""{ ($.eventName = \""ConsoleLogin\"") && ($.additionalEventData.MFAUsed != \""Yes\"") && ($.userIdentity.type = \""IAMUser\"") && ($.responseElements.ConsoleLogin = \""Success\"") }""",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/alerting.tf,16,"cloudtrail-config  = ""{ ($.eventName = CreateTrail) || ($.eventName = UpdateTrail) || ($.eventName = DeleteTrail) || ($.eventName = StartLogging) || ($.eventName = StopLogging) }""",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/alerting.tf,21,"resource ""aws_sns_topic"" ""alerts"" {",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/alerting.tf,30,"data ""aws_iam_policy_document"" ""alerts_topic"" {",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/alerting.tf,55,"resource ""aws_sns_topic_policy"" ""alerts"" {",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/alerting.tf,62,"resource ""aws_sns_topic_subscription"" ""email"" {",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/alerting.tf,73,guardduty-high = jsonencode({,CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/alerting.tf,74,"source        = [""aws.guardduty""]",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/alerting.tf,75,"""detail-type"" = [""GuardDuty Finding""]",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/alerting.tf,97,"resource ""aws_cloudwatch_event_rule"" ""security"" {",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/alerting.tf,107,"resource ""aws_cloudwatch_event_target"" ""security"" {",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/alerting.tf,114,# ----------------------- CloudTrail -> metric filters -> alarms --------------,CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/alerting.tf,115,"resource ""aws_cloudwatch_log_metric_filter"" ""trail"" {",CANDIDATO_NAO_VALIDADO
+23,10.7.2,modules/security-baseline/alerting.tf,129,"resource ""aws_cloudwatch_metric_alarm"" ""trail"" {",CANDIDATO_NAO_VALIDADO
+24,11.3.1,modules/security-baseline/detection.tf,2,"# Detecção: GuardDuty, Security Hub, Inspector (PCI DSS 5.x, 6.3.1, 11.3, 11.5)",CANDIDATO_NAO_VALIDADO
+24,11.3.1,modules/security-baseline/detection.tf,5,"resource ""aws_guardduty_detector"" ""this"" {",CANDIDATO_NAO_VALIDADO
+24,11.3.1,modules/security-baseline/detection.tf,14,"resource ""aws_guardduty_detector_feature"" ""this"" {",CANDIDATO_NAO_VALIDADO
+24,11.3.1,modules/security-baseline/detection.tf,22,"resource ""aws_guardduty_detector_feature"" ""runtime"" {",CANDIDATO_NAO_VALIDADO
+24,11.3.1,modules/security-baseline/detection.tf,35,"resource ""aws_securityhub_account"" ""this"" {",CANDIDATO_NAO_VALIDADO
+24,11.3.1,modules/security-baseline/detection.tf,44,"resource ""aws_securityhub_standards_subscription"" ""pci"" {",CANDIDATO_NAO_VALIDADO
+24,11.3.1,modules/security-baseline/detection.tf,51,"resource ""aws_securityhub_standards_subscription"" ""fsbp"" {",CANDIDATO_NAO_VALIDADO
+24,11.3.1,modules/security-baseline/detection.tf,58,"resource ""aws_inspector2_enabler"" ""this"" {",CANDIDATO_NAO_VALIDADO
+24,11.3.1,modules/security-baseline/detection.tf,66,"resource ""aws_ecr_registry_scanning_configuration"" ""this"" {",CANDIDATO_NAO_VALIDADO
+25,11.5.1,modules/security-baseline/detection.tf,2,"# Detecção: GuardDuty, Security Hub, Inspector (PCI DSS 5.x, 6.3.1, 11.3, 11.5)",CANDIDATO_NAO_VALIDADO
+25,11.5.1,modules/security-baseline/detection.tf,5,"resource ""aws_guardduty_detector"" ""this"" {",CANDIDATO_NAO_VALIDADO
+25,11.5.1,modules/security-baseline/detection.tf,14,"resource ""aws_guardduty_detector_feature"" ""this"" {",CANDIDATO_NAO_VALIDADO
+25,11.5.1,modules/security-baseline/detection.tf,22,"resource ""aws_guardduty_detector_feature"" ""runtime"" {",CANDIDATO_NAO_VALIDADO
+25,11.5.1,modules/security-baseline/detection.tf,35,"resource ""aws_securityhub_account"" ""this"" {",CANDIDATO_NAO_VALIDADO
+25,11.5.1,modules/security-baseline/detection.tf,44,"resource ""aws_securityhub_standards_subscription"" ""pci"" {",CANDIDATO_NAO_VALIDADO
+25,11.5.1,modules/security-baseline/detection.tf,51,"resource ""aws_securityhub_standards_subscription"" ""fsbp"" {",CANDIDATO_NAO_VALIDADO
+25,11.5.1,modules/security-baseline/detection.tf,58,"resource ""aws_inspector2_enabler"" ""this"" {",CANDIDATO_NAO_VALIDADO
+25,11.5.1,modules/security-baseline/detection.tf,66,"resource ""aws_ecr_registry_scanning_configuration"" ""this"" {",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,17,"rds-storage-encrypted    = { id = ""RDS_STORAGE_ENCRYPTED"", params = """", pci = ""3.5.1"" }",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,18,"encrypted-volumes        = { id = ""ENCRYPTED_VOLUMES"", params = """", pci = ""3.5.1"" }",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,21,"cwl-group-encrypted      = { id = ""CLOUDWATCH_LOG_GROUP_ENCRYPTED"", params = """", pci = ""3.5.1"" }",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,26,"s3-ssl-only      = { id = ""S3_BUCKET_SSL_REQUESTS_ONLY"", params = """", pci = ""4.2.1"" }",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,32,"alb-waf-enabled  = { id = ""ALB_WAF_ENABLED"", params = """", pci = ""6.4.2"" }",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,48,"root-mfa             = { id = ""ROOT_ACCOUNT_MFA_ENABLED"", params = """", pci = ""8.4.1"" }",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,50,"iam-user-console-mfa = { id = ""MFA_ENABLED_FOR_IAM_CONSOLE_ACCESS"", params = """", pci = ""8.4.2"" }",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,53,# --- Logging e monitoramento (Req. 10) ---,CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,54,"cloudtrail-enabled    = { id = ""CLOUD_TRAIL_ENABLED"", params = """", pci = ""10.2.1"" }",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,55,"cloudtrail-encrypted  = { id = ""CLOUD_TRAIL_ENCRYPTION_ENABLED"", params = """", pci = ""10.3.2"" }",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,56,"cloudtrail-validation = { id = ""CLOUD_TRAIL_LOG_FILE_VALIDATION_ENABLED"", params = """", pci = ""10.3.4"" }",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,57,"cloudtrail-to-cwl     = { id = ""CLOUD_TRAIL_CLOUD_WATCH_LOGS_ENABLED"", params = """", pci = ""10.4.1"" }",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,59,"rds-logging-enabled   = { id = ""RDS_LOGGING_ENABLED"", params = """", pci = ""10.2.1"" }",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,60,"elb-logging-enabled   = { id = ""ELB_LOGGING_ENABLED"", params = """", pci = ""10.2.1"" }",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,62,# --- Detecção (Req. 11) e resiliência (Req. 12/WAF Reliability) ---,CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,63,"guardduty-enabled       = { id = ""GUARDDUTY_ENABLED_CENTRALIZED"", params = """", pci = ""11.5.1"" }",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,72,"data ""aws_iam_policy_document"" ""config_assume"" {",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,90,"data ""aws_iam_policy_document"" ""config_delivery"" {",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,122,"resource ""aws_iam_role"" ""config"" {",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,131,"resource ""aws_iam_role_policy_attachment"" ""config_managed"" {",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,138,"resource ""aws_iam_role_policy"" ""config_delivery"" {",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,146,"resource ""aws_config_configuration_recorder"" ""this"" {",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,158,"resource ""aws_config_delivery_channel"" ""this"" {",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,172,"resource ""aws_config_configuration_recorder_status"" ""this"" {",CANDIDATO_NAO_VALIDADO
+26,11.5.2,modules/security-baseline/config.tf,181,"resource ""aws_config_config_rule"" ""managed"" {",CANDIDATO_NAO_VALIDADO
+27,12.x,docs/LIMITATIONS.md,19,"| ALB -> tarefa em HTTP | TLS fim-a-fim exige certificado na aplicação | Tráfego em subnets privadas, SG por referência; exceção `CKV_AWS_378` documentada |",CANDIDATO_NAO_VALIDADO
+27,12.x,docs/LIMITATIONS.md,21,"| Logs de ALB | Só SSE-S3 (não aceita SSE-KMS) | Exceção `CKV_AWS_145` documentada; bucket privado, SSL-only |",CANDIDATO_NAO_VALIDADO
+27,12.x,docs/LIMITATIONS.md,23,| Recursos únicos por conta | GuardDuty/Config/Security Hub podem já existir | Flags por serviço; `terraform import` |,CANDIDATO_NAO_VALIDADO
+27,12.x,docs/LIMITATIONS.md,26,| DNSSEC / query logging do Route 53 | Exigem recursos em us-east-1 e registrador | Fora do escopo; exceções documentadas |,CANDIDATO_NAO_VALIDADO
+28,A1,docs/LIMITATIONS.md,19,"| ALB -> tarefa em HTTP | TLS fim-a-fim exige certificado na aplicação | Tráfego em subnets privadas, SG por referência; exceção `CKV_AWS_378` documentada |",CANDIDATO_NAO_VALIDADO
+28,A1,docs/LIMITATIONS.md,21,"| Logs de ALB | Só SSE-S3 (não aceita SSE-KMS) | Exceção `CKV_AWS_145` documentada; bucket privado, SSL-only |",CANDIDATO_NAO_VALIDADO
+28,A1,docs/LIMITATIONS.md,23,| Recursos únicos por conta | GuardDuty/Config/Security Hub podem já existir | Flags por serviço; `terraform import` |,CANDIDATO_NAO_VALIDADO
+28,A1,docs/LIMITATIONS.md,26,| DNSSEC / query logging do Route 53 | Exigem recursos em us-east-1 e registrador | Fora do escopo; exceções documentadas |,CANDIDATO_NAO_VALIDADO

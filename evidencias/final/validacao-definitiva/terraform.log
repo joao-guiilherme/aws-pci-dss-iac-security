@@ -1,0 +1,35 @@
+DATA: 2026-11-08T05:44:29-03:00
+=== S1 ===
+tests/s1_baseline.tftest.hcl... [37min progress[0m
+[0m  run "baseline_has_no_optional_controls"... [32mpass[0m[0m
+  run "baseline_still_never_public"... [32mpass[0m[0m
+tests/s1_baseline.tftest.hcl... [37mtearing down[0m
+[0mtests/s1_baseline.tftest.hcl... [32mpass[0m[0m
+
+[32mSuccess![0m[0m 2 passed, 0 failed.
+=== S2 ===
+tests/s2_intermediate.tftest.hcl... [37min progress[0m
+[0m  run "intermediate_has_preventive_controls_only"... [32mpass[0m[0m
+tests/s2_intermediate.tftest.hcl... [37mtearing down[0m
+[0mtests/s2_intermediate.tftest.hcl... [32mpass[0m[0m
+
+[32mSuccess![0m[0m 1 passed, 0 failed.
+=== S3 ===
+tests/s3_hardened.tftest.hcl... [37min progress[0m
+[0m  run "hardened_controls_are_planned"... [32mpass[0m[0m
+tests/s3_hardened.tftest.hcl... [37mtearing down[0m
+[0mtests/s3_hardened.tftest.hcl... [32mpass[0m[0m
+
+[32mSuccess![0m[0m 1 passed, 0 failed.
+=== VALIDACOES ===
+tests/validation.tftest.hcl... [37min progress[0m
+[0m  run "rejects_unknown_scenario"... [32mpass[0m[0m
+  run "rejects_invalid_log_retention"... [32mpass[0m[0m
+tests/validation.tftest.hcl... [37mtearing down[0m
+[0mtests/validation.tftest.hcl... [32mpass[0m[0m
+
+[32mSuccess![0m[0m 2 passed, 0 failed.
+=== FORMATACAO ===
+=== VALIDACAO SINTATICA ===
+[32m[1mSuccess![0m The configuration is valid.
+[0m

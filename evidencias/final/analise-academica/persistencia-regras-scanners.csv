@@ -1,0 +1,31 @@
+Ferramenta,Regra,S1,S2,S3,Presente_S3,Interpretacao
+Checkov,CKV2_AWS_3,1,1,1,SIM,Regra detectada no S3; verificar recurso e contexto
+Checkov,CKV2_AWS_50,1,1,0,NAO,Regra nao detectada no S3; verificar cobertura
+Checkov,CKV2_AWS_69,2,2,2,SIM,Regra detectada no S3; verificar recurso e contexto
+Checkov,CKV2_AWS_74,2,0,0,NAO,Regra nao detectada no S3; verificar cobertura
+Checkov,CKV_AWS_103,2,0,0,NAO,Regra nao detectada no S3; verificar cobertura
+Checkov,CKV_AWS_109,2,2,2,SIM,Regra detectada no S3; verificar recurso e contexto
+Checkov,CKV_AWS_111,2,2,2,SIM,Regra detectada no S3; verificar recurso e contexto
+Checkov,CKV_AWS_118,1,1,0,NAO,Regra nao detectada no S3; verificar cobertura
+Checkov,CKV_AWS_129,1,1,0,NAO,Regra nao detectada no S3; verificar cobertura
+Checkov,CKV_AWS_145,1,0,0,NAO,Regra nao detectada no S3; verificar cobertura
+Checkov,CKV_AWS_150,2,0,0,NAO,Regra nao detectada no S3; verificar cobertura
+Checkov,CKV_AWS_157,1,1,0,NAO,Regra nao detectada no S3; verificar cobertura
+Checkov,CKV_AWS_161,1,1,0,NAO,Regra nao detectada no S3; verificar cobertura
+Checkov,CKV_AWS_293,1,0,0,NAO,Regra nao detectada no S3; verificar cobertura
+Checkov,CKV_AWS_338,1,4,0,NAO,Regra nao detectada no S3; verificar cobertura
+Checkov,CKV_AWS_353,1,1,0,NAO,Regra nao detectada no S3; verificar cobertura
+Checkov,CKV_AWS_356,2,2,2,SIM,Regra detectada no S3; verificar recurso e contexto
+Checkov,CKV_AWS_65,1,1,1,SIM,Regra detectada no S3; verificar recurso e contexto
+Trivy,AWS-0033,4,0,0,NAO,Regra nao detectada no S3; verificar cobertura
+Trivy,AWS-0034,1,0,0,NAO,Regra nao detectada no S3; verificar cobertura
+Trivy,AWS-0047,2,0,0,NAO,Regra nao detectada no S3; verificar cobertura
+Trivy,AWS-0053,1,1,1,SIM,Regra detectada no S3; verificar recurso e contexto
+Trivy,AWS-0089,0,2,2,SIM,Regra detectada no S3; verificar recurso e contexto
+Trivy,AWS-0104,4,4,0,NAO,Regra nao detectada no S3; verificar cobertura
+Trivy,AWS-0132,0,1,1,SIM,Regra detectada no S3; verificar recurso e contexto
+Trivy,AWS-0133,1,1,0,NAO,Regra nao detectada no S3; verificar cobertura
+Trivy,AWS-0163,0,1,1,SIM,Regra detectada no S3; verificar recurso e contexto
+Trivy,AWS-0176,1,1,0,NAO,Regra nao detectada no S3; verificar cobertura
+Trivy,AWS-0177,1,0,0,NAO,Regra nao detectada no S3; verificar cobertura
+Trivy,AWS-0178,1,0,0,NAO,Regra nao detectada no S3; verificar cobertura

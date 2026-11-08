@@ -1,0 +1,5 @@
+﻿Grupo,Testes aprovados,Testes reprovados,Status,Evidencia
+s1-baseline,2,0,APROVADO,evidencias/final/analise-academica/teste-s1-baseline.txt
+s2-intermediate,1,0,APROVADO,evidencias/final/analise-academica/teste-s2-intermediate.txt
+s3-hardened,1,0,APROVADO,evidencias/final/analise-academica/teste-s3-hardened.txt
+validation,2,0,APROVADO,evidencias/final/analise-academica/teste-validation.txt
