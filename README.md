@@ -1,4 +1,4 @@
-# Avaliação de Controles de Segurança com Infraestrutura como Código na AWS
+# Avaliação de Controles de Segurança com Infraestrutura como Código na AWSa
 
 **Terraform · AWS · PCI DSS · DevSecOps · Análise Estática · Policy as Code**
 
